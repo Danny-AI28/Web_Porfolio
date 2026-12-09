@@ -26,10 +26,9 @@ export interface DashboardSurface {
 
 export interface EvidenceSlot {
   id: string;
-  surfaceId?: DashboardSurface['id'];
   title: Record<Locale, string>;
   caption: Record<Locale, string>;
-  expectedFile: string;
+  evidenceFile: string;
   accentColor: string;
 }
 
@@ -385,57 +384,52 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
 export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'marketing',
-    surfaceId: 'marketing',
     title: { vi: 'Superset Marketing UA Dashboard', en: 'Superset Marketing UA Dashboard' },
     caption: {
       vi: 'Ảnh chụp dashboard UA Spend, Installs, CPI & D7 Cohort ROAS trước khi tắt VM.',
       en: 'Screenshot of UA Spend, Installs, CPI & D7 Cohort ROAS dashboard before VM shutdown.',
     },
-    expectedFile: 'public/evidence/superset-marketing.png',
+    evidenceFile: 'superset-marketing.png',
     accentColor: '#ff6a00',
   },
   {
     id: 'behavior',
-    surfaceId: 'behavior',
     title: { vi: 'Superset Player Behavior Dashboard', en: 'Superset Player Behavior Dashboard' },
     caption: {
       vi: 'Ảnh chụp KPI DAU, ARPDAU, Funnel 4 bước và cơ cấu doanh thu IAP vs Ads.',
       en: 'Screenshot of DAU, ARPDAU, 4-step Funnel, and IAP vs Ads revenue breakdown.',
     },
-    expectedFile: 'public/evidence/superset-behavior.png',
+    evidenceFile: 'superset-behavior.png',
     accentColor: '#fa4092',
   },
   {
     id: 'airflow',
-    surfaceId: 'airflow',
     title: { vi: 'Airflow 3 DAGs & Asset Graph', en: 'Airflow 3 DAGs & Asset Graph' },
     caption: {
       vi: 'Ảnh chụp 3 DAG chạy xanh (customer_behavior_etl, ads_fact_daily, gold_mart_build).',
       en: 'Screenshot of green DAG runs (customer_behavior_etl, ads_fact_daily, gold_mart_build).',
     },
-    expectedFile: 'public/evidence/airflow-dags.png',
+    evidenceFile: 'airflow-dags.png',
     accentColor: '#edb23f',
   },
   {
     id: 'grafana',
-    surfaceId: 'grafana',
     title: { vi: 'Grafana & Prometheus Monitor', en: 'Grafana & Prometheus Monitor' },
     caption: {
       vi: 'Ảnh chụp CPU, RAM, Docker Containers trên VM1 & VM2.',
       en: 'Screenshot of CPU, RAM, and Docker Containers across VM1 & VM2.',
     },
-    expectedFile: 'public/evidence/grafana-monitor.png',
+    evidenceFile: 'grafana-monitor.png',
     accentColor: '#00b67d',
   },
   {
     id: 'api',
-    surfaceId: 'api',
     title: { vi: 'FastAPI Swagger /docs & Response', en: 'FastAPI Swagger /docs & Response' },
     caption: {
       vi: 'Ảnh chụp Swagger UI hoặc JSON response trả về từ AWS Redshift.',
       en: 'Screenshot of Swagger UI or live JSON response queried from AWS Redshift.',
     },
-    expectedFile: 'public/evidence/fastapi-docs.png',
+    evidenceFile: 'fastapi-docs.png',
     accentColor: '#6d1233',
   },
   {
@@ -445,7 +439,7 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
       vi: 'Ảnh chụp bot Discord thông báo hoàn thành pipeline trước SLA 08:30 VN.',
       en: 'Screenshot of Discord bot reporting pipeline completion before the 08:30 VN SLA.',
     },
-    expectedFile: 'public/evidence/discord-alert.png',
+    evidenceFile: 'discord-alert.png',
     accentColor: '#4bc1ef',
   },
 ];

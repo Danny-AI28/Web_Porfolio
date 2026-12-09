@@ -1,12 +1,48 @@
-import type { DashboardSurface, Locale } from '../data/portfolioData';
+import type { DashboardSurface, EmbedMode, Locale } from '../data/portfolioData';
 
 export interface Vm2EmbedGuide {
   title: string;
   commands: string;
 }
 
-export function toStaticEvidenceUrl(expectedFile: string): string {
-  return `/${expectedFile.replace(/^public\//, '')}`;
+export function toStaticEvidenceUrl(evidenceFile: string): string {
+  return `/evidence/${evidenceFile}`;
+}
+
+export function toRepoEvidencePath(evidenceFile: string): string {
+  return `public/evidence/${evidenceFile}`;
+}
+
+export function formatCopyValue(
+  kind: 'username' | 'password',
+  value: string,
+  locale: Locale,
+): string {
+  const prefix =
+    locale === 'vi'
+      ? kind === 'username'
+        ? 'TK'
+        : 'MK'
+      : kind === 'username'
+        ? 'User'
+        : 'Pass';
+  return `${prefix}: ${value}`;
+}
+
+export function getEmbedHint(
+  surface: DashboardSurface,
+  mode: EmbedMode,
+  locale: Locale,
+): string {
+  if (mode === 'iframe') {
+    return surface.framePolicyNote[locale];
+  }
+  if (mode === 'evidence') {
+    return locale === 'vi'
+      ? 'Ảnh minh chứng dùng khi Azure VM tắt. Tải ảnh tại mục Minh chứng bên dưới hoặc lưu file vào:'
+      : 'Archived screenshot used when Azure VMs are off. Upload below in Evidence Vault or place file at:';
+  }
+  return surface.summary[locale];
 }
 
 export function getVm2EmbedGuide(
@@ -39,17 +75,6 @@ GF_SECURITY_ALLOW_EMBEDDING=true
 GF_AUTH_ANONYMOUS_ENABLED=true
 GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
 # Sau đó áp dụng: docker compose up -d grafana`,
-    };
-  }
-
-  if (surfaceId === 'airflow') {
-    return {
-      title:
-        locale === 'vi'
-          ? 'Lưu ý nhúng Airflow 3 trên VM1'
-          : 'Airflow 3 Embed Note (VM1)',
-      commands: `# Airflow 3 dùng cookie SameSite=Lax trên HTTP nên trình duyệt chặn đăng nhập trong iframe cross-origin.
-# Để nhúng iframe trực tiếp, cần HTTPS + reverse proxy cùng domain hoặc dùng tab "Mở trực tiếp".`,
     };
   }
 

@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Camera, Check, ImagePlus, Trash2 } from 'lucide-react';
 import { EVIDENCE_SLOTS, type Locale } from '../data/portfolioData';
 import { createEvidenceStore, type EvidenceMap } from '../domain/evidenceStore';
-import { toStaticEvidenceUrl } from '../domain/surfaceEmbed';
+import { toRepoEvidencePath, toStaticEvidenceUrl } from '../domain/surfaceEmbed';
+import { EvidenceImage } from './EvidenceImage';
 
 interface EvidenceVaultProps {
   locale: Locale;
@@ -11,7 +12,6 @@ interface EvidenceVaultProps {
 export function EvidenceVault({ locale }: EvidenceVaultProps) {
   const store = useMemo(() => createEvidenceStore(), []);
   const [evidenceMap, setEvidenceMap] = useState<EvidenceMap>(() => store.getAll());
-  const [notes, setNotes] = useState<Record<string, string>>({});
   const [savedSlot, setSavedSlot] = useState<string | null>(null);
 
   const handleFileUpload = (slotId: string, file: File | undefined) => {
@@ -21,7 +21,6 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
       if (typeof reader.result !== 'string') return;
       const next = store.save(slotId, {
         dataUrl: reader.result,
-        note: notes[slotId] ?? evidenceMap[slotId]?.note,
         updatedAt: new Date().toLocaleDateString('vi-VN'),
       });
       setEvidenceMap(next);
@@ -29,6 +28,10 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
       setTimeout(() => setSavedSlot(null), 2000);
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleNoteChange = (slotId: string, note: string) => {
+    setEvidenceMap(store.save(slotId, { note }));
   };
 
   const handleClearSlot = (slotId: string) => {
@@ -62,7 +65,8 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {EVIDENCE_SLOTS.map((slot) => {
             const entry = evidenceMap[slot.id];
-            const previewSrc = entry?.dataUrl ?? toStaticEvidenceUrl(slot.expectedFile);
+            const previewSrc = entry?.dataUrl ?? toStaticEvidenceUrl(slot.evidenceFile);
+            const repoPath = toRepoEvidencePath(slot.evidenceFile);
 
             return (
               <div
@@ -90,37 +94,30 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                   <p className="mt-1 text-xs text-[#595554]">{slot.caption[locale]}</p>
 
                   <div className="mt-3 overflow-hidden rounded-xl border-2 border-dashed border-[#462c17]/35 bg-[#f7f4ef]">
-                    <img
+                    <EvidenceImage
                       src={previewSrc}
                       alt={slot.title[locale]}
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                        const placeholder = e.currentTarget.nextElementSibling as HTMLElement | null;
-                        if (placeholder) placeholder.style.display = 'flex';
-                      }}
                       className="h-40 w-full object-cover"
+                      fallback={
+                        <div className="flex h-40 flex-col items-center justify-center p-3 text-center text-xs text-[#595554]">
+                          <ImagePlus className="mb-1.5 h-6 w-6 text-[#ff6a00]" />
+                          <span className="font-bold text-[#462c17]">
+                            {locale === 'vi'
+                              ? 'Chưa có ảnh minh chứng'
+                              : 'No screenshot uploaded yet'}
+                          </span>
+                          <span className="mt-1 font-mono text-[10px]">{repoPath}</span>
+                        </div>
+                      }
                     />
-                    <div className="hidden h-40 flex-col items-center justify-center p-3 text-center text-xs text-[#595554]">
-                      <ImagePlus className="mb-1.5 h-6 w-6 text-[#ff6a00]" />
-                      <span className="font-bold text-[#462c17]">
-                        {locale === 'vi' ? 'Chưa có ảnh minh chứng' : 'No screenshot uploaded yet'}
-                      </span>
-                      <span className="mt-1 font-mono text-[10px]">{slot.expectedFile}</span>
-                    </div>
                   </div>
                 </div>
 
                 <div className="mt-3 space-y-2">
                   <input
                     type="text"
-                    value={notes[slot.id] ?? entry?.note ?? ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setNotes((prev) => ({ ...prev, [slot.id]: val }));
-                      if (entry) {
-                        setEvidenceMap(store.save(slot.id, { ...entry, note: val }));
-                      }
-                    }}
+                    value={entry?.note ?? ''}
+                    onChange={(e) => handleNoteChange(slot.id, e.target.value)}
                     placeholder={
                       locale === 'vi'
                         ? 'Ghi chú minh chứng (VD: Chạy xanh lúc 07:10)...'
@@ -150,21 +147,19 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                       />
                     </label>
 
-                    {entry && (
+                    {(entry?.dataUrl || entry?.note) && (
                       <button
                         type="button"
                         onClick={() => handleClearSlot(slot.id)}
                         className="rounded-full border-2 border-[#462c17] bg-white p-1.5 text-[#6d1233] hover:bg-[#f9e7f7]"
-                        title={locale === 'vi' ? 'Xóa ảnh tạm' : 'Clear uploaded image'}
+                        title={locale === 'vi' ? 'Xóa dữ liệu tạm' : 'Clear saved slot'}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     )}
                   </div>
 
-                  <p className="font-mono text-[10px] text-[#595554]">
-                    Static path: {slot.expectedFile}
-                  </p>
+                  <p className="font-mono text-[10px] text-[#595554]">Static path: {repoPath}</p>
                 </div>
               </div>
             );

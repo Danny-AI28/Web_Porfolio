@@ -12,19 +12,20 @@ function createMemoryStorage(initial: Record<string, string> = {}): StorageLike 
 }
 
 describe('createEvidenceStore', () => {
-  it('saves and retrieves an evidence snapshot by slot id', () => {
+  it('saves and retrieves an evidence snapshot and standalone notes by slot id', () => {
     const store = createEvidenceStore(createMemoryStorage());
+
+    store.save('marketing', { note: 'Pending capture' });
+    expect(store.getAll().marketing?.note).toBe('Pending capture');
 
     store.save('marketing', {
       dataUrl: 'data:image/png;base64,abc123',
-      note: 'Green dashboard at 07:10 VN',
       updatedAt: '09/12/2026',
     });
 
-    const all = store.getAll();
-    expect(all.marketing).toEqual({
+    expect(store.getAll().marketing).toEqual({
       dataUrl: 'data:image/png;base64,abc123',
-      note: 'Green dashboard at 07:10 VN',
+      note: 'Pending capture',
       updatedAt: '09/12/2026',
     });
   });

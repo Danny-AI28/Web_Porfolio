@@ -33,7 +33,7 @@ The scheduled active hours for the Azure VMs (`jde-project` 05:30 to 11:00 VN, `
 _Avoid_: Server schedule, uptime window
 
 **Live Endpoint**:
-A REST route on the King Studio **FastAPI** service (`/health`, `/api/v1/ua-roas`, `/api/v1/user-daily`, `/api/v1/cohort-roas`, `/api/v1/revenue`, `/api/v1/cost-monitoring`).
+A REST route on the King Studio **FastAPI** service (`/api/v1/ua-roas`, `/api/v1/user-daily`, `/api/v1/cohort-roas`, `/api/v1/revenue`, `/api/v1/cost-monitoring`).
 _Avoid_: API route, backend URL
 
 **Author Profile**:

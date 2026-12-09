@@ -4,9 +4,9 @@ export interface StorageLike {
 }
 
 export interface EvidenceEntry {
-  dataUrl: string;
+  dataUrl?: string;
   note?: string;
-  updatedAt: string;
+  updatedAt?: string;
 }
 
 export type EvidenceMap = Record<string, EvidenceEntry>;
@@ -14,8 +14,8 @@ export type EvidenceMap = Record<string, EvidenceEntry>;
 const EVIDENCE_STORAGE_KEY = 'king_studio_evidence_map_v1';
 
 /**
- * Deep module hiding Evidence Snapshot persistence, malformed JSON recovery,
- * and uploaded-vs-static image resolution behind a 4-method interface.
+ * Deep module hiding Evidence Snapshot persistence, note persistence,
+ * malformed JSON recovery, and uploaded-vs-static image resolution.
  */
 export function createEvidenceStore(storage: StorageLike | null = getBrowserStorage()) {
   const readAll = (): EvidenceMap => {
@@ -42,7 +42,8 @@ export function createEvidenceStore(storage: StorageLike | null = getBrowserStor
   return {
     getAll: readAll,
     save: (slotId: string, entry: EvidenceEntry): EvidenceMap => {
-      const next = { ...readAll(), [slotId]: entry };
+      const current = readAll()[slotId] ?? {};
+      const next = { ...readAll(), [slotId]: { ...current, ...entry } };
       writeAll(next);
       return next;
     },
