@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-king-cream: #f7f4ef;
+  --color-king-cream-soft: #fffcf9;
+  --color-king-vanilla: #fffaeb;
+  --color-king-sand: #f0eadf;
+  --color-king-orange: #ff6a00;
+  --color-king-gold: #edb23f;
+  --color-king-yellow: #f5d346;
+  --color-king-emerald: #00b67d;
+  --color-king-mint: #38c497;
+  --color-king-pink: #fa4092;
+  --color-king-candy: #fdaed9;
+  --color-king-berry: #6d1233;
+  --color-king-sky: #4bc1ef;
+  --color-king-espresso: #462c17;
+  --color-king-cocoa: #595554;
+}
+
+.king-card {
+  background-color: #fffcf9;
+  border: 2px solid #462c17;
+  border-radius: 1.5rem;
+  box-shadow: 0 5px 0 0 #462c17, 2px 6px 14px rgba(70, 44, 23, 0.14);
+}
+
+.king-btn {
+  border: 2px solid #462c17;
+  box-shadow: 0 4px 0 0 #462c17;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.king-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 #462c17;
+}
+
+.king-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #462c17;
+}
