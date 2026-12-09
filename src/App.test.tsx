@@ -97,7 +97,7 @@ describe('King Studio Portfolio App', () => {
       expect(screen.getByText(/"dau": 500/i)).toBeInTheDocument();
     });
     expect(fetchSpy).toHaveBeenCalledWith(
-      'http://85.211.196.207:8000/api/v1/user-daily?limit=5&offset=0&game_name=Candy+Crush+Saga',
+      'https://game.malaysiawest.cloudapp.azure.com/api/v1/user-daily?limit=5&offset=0&game_name=Candy+Crush+Saga',
       expect.any(Object),
     );
     fetchSpy.mockRestore();
