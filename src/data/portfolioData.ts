@@ -8,6 +8,12 @@ export interface SurfaceCredentials {
   note: Record<Locale, string>;
 }
 
+export interface SupersetEmbedConfig {
+  domain: string;
+  dashboardId: string;
+  guestTokenUrl: string;
+}
+
 export interface DashboardSurface {
   id: 'marketing' | 'behavior' | 'airflow' | 'grafana' | 'api';
   title: Record<Locale, string>;
@@ -18,6 +24,7 @@ export interface DashboardSurface {
   vmName: string;
   finopsWindow: string;
   credentials?: SurfaceCredentials;
+  supersetEmbed?: SupersetEmbedConfig;
   defaultEvidencePath: string;
   framePolicyNote: Record<Locale, string>;
   goldTables: string[];
@@ -259,17 +266,22 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
     defaultEvidencePath: '/evidence/superset-marketing.png',
+    supersetEmbed: {
+      domain: 'http://172.197.177.235:8088',
+      dashboardId: '193490e8-bcc9-4b8b-999a-c4916984cae2',
+      guestTokenUrl: `${PORTFOLIO_LINKS.apiBaseUrl}/api/v1/superset-guest-token?dashboard_id=193490e8-bcc9-4b8b-999a-c4916984cae2`,
+    },
     credentials: {
       username: 'admin',
       password: 'admin',
       note: {
-        vi: 'Trình duyệt không thể tự điền mật khẩu xuyên domain vào iframe Superset (Same-Origin Policy + X-Frame-Options: SAMEORIGIN). Hãy copy tài khoản dưới đây rồi bấm "Mở trực tiếp".',
-        en: 'Browsers block cross-origin auto-login inside Superset iframes (Same-Origin Policy + X-Frame-Options: SAMEORIGIN). Copy the credentials below and click Open Direct.',
+        vi: 'Đã cấu hình nhúng tự động qua Superset Embedded SDK + Guest Token từ FastAPI (:8000). Nếu muốn mở tab mới trực tiếp, copy tài khoản bên cạnh.',
+        en: 'Embedded automatically via Superset Embedded SDK + FastAPI Guest Token (:8000). Copy credentials to open directly in a new tab.',
       },
     },
     framePolicyNote: {
-      vi: 'Server Superset bật X-Frame-Options: SAMEORIGIN và cookie SameSite=Lax nên không thể đăng nhập hay hiển thị trong iframe từ domain khác. Bấm "Mở trực tiếp" để đăng nhập tab mới (admin/admin), hoặc dùng tab Preview / Minh chứng.',
-      en: 'Superset enforces X-Frame-Options: SAMEORIGIN and SameSite=Lax cookies, blocking cross-origin iframe login. Click Open Direct to sign in (admin/admin) or use Preview / Evidence.',
+      vi: 'Nhúng trực tiếp qua @superset-ui/embedded-sdk + Guest Token (X-GuestToken) do FastAPI (:8000) cấp — không cần đăng nhập trong iframe.',
+      en: 'Embedded via @superset-ui/embedded-sdk + Guest Token (X-GuestToken) minted by FastAPI (:8000) — no iframe login required.',
     },
     goldTables: ['gold.ua_roas_daily', 'gold.cohort_roas_d7', 'gold.cost_monitoring'],
     summary: {
@@ -287,17 +299,22 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
     defaultEvidencePath: '/evidence/superset-behavior.png',
+    supersetEmbed: {
+      domain: 'http://172.197.177.235:8088',
+      dashboardId: '6a4a35d6-b301-4139-aff6-e9026de4e0d1',
+      guestTokenUrl: `${PORTFOLIO_LINKS.apiBaseUrl}/api/v1/superset-guest-token?dashboard_id=6a4a35d6-b301-4139-aff6-e9026de4e0d1`,
+    },
     credentials: {
       username: 'admin',
       password: 'admin',
       note: {
-        vi: 'Copy tài khoản Superset (admin / admin) và bấm "Mở trực tiếp" để đăng nhập vào dashboard Behavior.',
-        en: 'Copy Superset credentials (admin / admin) and click Open Direct to log into the Behavior dashboard.',
+        vi: 'Đã cấu hình nhúng tự động qua Superset Embedded SDK + Guest Token từ FastAPI (:8000). Copy tài khoản bên cạnh nếu muốn mở tab mới trực tiếp.',
+        en: 'Embedded automatically via Superset Embedded SDK + FastAPI Guest Token (:8000). Copy credentials to open directly in a new tab.',
       },
     },
     framePolicyNote: {
-      vi: 'Server Superset bật X-Frame-Options: SAMEORIGIN và cookie SameSite=Lax nên không thể đăng nhập trong iframe cross-origin. Bấm "Mở trực tiếp" để đăng nhập tab mới (admin/admin).',
-      en: 'Superset enforces X-Frame-Options: SAMEORIGIN and SameSite=Lax cookies, blocking cross-origin iframe login. Click Open Direct to sign in (admin/admin).',
+      vi: 'Nhúng trực tiếp qua @superset-ui/embedded-sdk + Guest Token (X-GuestToken) do FastAPI (:8000) cấp — không cần đăng nhập trong iframe.',
+      en: 'Embedded via @superset-ui/embedded-sdk + Guest Token (X-GuestToken) minted by FastAPI (:8000) — no iframe login required.',
     },
     goldTables: ['gold.user_daily', 'gold.game_revenue_reconciliation_daily'],
     summary: {
@@ -324,8 +341,8 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
       },
     },
     framePolicyNote: {
-      vi: 'Airflow trả cookie session dạng SameSite=Lax trên HTTP nên trình duyệt sẽ chặn/rớt cookie khi submit form đăng nhập bên trong iframe cross-origin. Hãy bấm "Mở trực tiếp" để đăng nhập bằng airflow / airflow trên tab mới.',
-      en: 'Airflow sets SameSite=Lax session cookies over HTTP, so browsers drop login cookies inside cross-origin iframes. Click Open Direct to log in with airflow / airflow in a new tab.',
+      vi: 'Airflow 3 đã bật quyền Public Viewer (chỉ đọc) trên VM1 nên xem trực tiếp được trong iframe khi VM1 bật. Muốn thao tác Admin (trigger/pause), bấm "Mở trực tiếp" để đăng nhập bằng airflow / airflow.',
+      en: 'Airflow 3 enables read-only Public Viewer on VM1 for direct iframe viewing while VM1 is active. Click Open Direct to sign in as Admin (airflow / airflow).',
     },
     goldTables: ['customer_behavior_etl', 'ads_fact_daily', 'gold_mart_build (Asset)'],
     summary: {
@@ -344,8 +361,8 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     finopsWindow: '07:00 – 23:00 VN',
     defaultEvidencePath: '/evidence/grafana-monitor.png',
     framePolicyNote: {
-      vi: 'Grafana hiện trả header X-Frame-Options: deny. Bạn có thể xem Interactive Preview, tải ảnh minh chứng hoặc bấm "Mở trực tiếp".',
-      en: 'Grafana sends X-Frame-Options: deny. Inspect Interactive Preview, upload Evidence Snapshot, or click Open Direct.',
+      vi: 'Grafana trên VM2 đã bật Allow-Embedding và Anonymous Viewer (chỉ đọc) — xem trực tiếp trong iframe khi VM2 bật.',
+      en: 'Grafana on VM2 has Allow-Embedding and Anonymous Viewer enabled — renders directly inside the iframe while VM2 is running.',
     },
     goldTables: ['Prometheus Metrics', 'Docker Containers', 'Azure VM FinOps'],
     summary: {

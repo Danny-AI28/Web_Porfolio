@@ -18,6 +18,7 @@ import { createEvidenceStore } from '../domain/evidenceStore';
 import { formatCopyValue, getEmbedHint, getVm2EmbedGuide } from '../domain/surfaceEmbed';
 import { CopyPillButton } from './CopyPillButton';
 import { EvidenceImage } from './EvidenceImage';
+import { SupersetEmbeddedFrame } from './SupersetEmbeddedFrame';
 import { AirflowPreview } from './previews/AirflowPreview';
 import { ApiExplorerPreview } from './previews/ApiExplorerPreview';
 import { BehaviorPreview } from './previews/BehaviorPreview';
@@ -161,38 +162,56 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
 
       {embedMode === 'iframe' && (
         <div className="space-y-3 bg-white p-4">
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#edb23f] bg-[#fffaeb] px-3.5 py-2.5 text-xs text-[#462c17]">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6a00]" />
-            <div className="w-full space-y-2">
-              <p className="font-semibold">{embedHint}</p>
-              {vm2Guide && (
-                <div className="rounded-xl border border-[#462c17]/25 bg-[#2a1a0d] p-3 text-[#fffaeb]">
-                  <div className="mb-1.5 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-[#f5d346]">{vm2Guide.title}</span>
-                    <CopyPillButton
-                      label={locale === 'vi' ? 'Copy lệnh' : 'Copy snippet'}
-                      value={vm2Guide.commands}
-                      className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white hover:bg-white/25"
-                    />
-                  </div>
-                  <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed">
-                    {vm2Guide.commands}
-                  </pre>
+          {surface.supersetEmbed ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#00b67d]/50 bg-[#ecfdf5] px-3.5 py-2 text-xs text-[#065f46]">
+                <span className="font-semibold">{embedHint}</span>
+                <span className="font-mono text-[11px]">
+                  UUID: {surface.supersetEmbed.dashboardId}
+                </span>
+              </div>
+              <SupersetEmbeddedFrame
+                key={`${surface.id}-${iframeKey}`}
+                config={surface.supersetEmbed}
+                locale={locale}
+              />
+            </>
+          ) : (
+            <>
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#edb23f] bg-[#fffaeb] px-3.5 py-2.5 text-xs text-[#462c17]">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6a00]" />
+                <div className="w-full space-y-2">
+                  <p className="font-semibold">{embedHint}</p>
+                  {vm2Guide && (
+                    <div className="rounded-xl border border-[#462c17]/25 bg-[#2a1a0d] p-3 text-[#fffaeb]">
+                      <div className="mb-1.5 flex items-center justify-between">
+                        <span className="text-[11px] font-bold text-[#f5d346]">{vm2Guide.title}</span>
+                        <CopyPillButton
+                          label={locale === 'vi' ? 'Copy lệnh' : 'Copy snippet'}
+                          value={vm2Guide.commands}
+                          className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white hover:bg-white/25"
+                        />
+                      </div>
+                      <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed">
+                        {vm2Guide.commands}
+                      </pre>
+                    </div>
+                  )}
+                  <p className="font-mono text-[11px] text-[#595554]">URL: {surface.url}</p>
                 </div>
-              )}
-              <p className="font-mono text-[11px] text-[#595554]">URL: {surface.url}</p>
-            </div>
-          </div>
+              </div>
 
-          <div className="h-[560px] overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
-            <iframe
-              key={`${surface.id}-${iframeKey}`}
-              src={surface.url}
-              title={surface.title[locale]}
-              className="h-full w-full border-0"
-              loading="lazy"
-            />
-          </div>
+              <div className="h-[560px] overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
+                <iframe
+                  key={`${surface.id}-${iframeKey}`}
+                  src={surface.url}
+                  title={surface.title[locale]}
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                />
+              </div>
+            </>
+          )}
         </div>
       )}
 
