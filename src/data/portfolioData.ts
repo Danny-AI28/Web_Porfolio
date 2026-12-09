@@ -1,9 +1,15 @@
 export type Locale = 'vi' | 'en';
 
-export type EmbedMode = 'interactive' | 'iframe';
+export type EmbedMode = 'interactive' | 'iframe' | 'evidence';
+
+export interface SurfaceCredentials {
+  username: string;
+  password: string;
+  note: Record<Locale, string>;
+}
 
 export interface DashboardSurface {
-  id: 'marketing' | 'behavior' | 'grafana' | 'api';
+  id: 'marketing' | 'behavior' | 'airflow' | 'grafana' | 'api';
   title: Record<Locale, string>;
   badge: string;
   accentColor: string;
@@ -11,9 +17,20 @@ export interface DashboardSurface {
   hostLabel: string;
   vmName: string;
   finopsWindow: string;
+  credentials?: SurfaceCredentials;
+  defaultEvidencePath: string;
   framePolicyNote: Record<Locale, string>;
   goldTables: string[];
   summary: Record<Locale, string>;
+}
+
+export interface EvidenceSlot {
+  id: string;
+  surfaceId?: DashboardSurface['id'];
+  title: Record<Locale, string>;
+  caption: Record<Locale, string>;
+  expectedFile: string;
+  accentColor: string;
 }
 
 export interface GoldEndpointSpec {
@@ -38,6 +55,7 @@ export const PORTFOLIO_LINKS = {
   kingReference: 'https://www.king.com/game/',
   apiBaseUrl: 'http://85.211.196.207:8000',
   apiDocsUrl: 'http://85.211.196.207:8000/docs',
+  airflowUrl: 'http://85.211.196.207:8080/',
   supersetMarketing: 'http://172.197.177.235:8088/superset/dashboard/p/zGaw9yJwr23/',
   supersetBehavior: 'http://172.197.177.235:8088/superset/dashboard/p/43nB1Vmwo2g/',
   grafanaUrl: 'http://172.197.177.235:3000/goto/sht628?orgId=1',
@@ -241,9 +259,18 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     hostLabel: '172.197.177.235:8088',
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
+    defaultEvidencePath: '/evidence/superset-marketing.png',
+    credentials: {
+      username: 'admin',
+      password: 'admin',
+      note: {
+        vi: 'Trình duyệt không thể tự điền mật khẩu xuyên domain vào iframe Superset (Same-Origin Policy + X-Frame-Options: SAMEORIGIN). Hãy copy tài khoản dưới đây rồi bấm "Mở trực tiếp".',
+        en: 'Browsers block cross-origin auto-login inside Superset iframes (Same-Origin Policy + X-Frame-Options: SAMEORIGIN). Copy the credentials below and click Open Direct.',
+      },
+    },
     framePolicyNote: {
-      vi: 'Server Superset đang cấu hình X-Frame-Options: SAMEORIGIN & yêu cầu đăng nhập. Dùng Interactive Preview để xem ngay biểu đồ chuẩn schema thật hoặc bấm "Mở tab mới" để đăng nhập trực tiếp.',
-      en: 'Superset currently sends X-Frame-Options: SAMEORIGIN and requires login. Use Interactive Preview for live-schema charts or click Open in New Tab to sign in directly.',
+      vi: 'Server Superset bật X-Frame-Options: SAMEORIGIN và cookie SameSite=Lax nên không thể đăng nhập hay hiển thị trong iframe từ domain khác. Bấm "Mở trực tiếp" để đăng nhập tab mới (admin/admin), hoặc dùng tab Preview / Minh chứng.',
+      en: 'Superset enforces X-Frame-Options: SAMEORIGIN and SameSite=Lax cookies, blocking cross-origin iframe login. Click Open Direct to sign in (admin/admin) or use Preview / Evidence.',
     },
     goldTables: ['gold.ua_roas_daily', 'gold.cohort_roas_d7', 'gold.cost_monitoring'],
     summary: {
@@ -260,14 +287,51 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     hostLabel: '172.197.177.235:8088',
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
+    defaultEvidencePath: '/evidence/superset-behavior.png',
+    credentials: {
+      username: 'admin',
+      password: 'admin',
+      note: {
+        vi: 'Copy tài khoản Superset (admin / admin) và bấm "Mở trực tiếp" để đăng nhập vào dashboard Behavior.',
+        en: 'Copy Superset credentials (admin / admin) and click Open Direct to log into the Behavior dashboard.',
+      },
+    },
     framePolicyNote: {
-      vi: 'Server Superset đang cấu hình X-Frame-Options: SAMEORIGIN & yêu cầu đăng nhập. Interactive Preview tái hiện đầy đủ KPI DAU, ARPDAU, Funnel 4 bước và cơ cấu doanh thu IAP/Ad.',
-      en: 'Superset sends X-Frame-Options: SAMEORIGIN and requires login. Interactive Preview renders DAU, ARPDAU, the 4-step player funnel, and IAP vs Ad revenue.',
+      vi: 'Server Superset bật X-Frame-Options: SAMEORIGIN và cookie SameSite=Lax nên không thể đăng nhập trong iframe cross-origin. Bấm "Mở trực tiếp" để đăng nhập tab mới (admin/admin).',
+      en: 'Superset enforces X-Frame-Options: SAMEORIGIN and SameSite=Lax cookies, blocking cross-origin iframe login. Click Open Direct to sign in (admin/admin).',
     },
     goldTables: ['gold.user_daily', 'gold.game_revenue_reconciliation_daily'],
     summary: {
       vi: 'Phân tích hành vi người chơi trong game: DAU, Engagement Minutes, phễu 4 bước (Sessions → Engaged → Level Start → Level Won), Win Rate & ARPDAU.',
       en: 'Player product analytics: DAU, Engagement Minutes, 4-step journey funnel (Sessions → Engaged → Level Start → Level Won), Win Rate & ARPDAU.',
+    },
+  },
+  {
+    id: 'airflow',
+    title: { vi: 'Airflow 3: Orchestration', en: 'Airflow 3: Orchestration' },
+    badge: 'Airflow :8080',
+    accentColor: '#edb23f',
+    url: PORTFOLIO_LINKS.airflowUrl,
+    hostLabel: '85.211.196.207:8080',
+    vmName: 'jde-project (VM1)',
+    finopsWindow: '05:30 – 11:00 VN',
+    defaultEvidencePath: '/evidence/airflow-dags.png',
+    credentials: {
+      username: 'airflow',
+      password: 'airflow',
+      note: {
+        vi: 'Airflow 3 Web UI dùng tài khoản airflow / airflow. Bạn có thể nhúng Live Iframe khi VM1 bật hoặc mở trực tiếp.',
+        en: 'Airflow 3 Web UI uses airflow / airflow. Open Direct or view Live Iframe while VM1 is active.',
+      },
+    },
+    framePolicyNote: {
+      vi: 'Airflow trả cookie session dạng SameSite=Lax trên HTTP nên trình duyệt sẽ chặn/rớt cookie khi submit form đăng nhập bên trong iframe cross-origin. Hãy bấm "Mở trực tiếp" để đăng nhập bằng airflow / airflow trên tab mới.',
+      en: 'Airflow sets SameSite=Lax session cookies over HTTP, so browsers drop login cookies inside cross-origin iframes. Click Open Direct to log in with airflow / airflow in a new tab.',
+    },
+    goldTables: ['customer_behavior_etl', 'ads_fact_daily', 'gold_mart_build (Asset)'],
+    summary: {
+      vi: 'Cụm Apache Airflow 3 (CeleryExecutor + Redis + Postgres) điều phối 3 DAG theo cơ chế Asset-Triggered Scheduling và kiểm soát SLA 08:30 VN.',
+      en: 'Apache Airflow 3 cluster (CeleryExecutor + Redis + Postgres) orchestrating 3 DAGs via Asset-Triggered Scheduling and 08:30 VN SLA gates.',
     },
   },
   {
@@ -279,9 +343,10 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     hostLabel: '172.197.177.235:3000',
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
+    defaultEvidencePath: '/evidence/grafana-monitor.png',
     framePolicyNote: {
-      vi: 'Grafana hiện trả header X-Frame-Options: deny. Bạn có thể chuyển sang Live Iframe (nếu bật GF_SECURITY_ALLOW_EMBEDDING=true) hoặc xem telemetry mô phỏng bên dưới.',
-      en: 'Grafana currently sends X-Frame-Options: deny. Switch to Live Iframe once GF_SECURITY_ALLOW_EMBEDDING=true is enabled, or inspect the telemetry preview.',
+      vi: 'Grafana hiện trả header X-Frame-Options: deny. Bạn có thể xem Interactive Preview, tải ảnh minh chứng hoặc bấm "Mở trực tiếp".',
+      en: 'Grafana sends X-Frame-Options: deny. Inspect Interactive Preview, upload Evidence Snapshot, or click Open Direct.',
     },
     goldTables: ['Prometheus Metrics', 'Docker Containers', 'Azure VM FinOps'],
     summary: {
@@ -298,9 +363,10 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     hostLabel: '85.211.196.207:8000',
     vmName: 'jde-project (VM1)',
     finopsWindow: '05:30 – 11:00 VN',
+    defaultEvidencePath: '/evidence/fastapi-docs.png',
     framePolicyNote: {
-      vi: 'Service data-api chạy trên VM1 (bật tự động 05:30–11:00 VN theo lịch FinOps) và bảo vệ bởi X-API-Key. Hỗ trợ thử gọi Live Endpoint khi nhập API Key hoặc xem Sample Schema ngay.',
-      en: 'data-api runs on VM1 (active 05:30–11:00 VN via FinOps schedule) and requires X-API-Key. Test live calls with an optional API key or inspect Gold sample schemas.',
+      vi: 'Service data-api chạy trên VM1 và bảo vệ bởi X-API-Key. Hỗ trợ test gọi Live Endpoint trực tiếp hoặc xem Sample Response / Evidence Snapshot.',
+      en: 'data-api runs on VM1 and requires X-API-Key. Test live calls directly or inspect Gold Sample Response / Evidence Snapshot.',
     },
     goldTables: [
       '/api/v1/ua-roas',
@@ -313,6 +379,101 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
       vi: 'REST API truy vấn 5 bảng Gold trên Amazon Redshift qua psycopg2 Connection Pool (SSL), hỗ trợ lọc ngày, tên game và phân trang.',
       en: 'REST API querying 5 Redshift Gold Marts via SSL psycopg2 connection pool with date range, game filter, and pagination.',
     },
+  },
+];
+
+export const EVIDENCE_SLOTS: EvidenceSlot[] = [
+  {
+    id: 'marketing',
+    surfaceId: 'marketing',
+    title: { vi: 'Superset Marketing UA Dashboard', en: 'Superset Marketing UA Dashboard' },
+    caption: {
+      vi: 'Ảnh chụp dashboard UA Spend, Installs, CPI & D7 Cohort ROAS trước khi tắt VM.',
+      en: 'Screenshot of UA Spend, Installs, CPI & D7 Cohort ROAS dashboard before VM shutdown.',
+    },
+    expectedFile: 'public/evidence/superset-marketing.png',
+    accentColor: '#ff6a00',
+  },
+  {
+    id: 'behavior',
+    surfaceId: 'behavior',
+    title: { vi: 'Superset Player Behavior Dashboard', en: 'Superset Player Behavior Dashboard' },
+    caption: {
+      vi: 'Ảnh chụp KPI DAU, ARPDAU, Funnel 4 bước và cơ cấu doanh thu IAP vs Ads.',
+      en: 'Screenshot of DAU, ARPDAU, 4-step Funnel, and IAP vs Ads revenue breakdown.',
+    },
+    expectedFile: 'public/evidence/superset-behavior.png',
+    accentColor: '#fa4092',
+  },
+  {
+    id: 'airflow',
+    surfaceId: 'airflow',
+    title: { vi: 'Airflow 3 DAGs & Asset Graph', en: 'Airflow 3 DAGs & Asset Graph' },
+    caption: {
+      vi: 'Ảnh chụp 3 DAG chạy xanh (customer_behavior_etl, ads_fact_daily, gold_mart_build).',
+      en: 'Screenshot of green DAG runs (customer_behavior_etl, ads_fact_daily, gold_mart_build).',
+    },
+    expectedFile: 'public/evidence/airflow-dags.png',
+    accentColor: '#edb23f',
+  },
+  {
+    id: 'grafana',
+    surfaceId: 'grafana',
+    title: { vi: 'Grafana & Prometheus Monitor', en: 'Grafana & Prometheus Monitor' },
+    caption: {
+      vi: 'Ảnh chụp CPU, RAM, Docker Containers trên VM1 & VM2.',
+      en: 'Screenshot of CPU, RAM, and Docker Containers across VM1 & VM2.',
+    },
+    expectedFile: 'public/evidence/grafana-monitor.png',
+    accentColor: '#00b67d',
+  },
+  {
+    id: 'api',
+    surfaceId: 'api',
+    title: { vi: 'FastAPI Swagger /docs & Response', en: 'FastAPI Swagger /docs & Response' },
+    caption: {
+      vi: 'Ảnh chụp Swagger UI hoặc JSON response trả về từ AWS Redshift.',
+      en: 'Screenshot of Swagger UI or live JSON response queried from AWS Redshift.',
+    },
+    expectedFile: 'public/evidence/fastapi-docs.png',
+    accentColor: '#6d1233',
+  },
+  {
+    id: 'discord',
+    title: { vi: 'Discord SLA & Data Contract Alerts', en: 'Discord SLA & Data Contract Alerts' },
+    caption: {
+      vi: 'Ảnh chụp bot Discord thông báo hoàn thành pipeline trước SLA 08:30 VN.',
+      en: 'Screenshot of Discord bot reporting pipeline completion before the 08:30 VN SLA.',
+    },
+    expectedFile: 'public/evidence/discord-alert.png',
+    accentColor: '#4bc1ef',
+  },
+];
+
+export const AIRFLOW_PREVIEW_DAGS = [
+  {
+    dagId: 'customer_behavior_etl',
+    schedule: 'Daily 06:00 VN',
+    trigger: 'Cron',
+    tasks: ['extract_ga4_bigquery', 'load_s3_bronze_watermark', 'transform_11_silver_tables', 'dq_behavior_checks'],
+    producesAsset: 'redshift://silver/behavior_ready',
+    lastRun: 'SUCCESS · 06:42 VN',
+  },
+  {
+    dagId: 'ads_fact_daily',
+    schedule: 'Daily 06:15 VN',
+    trigger: 'Cron',
+    tasks: ['extract_meta_ads', 'extract_tiktok_ads', 'extract_google_ads', 'unify_usd_silver_rollup'],
+    producesAsset: 'redshift://silver/marketing_ready',
+    lastRun: 'SUCCESS · 06:51 VN',
+  },
+  {
+    dagId: 'gold_mart_build',
+    schedule: 'Asset-Triggered',
+    trigger: 'Both Silver Assets Updated',
+    tasks: ['build_5_gold_marts', 'run_data_contracts', 'check_sla_0830_vn', 'notify_discord_webhook'],
+    producesAsset: 'redshift://gold/marts_ready',
+    lastRun: 'SUCCESS · 07:08 VN (Before 08:30 SLA)',
   },
 ];
 
@@ -358,15 +519,15 @@ export const BEHAVIOR_PREVIEW_METRICS = {
 
 export const GRAFANA_PREVIEW_METRICS = {
   nodes: [
-    { name: 'jde-project (VM1 — Airflow 3 + FastAPI)', schedule: '05:30–11:00 VN', cpu: '42%', ram: '61%', status: 'FINOPS SLEEP WINDOW' },
+    { name: 'jde-project (VM1 — Airflow 3 + FastAPI)', schedule: '05:30–11:00 VN', cpu: '42%', ram: '61%', status: 'FINOPS WINDOW' },
     { name: 'monitor-project (VM2 — Superset + Grafana)', schedule: '07:00–23:00 VN', cpu: '28%', ram: '54%', status: 'ONLINE' },
   ],
   containers: [
     { name: 'superset_app (:8088)', state: 'Healthy', uptime: '9h 24m' },
     { name: 'grafana (:3000)', state: 'Healthy', uptime: '9h 24m' },
     { name: 'prometheus (:9090)', state: 'Healthy', uptime: '9h 24m' },
-    { name: 'airflow-scheduler + worker', state: 'Scheduled 05:30 VN', uptime: 'SLA < 08:30' },
-    { name: 'data-api (:8000)', state: 'Scheduled 05:30 VN', uptime: '5 Gold Endpoints' },
+    { name: 'airflow-apiserver (:8080)', state: 'Healthy', uptime: 'SLA < 08:30' },
+    { name: 'data-api (:8000)', state: 'Healthy', uptime: '5 Gold Endpoints' },
   ],
 };
 

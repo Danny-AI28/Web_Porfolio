@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
+  Camera,
+  Check,
+  Copy,
   ExternalLink,
   Eye,
+  GitBranch,
   KeyRound,
   Layers,
   Play,
@@ -12,6 +16,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import {
+  AIRFLOW_PREVIEW_DAGS,
   BEHAVIOR_PREVIEW_METRICS,
   DASHBOARD_SURFACES,
   GOLD_ENDPOINTS,
@@ -22,14 +27,16 @@ import {
   type EmbedMode,
   type Locale,
 } from '../data/portfolioData';
+import { createEvidenceStore } from '../domain/evidenceStore';
+import { createGoldApiClient } from '../domain/liveApiClient';
+import { getVm2EmbedGuide } from '../domain/surfaceEmbed';
 
 interface SmartEmbedStageProps {
   surface: DashboardSurface;
   locale: Locale;
-  compact?: boolean;
 }
 
-export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbedStageProps) {
+export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
   const [embedMode, setEmbedMode] = useState<EmbedMode>('interactive');
   const [selectedEndpointId, setSelectedEndpointId] = useState<string>(GOLD_ENDPOINTS[0].id);
   const [apiKeyInput, setApiKeyInput] = useState<string>('');
@@ -37,48 +44,43 @@ export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbed
   const [liveResponse, setLiveResponse] = useState<string | null>(null);
   const [liveStatus, setLiveStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
   const [iframeKey, setIframeKey] = useState(0);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  const evidenceStore = useMemo(() => createEvidenceStore(), []);
+  const goldApiClient = useMemo(
+    () => createGoldApiClient((url, init) => fetch(url, init), PORTFOLIO_LINKS.apiBaseUrl),
+    [],
+  );
 
   const selectedEndpoint =
     GOLD_ENDPOINTS.find((ep) => ep.id === selectedEndpointId) ?? GOLD_ENDPOINTS[0];
+  const evidenceSrc = evidenceStore.resolveSrc(surface.id, surface.defaultEvidencePath);
+  const vm2Guide = getVm2EmbedGuide(surface.id, locale);
+
+  const handleCopy = async (label: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(label);
+      setTimeout(() => setCopiedField(null), 1500);
+    } catch {
+      // Clipboard unavailable in non-secure contexts
+    }
+  };
 
   const handleTestLiveApi = async () => {
     setLiveStatus('loading');
     setLiveResponse(null);
-    const params = new URLSearchParams({ limit: '5', offset: '0' });
-    if (gameFilter.trim()) {
-      params.set('game_name', gameFilter.trim());
-    }
-    const targetUrl = `${PORTFOLIO_LINKS.apiBaseUrl}${selectedEndpoint.path}?${params.toString()}`;
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 5000);
-      const res = await fetch(targetUrl, {
-        headers: apiKeyInput ? { 'x-api-key': apiKeyInput } : {},
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      const text = await res.text();
-      if (!res.ok) {
-        setLiveStatus('error');
-        setLiveResponse(`HTTP ${res.status}: ${text}`);
-        return;
-      }
-      setLiveStatus('ok');
-      setLiveResponse(JSON.stringify(JSON.parse(text), null, 2));
-    } catch (err) {
-      setLiveStatus('error');
-      const msg = err instanceof Error ? err.message : 'Request failed';
-      setLiveResponse(
-        locale === 'vi'
-          ? `Không thể kết nối tới ${targetUrl} (${msg}). Lưu ý: VM1 chỉ bật theo lịch FinOps 05:30–11:00 VN hoặc có thể bị chặn CORS/Mixed Content từ HTTPS.`
-          : `Could not reach ${targetUrl} (${msg}). Note: VM1 runs on FinOps schedule 05:30–11:00 VN or browser may block HTTP mixed content.`,
-      );
-    }
+    const result = await goldApiClient.queryEndpoint(selectedEndpoint.path, {
+      apiKey: apiKeyInput,
+      gameName: gameFilter,
+      locale,
+    });
+    setLiveStatus(result.ok ? 'ok' : 'error');
+    setLiveResponse(result.formattedBody);
   };
 
   return (
     <div className="king-card overflow-hidden">
-      {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#462c17] bg-[#fffaeb] px-4 py-3">
         <div className="flex items-center gap-2.5">
           <span
@@ -101,31 +103,42 @@ export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbed
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Embed Mode Toggle */}
           <div className="flex rounded-full border-2 border-[#462c17] bg-[#f0eadf] p-0.5">
             <button
               type="button"
               onClick={() => setEmbedMode('interactive')}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition ${
+              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
                 embedMode === 'interactive'
                   ? 'bg-[#ff6a00] text-white shadow-sm'
                   : 'text-[#462c17] hover:bg-white/60'
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
-              {locale === 'vi' ? 'Interactive Preview' : 'Interactive Preview'}
+              Preview
             </button>
             <button
               type="button"
               onClick={() => setEmbedMode('iframe')}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition ${
+              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
                 embedMode === 'iframe'
                   ? 'bg-[#00b67d] text-white shadow-sm'
                   : 'text-[#462c17] hover:bg-white/60'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
-              {locale === 'vi' ? 'Live Iframe' : 'Live Iframe'}
+              Live Iframe
+            </button>
+            <button
+              type="button"
+              onClick={() => setEmbedMode('evidence')}
+              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                embedMode === 'evidence'
+                  ? 'bg-[#6d1233] text-white shadow-sm'
+                  : 'text-[#462c17] hover:bg-white/60'
+              }`}
+            >
+              <Camera className="h-3.5 w-3.5" />
+              {locale === 'vi' ? 'Minh chứng' : 'Evidence'}
             </button>
           </div>
 
@@ -152,36 +165,90 @@ export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbed
         </div>
       </div>
 
-      {/* Info Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#462c17]/15 bg-[#f7f4ef] px-4 py-2 text-xs">
-        <p className="text-[#595554]">{surface.summary[locale]}</p>
-        <div className="flex flex-wrap gap-1.5">
-          {surface.goldTables.map((tbl) => (
-            <span
-              key={tbl}
-              className="rounded-md border border-[#462c17]/30 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#6d1233]"
-            >
-              {tbl}
-            </span>
-          ))}
+      <div className="space-y-2 border-b border-[#462c17]/15 bg-[#f7f4ef] px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[#595554]">{surface.summary[locale]}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {surface.goldTables.map((tbl) => (
+              <span
+                key={tbl}
+                className="rounded-md border border-[#462c17]/30 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#6d1233]"
+              >
+                {tbl}
+              </span>
+            ))}
+          </div>
         </div>
+
+        {surface.credentials && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#462c17]/25 bg-[#fffcf9] px-3 py-2">
+            <div className="flex items-center gap-2 text-[#462c17]">
+              <KeyRound className="h-4 w-4 shrink-0 text-[#ff6a00]" />
+              <span className="font-semibold">{surface.credentials.note[locale]}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopy('user', surface.credentials!.username)}
+                className="flex items-center gap-1 rounded-full border border-[#462c17] bg-[#fffaeb] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#462c17] hover:bg-[#f5d346]"
+              >
+                {copiedField === 'user' ? (
+                  <Check className="h-3 w-3 text-[#00835a]" />
+                ) : (
+                  <Copy className="h-3 w-3" />
+                )}
+                TK: {surface.credentials.username}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopy('pass', surface.credentials!.password)}
+                className="flex items-center gap-1 rounded-full border border-[#462c17] bg-[#fffaeb] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#462c17] hover:bg-[#f5d346]"
+              >
+                {copiedField === 'pass' ? (
+                  <Check className="h-3 w-3 text-[#00835a]" />
+                ) : (
+                  <Copy className="h-3 w-3" />
+                )}
+                MK: {surface.credentials.password}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Main Content */}
-      {embedMode === 'iframe' ? (
+      {embedMode === 'iframe' && (
         <div className="space-y-3 bg-white p-4">
           <div className="flex items-start gap-2.5 rounded-xl border border-[#edb23f] bg-[#fffaeb] px-3.5 py-2.5 text-xs text-[#462c17]">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6a00]" />
-            <div>
+            <div className="w-full space-y-2">
               <p className="font-semibold">{surface.framePolicyNote[locale]}</p>
-              <p className="mt-1 font-mono text-[11px] text-[#595554]">URL: {surface.url}</p>
+              {vm2Guide && (
+                <div className="rounded-xl border border-[#462c17]/25 bg-[#2a1a0d] p-3 text-[#fffaeb]">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-[#f5d346]">{vm2Guide.title}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('vm2', vm2Guide.commands)}
+                      className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white hover:bg-white/25"
+                    >
+                      {copiedField === 'vm2' ? (
+                        <Check className="h-3 w-3 text-[#38c497]" />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                      {locale === 'vi' ? 'Copy lệnh' : 'Copy snippet'}
+                    </button>
+                  </div>
+                  <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed">
+                    {vm2Guide.commands}
+                  </pre>
+                </div>
+              )}
+              <p className="font-mono text-[11px] text-[#595554]">URL: {surface.url}</p>
             </div>
           </div>
-          <div
-            className={`overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef] ${
-              compact ? 'h-[430px]' : 'h-[560px]'
-            }`}
-          >
+
+          <div className="h-[560px] overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
             <iframe
               key={`${surface.id}-${iframeKey}`}
               src={surface.url}
@@ -191,7 +258,50 @@ export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbed
             />
           </div>
         </div>
-      ) : (
+      )}
+
+      {embedMode === 'evidence' && (
+        <div className="space-y-3 bg-[#fffcf9] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#462c17]/20 bg-[#fffaeb] px-3.5 py-2 text-xs text-[#462c17]">
+            <span>
+              {locale === 'vi'
+                ? 'Ảnh minh chứng dùng khi Azure VM tắt. Tải ảnh ngay tại mục Minh chứng bên dưới hoặc lưu file tại:'
+                : 'Archived screenshot used when Azure VMs are shut down. Upload below in the Evidence Vault or place file at:'}
+            </span>
+            <span className="font-mono font-bold text-[#6d1233]">
+              public{surface.defaultEvidencePath}
+            </span>
+          </div>
+          <div className="overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
+            <img
+              src={evidenceSrc}
+              alt={`${surface.title[locale]} Evidence`}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                if (fallback) fallback.style.display = 'flex';
+              }}
+              className="max-h-[480px] w-full object-contain"
+            />
+            <div className="hidden h-64 flex-col items-center justify-center p-6 text-center text-xs text-[#595554]">
+              <Camera className="mb-2 h-8 w-8 text-[#ff6a00]" />
+              <p className="font-bold text-[#462c17]">
+                {locale === 'vi'
+                  ? `Chưa có ảnh minh chứng cho ${surface.title[locale]}`
+                  : `No evidence screenshot uploaded yet for ${surface.title[locale]}`}
+              </p>
+              <p className="mt-1">
+                {locale === 'vi'
+                  ? 'Cuộn xuống phần "Minh chứng vận hành" để tải ảnh lên ngay hoặc lưu vào '
+                  : 'Scroll down to the Evidence Vault to upload a screenshot or save to '}
+                <code className="font-mono font-bold">public{surface.defaultEvidencePath}</code>
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {embedMode === 'interactive' && (
         <div className="space-y-5 bg-[#fffcf9] p-4 sm:p-5">
           {surface.id === 'marketing' && (
             <div className="space-y-4">
@@ -368,14 +478,53 @@ export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbed
             </div>
           )}
 
+          {surface.id === 'airflow' && (
+            <div className="space-y-3">
+              {AIRFLOW_PREVIEW_DAGS.map((dag) => (
+                <div
+                  key={dag.dagId}
+                  className="rounded-2xl border-2 border-[#462c17] bg-white p-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <GitBranch className="h-4 w-4 text-[#ff6a00]" />
+                      <span className="font-mono text-sm font-extrabold text-[#462c17]">
+                        {dag.dagId}
+                      </span>
+                      <span className="rounded-full border border-[#462c17]/30 bg-[#fffaeb] px-2.5 py-0.5 text-[11px] font-bold text-[#462c17]">
+                        {dag.trigger}: {dag.schedule}
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-[#00b67d]/20 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#00835a]">
+                      {dag.lastRun}
+                    </span>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {dag.tasks.map((task, idx) => (
+                      <div key={task} className="flex items-center gap-2">
+                        <span className="rounded-lg border-2 border-[#00835a] bg-[#00b67d]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#00835a]">
+                          {task}
+                        </span>
+                        {idx < dag.tasks.length - 1 && (
+                          <span className="font-bold text-[#462c17]">→</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-2 font-mono text-[11px] text-[#6d1233]">
+                    Emits Asset: {dag.producesAsset}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
           {surface.id === 'grafana' && (
             <div className="grid gap-4 lg:grid-cols-2">
               <div className="space-y-3 rounded-2xl border-2 border-[#462c17] bg-white p-4">
                 <h4 className="flex items-center gap-2 font-display text-sm font-bold text-[#462c17]">
                   <Activity className="h-4 w-4 text-[#00b67d]" />
-                  {locale === 'vi'
-                    ? 'Azure VM FinOps Nodes'
-                    : 'Azure VM FinOps Nodes'}
+                  Azure VM FinOps Nodes
                 </h4>
                 {GRAFANA_PREVIEW_METRICS.nodes.map((node) => (
                   <div
@@ -494,11 +643,7 @@ export function SmartEmbedStage({ surface, locale, compact = false }: SmartEmbed
                     className="king-btn flex items-center justify-center gap-1.5 rounded-xl bg-[#ff6a00] px-4 py-1.5 text-xs font-extrabold text-white disabled:opacity-60"
                   >
                     <Play className="h-3.5 w-3.5" />
-                    {liveStatus === 'loading'
-                      ? 'Calling...'
-                      : locale === 'vi'
-                        ? 'Test Live API'
-                        : 'Test Live API'}
+                    {liveStatus === 'loading' ? 'Calling...' : 'Test Live API'}
                   </button>
                 </div>
               </div>
