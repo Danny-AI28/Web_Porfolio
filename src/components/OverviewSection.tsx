@@ -138,7 +138,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
           </button>
         </div>
         <img
-          src="/images/king-studio-architecture.png"
+          src="/images/king-studio-architecture.jpg"
           alt="King Studio Multi-Cloud Data Platform Architecture"
           className="w-full rounded-xl border border-[#462c17]/15 object-contain"
         />

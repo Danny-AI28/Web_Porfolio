@@ -90,8 +90,8 @@ export function SupersetEmbeddedFrame({ config, locale }: SupersetEmbeddedFrameP
           <p className="max-w-lg font-mono text-[11px] text-[#92400e]">{errorMsg}</p>
           <p className="max-w-lg text-[#595554]">
             {locale === 'vi'
-              ? 'Kiểm tra VM1 (FastAPI :8000) và VM2 (Superset :8088) đang bật, hoặc chuyển sang tab Minh chứng / Interactive Preview.'
-              : 'Ensure VM1 (FastAPI :8000) and VM2 (Superset :8088) are running, or switch to Evidence Snapshot / Interactive Preview.'}
+              ? 'FastAPI (:8000) trên VM1 là service cấp Guest Token cho Superset. Hiện VM1 (85.211.196.207) đang tắt hoặc ngoài lịch FinOps (05:30–11:00 VN). Hãy bật VM1 để xem Live Embedded, hoặc dùng tab Interactive Preview / Minh chứng.'
+              : 'FastAPI (:8000) on VM1 mints the Guest Token for Superset, and VM1 (85.211.196.207) is currently unreachable/asleep (FinOps window 05:30–11:00 VN). Start VM1 for Live Embedded or use Interactive Preview / Evidence Snapshot.'}
           </p>
         </div>
       )}
