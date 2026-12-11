@@ -74,6 +74,10 @@ describe('King Studio Portfolio App v2', () => {
     await waitFor(() => {
       expect(screen.getByText(/"dau": 500/i)).toBeInTheDocument();
     });
+    expect(fetchSpy).toHaveBeenCalledWith(
+      'https://game.malaysiawest.cloudapp.azure.com/api/v1/user-daily?limit=5&offset=0&game_name=Candy+Crush+Saga',
+      expect.any(Object),
+    );
     fetchSpy.mockRestore();
   });
 
