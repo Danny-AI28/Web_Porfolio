@@ -20,7 +20,7 @@ export function KpiMetricGrid({
       {items.map((kpi) => (
         <div
           key={kpi.label}
-          className={`rounded-2xl border-2 border-[#462c17] p-3 ${cardBgClass}`}
+          className={`rounded-2xl border border-[#462c17]/20 p-3 ${cardBgClass}`}
         >
           <p className={`text-[11px] font-bold uppercase tracking-wide ${labelClass}`}>
             {kpi.label}

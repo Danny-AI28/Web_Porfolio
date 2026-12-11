@@ -6,12 +6,12 @@ export function BehaviorPreview({ locale }: { locale: Locale }) {
     <div className="space-y-4">
       <KpiMetricGrid
         items={BEHAVIOR_PREVIEW_METRICS.kpis}
-        cardBgClass="bg-[#f9e7f7]"
-        labelClass="text-[#6d1233]"
+        cardBgClass="bg-[#fffaeb]"
+        labelClass="text-[#595554]"
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border-2 border-[#462c17] bg-white p-4">
+        <div className="rounded-2xl border border-[#462c17]/20 bg-white p-4">
           <h4 className="font-display text-sm font-bold text-[#462c17]">
             {locale === 'vi'
               ? 'Phễu hành trình người chơi (4-Step Funnel)'
@@ -37,7 +37,7 @@ export function BehaviorPreview({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="rounded-2xl border-2 border-[#462c17] bg-white p-4">
+        <div className="rounded-2xl border border-[#462c17]/20 bg-white p-4">
           <h4 className="font-display text-sm font-bold text-[#462c17]">
             {locale === 'vi'
               ? 'Doanh thu IAP & Ads theo Quốc gia (gold.user_daily)'
@@ -61,7 +61,7 @@ export function BehaviorPreview({ locale }: { locale: Locale }) {
                     <td className="py-2 font-mono">{row.dau}</td>
                     <td className="py-2 font-mono text-[#00835a]">{row.iapUsd}</td>
                     <td className="py-2 font-mono text-[#ff6a00]">{row.adUsd}</td>
-                    <td className="py-2 font-mono font-bold text-[#6d1233]">{row.arpdau}</td>
+                    <td className="py-2 font-mono font-bold text-[#462c17]">{row.arpdau}</td>
                   </tr>
                 ))}
               </tbody>

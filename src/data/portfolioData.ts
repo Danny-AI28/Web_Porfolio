@@ -1,6 +1,10 @@
 export type Locale = 'vi' | 'en';
 
+export type PortfolioSection = 'overview' | 'dashboards' | 'pipeline' | 'evidence';
+
 export type EmbedMode = 'interactive' | 'iframe' | 'evidence';
+
+export type EvidenceStatus = 'collected' | 'missing';
 
 export interface SurfaceCredentials {
   username: string;
@@ -23,8 +27,8 @@ export interface DashboardSurface {
   hostLabel: string;
   vmName: string;
   finopsWindow: string;
-  credentials?: SurfaceCredentials;
   supersetEmbed?: SupersetEmbedConfig;
+  credentials?: SurfaceCredentials;
   defaultEvidencePath: string;
   framePolicyNote: Record<Locale, string>;
   goldTables: string[];
@@ -33,10 +37,12 @@ export interface DashboardSurface {
 
 export interface EvidenceSlot {
   id: string;
+  status: EvidenceStatus;
+  category: Record<Locale, string>;
   title: Record<Locale, string>;
   caption: Record<Locale, string>;
+  missingNote?: Record<Locale, string>;
   evidenceFile: string;
-  accentColor: string;
 }
 
 export interface GoldEndpointSpec {
@@ -57,143 +63,14 @@ export interface GoldEndpointSpec {
 
 export const PORTFOLIO_LINKS = {
   githubRepo: 'https://github.com/Danny-AI28/KING-STUDIO-PROJECT',
-  githubProfile: 'https://github.com/Danny-AI28',
   kingReference: 'https://www.king.com/game/',
-  apiBaseUrl: 'https://game.malaysiawest.cloudapp.azure.com',
-  apiDocsUrl: 'https://game.malaysiawest.cloudapp.azure.com/docs',
-  airflowUrl: 'https://85-211-196-207.sslip.io/',
-  supersetMarketing: 'https://superset.172.197.177.235.sslip.io/superset/dashboard/p/zGaw9yJwr23/',
-  supersetBehavior: 'https://superset.172.197.177.235.sslip.io/superset/dashboard/p/43nB1Vmwo2g/',
-  grafanaUrl: 'https://grafana.172.197.177.235.sslip.io/goto/sht628?orgId=1',
+  apiBaseUrl: 'http://85.211.196.207:8000',
+  apiDocsUrl: 'http://85.211.196.207:8000/docs',
+  airflowUrl: 'http://85.211.196.207:8080/',
+  supersetMarketing: 'http://172.197.177.235:8088/superset/dashboard/p/zGaw9yJwr23/',
+  supersetBehavior: 'http://172.197.177.235:8088/superset/dashboard/p/43nB1Vmwo2g/',
+  grafanaUrl: 'http://172.197.177.235:3000/goto/sht628?orgId=1',
 } as const;
-
-export const AUTHOR_PROFILE = {
-  fullName: 'Nguyen Doan Hai Duong',
-  handle: 'Danny-AI28',
-  role: {
-    vi: 'Data Analyst & Data Platform Builder',
-    en: 'Data Analyst & Data Platform Builder',
-  },
-  phone: '0862743869',
-  email: 'duongnguyen282.work@gmail.com',
-  avatarUrl: '/images/avatar-duong.png',
-  githubUrl: 'https://github.com/Danny-AI28',
-  summary: {
-    vi: 'Data Analyst với nền tảng Khoa học Bảo hiểm (UEH) và đang theo học Thạc sĩ Khoa học Dữ liệu (ĐH KHTN - ĐHQG TP.HCM). Tập trung xây dựng ELT/ETL pipeline chuẩn hóa dữ liệu đa nguồn lên Data Warehouse và trực quan hóa BI giúp đội ngũ vận hành ra quyết định nhanh.',
-    en: 'Data Analyst with an Actuarial Science foundation (UEH) and pursuing an M.Sc. in Data Science (VNUHCM - University of Science). Focused on building reliable multi-source ELT/ETL pipelines, Medallion warehouses, and actionable BI dashboards.',
-  },
-  experience: [
-    {
-      company: 'Nha Be Garment Corporation',
-      role: 'Data Analyst',
-      period: 'Jun 2026 – Present',
-      highlights: {
-        vi: [
-          'Xây dựng báo cáo chất lượng tuần/tháng/quý (DHU, Defect rate, RFT) phục vụ họp giữa nhà máy, khách hàng và trung tâm chất lượng.',
-          'Chuẩn hóa dữ liệu lỗi & bộ mã lỗi; phối hợp cùng QA và IT xây ứng dụng kiểm tra chất lượng thân thiện trên mobile.',
-          'Triển khai đào tạo nhân sự QA sử dụng app, xây dựng pipeline đưa dữ liệu vào Data Warehouse và thiết kế dashboard theo dõi liên nhà máy.',
-        ],
-        en: [
-          'Produced weekly, monthly, and quarterly quality reports (DHU, Defect rate, RFT) for factories, customers, and the quality center.',
-          'Standardized defect taxonomy and partnered with QA & IT to roll out a mobile-friendly inspection app and train QA staff.',
-          'Built a data pipeline into a Data Warehouse and quality dashboards to track defect trends across factories.',
-        ],
-      },
-    },
-    {
-      company: 'Mekong Sai Gon (MSI)',
-      role: 'Data Analyst',
-      period: 'Mar 2026 – Jun 2026',
-      highlights: {
-        vi: [
-          'Chuẩn hóa dữ liệu giữa Kinh doanh, Kho vận, Thu mua và Sản xuất để giảm sai lệch báo cáo.',
-          'Xây dựng báo cáo vận hành theo dõi tồn kho, vòng quay hàng, số ngày phủ kho và chi phí logistics.',
-          'Phối hợp Tài chính, Chuỗi cung ứng và Sales dự báo nhu cầu và lập kế hoạch tồn kho.',
-        ],
-        en: [
-          'Standardized data across Sales, Warehouse, Purchasing, and Production to eliminate reporting discrepancies.',
-          'Built operational dashboards tracking inventory, turnover, stock coverage days, and logistics costs.',
-          'Partnered with Finance, Supply Chain, and Sales on demand forecasting and inventory planning.',
-        ],
-      },
-    },
-    {
-      company: 'J&T Express Vietnam',
-      role: 'Data Operations Intern',
-      period: 'Aug 2025 – Dec 2025',
-      highlights: {
-        vi: [
-          'Xử lý và đối soát tập dữ liệu vận hành lớn trên Excel và chia sẻ báo cáo cho các chi nhánh.',
-          'Tự động hóa báo cáo bằng Power Query và Power BI trên hơn 100K+ dòng dữ liệu.',
-          'Xây dựng báo cáo KPI bằng Pivot Tables và các hàm Excel nâng cao.',
-        ],
-        en: [
-          'Processed and validated large operational datasets in Excel and distributed branch reports.',
-          'Automated reporting with Power Query and Power BI across 100K+ rows of operational data.',
-          'Built KPI tracking reports using Pivot Tables and advanced Excel formulas.',
-        ],
-      },
-    },
-  ],
-  education: [
-    {
-      school: 'VNUHCM – University of Science',
-      detail: 'Master of Data Science',
-      period: 'Oct 2026 – Present',
-      note: {
-        vi: 'Mục tiêu: Theo đuổi bậc Tiến sĩ (PhD) ngành Data Science & AI phục vụ giảng dạy và nghiên cứu.',
-        en: 'Goal: Pursue a PhD in Data Science & AI for teaching and research.',
-      },
-    },
-    {
-      school: 'University of Economics Ho Chi Minh City (UEH)',
-      detail: 'Major: Actuarial Science · GPA: 3.28 / 4.0',
-      period: '2022 – Apr 2026',
-      note: {
-        vi: 'IELTS: 6.0 · Lean Six Sigma: Yellow Belt',
-        en: 'IELTS: 6.0 · Lean Six Sigma: Yellow Belt',
-      },
-    },
-  ],
-  achievements: [
-    {
-      title: 'A Prize — UEH Young Researcher Award 2025',
-      detail: 'The allure of the unknown: understanding the drivers behind blind box decisions.',
-    },
-    {
-      title: 'B Prize — UEH Young Researcher Award 2025',
-      detail: 'Investigating optimal safe haven assets using wavelet-based analysis.',
-    },
-    {
-      title: 'Runner-up — Economics Student Debate Competition (UEH Debate 2023)',
-      detail: 'Competitive parliamentary economics debating.',
-    },
-  ],
-  skills: {
-    Languages: ['SQL', 'Python', 'Bash'],
-    Databases: ['PostgreSQL', 'Google BigQuery', 'AWS Redshift'],
-    'Data Engineering': ['ELT/ETL Pipelines', 'Apache Airflow 3', 'Docker', 'AWS S3', 'GCP VM', 'Azure VM', 'FastAPI'],
-    'BI & Visualization': ['Apache Superset', 'Grafana', 'Power BI', 'Looker Studio', 'Excel (Power Query)'],
-  },
-  otherProjects: [
-    {
-      name: 'Top 100 US-UK Artists – YouTube ELT Pipeline',
-      stack: 'Python · YouTube Data API v3 · Google BigQuery · GCP VM · Crontab',
-      summary: {
-        vi: 'Pipeline ELT tự động thu thập kênh, video, bình luận top 100 nghệ sĩ US-UK vào BigQuery Raw/Curated layer, chạy hàng ngày qua Bash + Crontab.',
-        en: 'Automated Python ELT pipeline collecting channel, video, and comment data for top 100 US-UK artists into BigQuery Raw/Curated layers on GCP VM.',
-      },
-    },
-    {
-      name: 'Logistics Operations Analysis',
-      stack: 'SQL · Python · BigQuery · Power BI · RFM / Cohort / Funnel',
-      summary: {
-        vi: 'Phân tích 100K+ bản ghi doanh thu, chênh lệch tỷ giá, chi phí vận chuyển và hành vi khách hàng theo mô hình RFM, Cohort & Funnel.',
-        en: 'Analyzed 100K+ revenue and shipping records with SQL/Python/BigQuery and modeled customer retention via RFM, Cohort, and Funnel analysis.',
-      },
-    },
-  ],
-};
 
 export const KING_GAMES = [
   'Candy Crush Saga',
@@ -204,15 +81,43 @@ export const KING_GAMES = [
   'Bubble Witch 3 Saga',
   'Diamond Diaries Saga',
   'Candy Crush Jelly Saga',
-  'Pyramid Solitaire Saga',
+  'Candy Crush Solitaire',
   'Candy Crush Friends Saga',
 ];
+
+export const OVERVIEW_CONTENT = {
+  context: {
+    vi: 'King Studio là studio mobile game đang vận hành 10 tựa game toàn cầu tại 14 quốc gia, với hai luồng dữ liệu rời rạc giữa chi phí quảng cáo (Meta, TikTok, Google Ads) và hành vi người chơi lồng nhau trên Firebase / GA4.',
+    en: 'King Studio operates 10 mobile games across 14 countries, needing to unify fragmented ad spend (Meta, TikTok, Google Ads) with nested Firebase/GA4 player telemetry.',
+  },
+  goals: {
+    vi: [
+      'Trước 08:00 AM (SLA 08:30 VN), dữ liệu sạch phải sẵn sàng qua FastAPI để các phòng ban phân tích và họp đầu ngày.',
+      'Cung cấp sẵn bộ Dashboard trực quan (Superset & Grafana) để Manager theo dõi trực tiếp ngân sách UA, doanh thu và sức khỏe hạ tầng.',
+    ],
+    en: [
+      'Deliver complete, validated data before 08:00 AM (08:30 VN SLA) via FastAPI for morning stakeholder standups.',
+      'Provide ready-to-use Superset & Grafana dashboards so managers can track UA spend, revenue, and system health directly.',
+    ],
+  },
+  challenges: {
+    vi: [
+      'Hiểu sâu nghiệp vụ dữ liệu game & quảng cáo (UA ROAS, D7 Cohort, IAP/Ad reconciliation, nested GA4 events) để thiết kế đúng bài toán.',
+      'Làm quen cấu hình từng công cụ (Airflow 3 Asset Scheduling, Redshift Spectrum/CTAS, Superset Embedded SDK, Prometheus/Grafana) và cách phối hợp liền mạch.',
+      'Setup và lựa chọn kiến trúc Multi-Cloud (Azure VM FinOps + AWS S3 & Redshift + GCP BigQuery) sao cho ít tốn chi phí nhất nhưng vẫn tối ưu vận hành.',
+    ],
+    en: [
+      'Understanding mobile game & UA domain metrics (ROAS, D7 Cohort, IAP/Ad reconciliation, nested GA4 schemas).',
+      'Configuring and integrating Airflow 3 Asset Scheduling, Redshift CTAS, Superset Embedded SDK, and Prometheus/Grafana.',
+      'Designing a cost-efficient Multi-Cloud architecture (Azure VM FinOps + AWS S3/Redshift + GCP BigQuery) without sacrificing operational reliability.',
+    ],
+  },
+};
 
 export const MEDALLION_STAGES = [
   {
     id: 'sources',
     tier: 'Sources',
-    color: '#4bc1ef',
     title: { vi: 'Đa nguồn Sự kiện & Ads', en: 'Multi-Source Ingestion' },
     items: ['GCP BigQuery (GA4 Export)', 'Meta Ads API', 'TikTok Ads API', 'Google Ads API'],
     detail: {
@@ -223,20 +128,18 @@ export const MEDALLION_STAGES = [
   {
     id: 'bronze',
     tier: 'Bronze (S3)',
-    color: '#edb23f',
     title: { vi: 'Raw Data Lake & Watermark', en: 'Raw Parquet Lake & Watermark' },
-    items: ['AWS S3 Parquet', 'Redshift Spectrum', 'Watermark State', 'Zero-Duplicate Guard'],
+    items: ['AWS S3 Parquet', 'Redshift Spectrum', 'Append-Only Timestamp', 'Zero-Duplicate Guard'],
     detail: {
-      vi: 'Lưu Parquet phân vùng trên AWS S3, quản lý watermark chống nạp trùng khi chạy lại/backfill.',
-      en: 'Stores partitioned Parquet on AWS S3 with watermark tracking for idempotent backfills.',
+      vi: 'Lưu Parquet phân vùng trên AWS S3 bất biến theo timestamp chống ghi đè khi backfill.',
+      en: 'Stores partitioned Parquet on AWS S3 with immutable timestamp keys for safe backfills.',
     },
   },
   {
     id: 'silver',
     tier: 'Silver (Redshift)',
-    color: '#fa4092',
     title: { vi: 'Chuẩn hóa & Làm phẳng', en: 'Cleansed & Flattened Silver' },
-    items: ['11 Behavior Tables', 'fact_ad_country_daily', 'USD Currency Normalization', 'Data Quality Gates'],
+    items: ['11 Behavior Tables', 'fact_ad_country_daily', 'USD Normalization', 'Data Quality Gates'],
     detail: {
       vi: 'Làm phẳng JSON GA4 thành 11 bảng sự kiện sạch; hợp nhất 3 kênh Ads quy đổi USD và ép kiểu an toàn.',
       en: 'Flattens nested GA4 into 11 event tables; unifies 3 ad channels into USD with safe decimal casting.',
@@ -245,9 +148,8 @@ export const MEDALLION_STAGES = [
   {
     id: 'gold',
     tier: 'Gold (Marts & Serving)',
-    color: '#00b67d',
     title: { vi: '5 Gold Marts & SLA 08:30 VN', en: '5 Gold Marts & 08:30 SLA' },
-    items: ['Airflow 3 Asset Trigger', 'Data Contract Checks', 'FastAPI :8000', 'Superset :8088 & Discord Alerts'],
+    items: ['Airflow 3 Asset Trigger', 'Data Contract Checks', 'FastAPI :8000', 'Superset :8088 & Discord'],
     detail: {
       vi: 'Tự động kích hoạt qua Airflow Asset ngay khi 2 luồng Silver xong; đối soát doanh thu & cảnh báo Discord.',
       en: 'Asset-triggered once both Silver streams complete; runs Data Contracts, SLA checks, and Discord alerts.',
@@ -262,20 +164,20 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     badge: 'Superset :8088',
     accentColor: '#ff6a00',
     url: PORTFOLIO_LINKS.supersetMarketing,
-    hostLabel: 'superset.172.197.177.235.sslip.io',
+    hostLabel: '172.197.177.235:8088',
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
     defaultEvidencePath: '/evidence/superset-marketing.png',
     supersetEmbed: {
-      domain: 'https://superset.172.197.177.235.sslip.io',
-      dashboardId: '193490e8-bcc9-4b8b-999a-c4916984cae2',
-      guestTokenUrl: `${PORTFOLIO_LINKS.apiBaseUrl}/api/v1/superset-guest-token?dashboard_id=193490e8-bcc9-4b8b-999a-c4916984cae2`,
+      domain: 'http://172.197.177.235:8088',
+      dashboardId: '21462498-2913-4784-bb16-a5f5841d2d94',
+      guestTokenUrl: `${PORTFOLIO_LINKS.apiBaseUrl}/api/v1/superset-guest-token?dashboard_id=21462498-2913-4784-bb16-a5f5841d2d94`,
     },
     credentials: {
       username: 'admin',
       password: 'admin',
       note: {
-        vi: 'Đã cấu hình nhúng tự động qua Superset Embedded SDK + Guest Token từ FastAPI (:8000). Nếu muốn mở tab mới trực tiếp, copy tài khoản bên cạnh.',
+        vi: 'Đã cấu hình nhúng tự động qua Superset Embedded SDK + Guest Token từ FastAPI (:8000). Copy tài khoản nếu cần mở tab mới trực tiếp.',
         en: 'Embedded automatically via Superset Embedded SDK + FastAPI Guest Token (:8000). Copy credentials to open directly in a new tab.',
       },
     },
@@ -293,14 +195,14 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     id: 'behavior',
     title: { vi: 'Superset: Player Behavior', en: 'Superset: Player Behavior' },
     badge: 'Superset :8088',
-    accentColor: '#fa4092',
+    accentColor: '#ff6a00',
     url: PORTFOLIO_LINKS.supersetBehavior,
-    hostLabel: 'superset.172.197.177.235.sslip.io',
+    hostLabel: '172.197.177.235:8088',
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
     defaultEvidencePath: '/evidence/superset-behavior.png',
     supersetEmbed: {
-      domain: 'https://superset.172.197.177.235.sslip.io',
+      domain: 'http://172.197.177.235:8088',
       dashboardId: '6a4a35d6-b301-4139-aff6-e9026de4e0d1',
       guestTokenUrl: `${PORTFOLIO_LINKS.apiBaseUrl}/api/v1/superset-guest-token?dashboard_id=6a4a35d6-b301-4139-aff6-e9026de4e0d1`,
     },
@@ -308,7 +210,7 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
       username: 'admin',
       password: 'admin',
       note: {
-        vi: 'Đã cấu hình nhúng tự động qua Superset Embedded SDK + Guest Token từ FastAPI (:8000). Copy tài khoản bên cạnh nếu muốn mở tab mới trực tiếp.',
+        vi: 'Đã cấu hình nhúng tự động qua Superset Embedded SDK + Guest Token từ FastAPI (:8000). Copy tài khoản nếu muốn mở tab mới trực tiếp.',
         en: 'Embedded automatically via Superset Embedded SDK + FastAPI Guest Token (:8000). Copy credentials to open directly in a new tab.',
       },
     },
@@ -326,9 +228,9 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     id: 'airflow',
     title: { vi: 'Airflow 3: Orchestration', en: 'Airflow 3: Orchestration' },
     badge: 'Airflow :8080',
-    accentColor: '#edb23f',
+    accentColor: '#ff6a00',
     url: PORTFOLIO_LINKS.airflowUrl,
-    hostLabel: '85-211-196-207.sslip.io',
+    hostLabel: '85.211.196.207:8080',
     vmName: 'jde-project (VM1)',
     finopsWindow: '05:30 – 11:00 VN',
     defaultEvidencePath: '/evidence/airflow-dags.png',
@@ -336,8 +238,8 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
       username: 'airflow',
       password: 'airflow',
       note: {
-        vi: 'Airflow 3 Web UI dùng tài khoản airflow / airflow. Bạn có thể nhúng Live Iframe khi VM1 bật hoặc mở trực tiếp.',
-        en: 'Airflow 3 Web UI uses airflow / airflow. Open Direct or view Live Iframe while VM1 is active.',
+        vi: 'Airflow 3 Web UI dùng tài khoản airflow / airflow. Mở trực tiếp tab mới để thao tác Admin hoặc xem Live Iframe.',
+        en: 'Airflow 3 Web UI uses airflow / airflow. Open Direct for Admin actions or view Live Iframe.',
       },
     },
     framePolicyNote: {
@@ -356,7 +258,7 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     badge: 'Grafana :3000',
     accentColor: '#00b67d',
     url: PORTFOLIO_LINKS.grafanaUrl,
-    hostLabel: 'grafana.172.197.177.235.sslip.io',
+    hostLabel: '172.197.177.235:3000',
     vmName: 'monitor-project (VM2)',
     finopsWindow: '07:00 – 23:00 VN',
     defaultEvidencePath: '/evidence/grafana-monitor.png',
@@ -367,16 +269,16 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
     goldTables: ['Prometheus Metrics', 'Docker Containers', 'Azure VM FinOps'],
     summary: {
       vi: 'Giám sát CPU, RAM, Disk I/O, trạng thái container Airflow 3 / Superset / FastAPI và lịch FinOps tự động bật/tắt 2 Azure VM.',
-      en: 'Monitors CPU, RAM, Disk I/O, Docker containers (Airflow 3, Superset, FastAPI), and automated Azure VM FinOps uptime windows.',
+      en: 'Monitors CPU, RAM, Disk I/O, Docker containers (Airflow 3, Superset, FastAPI), and automated Azure VM FinOps Windows.',
     },
   },
   {
     id: 'api',
     title: { vi: 'FastAPI Swagger & Gold API', en: 'FastAPI Swagger & Gold API' },
     badge: 'FastAPI :8000',
-    accentColor: '#6d1233',
+    accentColor: '#462c17',
     url: PORTFOLIO_LINKS.apiDocsUrl,
-    hostLabel: 'game.malaysiawest.cloudapp.azure.com',
+    hostLabel: '85.211.196.207:8000',
     vmName: 'jde-project (VM1)',
     finopsWindow: '05:30 – 11:00 VN',
     defaultEvidencePath: '/evidence/fastapi-docs.png',
@@ -399,65 +301,200 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
 ];
 
 export const EVIDENCE_SLOTS: EvidenceSlot[] = [
+  // === COLLECTED BASELINE PROOFS (from Feedback PDF pages 3-7) ===
   {
-    id: 'marketing',
-    title: { vi: 'Superset Marketing UA Dashboard', en: 'Superset Marketing UA Dashboard' },
-    caption: {
-      vi: 'Ảnh chụp dashboard UA Spend, Installs, CPI & D7 Cohort ROAS trước khi tắt VM.',
-      en: 'Screenshot of UA Spend, Installs, CPI & D7 Cohort ROAS dashboard before VM shutdown.',
+    id: 'redshift-gold-silver',
+    status: 'collected',
+    category: { vi: 'Data Warehouse', en: 'Data Warehouse' },
+    title: {
+      vi: 'Redshift Query Editor v2 — Gold (5 bảng) & Silver (10 bảng)',
+      en: 'Redshift Query Editor v2 — Gold (5) & Silver (10 tables)',
     },
-    evidenceFile: 'superset-marketing.png',
-    accentColor: '#ff6a00',
+    caption: {
+      vi: 'Đã chụp cấu trúc schema gold, public.flat_events và 10 bảng silver trên Amazon Redshift Serverless.',
+      en: 'Captured gold, public.flat_events, and 10 silver tables in Amazon Redshift Serverless.',
+    },
+    evidenceFile: 'redshift-schemas.png',
   },
   {
-    id: 'behavior',
-    title: { vi: 'Superset Player Behavior Dashboard', en: 'Superset Player Behavior Dashboard' },
-    caption: {
-      vi: 'Ảnh chụp KPI DAU, ARPDAU, Funnel 4 bước và cơ cấu doanh thu IAP vs Ads.',
-      en: 'Screenshot of DAU, ARPDAU, 4-step Funnel, and IAP vs Ads revenue breakdown.',
+    id: 'airflow-dags-list',
+    status: 'collected',
+    category: { vi: 'Orchestration', en: 'Orchestration' },
+    title: {
+      vi: 'Airflow 3 Web UI — Danh sách 3 DAGs (85.211.196.207:8080)',
+      en: 'Airflow 3 Web UI — 3 DAGs Overview (85.211.196.207:8080)',
     },
-    evidenceFile: 'superset-behavior.png',
-    accentColor: '#fa4092',
-  },
-  {
-    id: 'airflow',
-    title: { vi: 'Airflow 3 DAGs & Asset Graph', en: 'Airflow 3 DAGs & Asset Graph' },
     caption: {
-      vi: 'Ảnh chụp 3 DAG chạy xanh (customer_behavior_etl, ads_fact_daily, gold_mart_build).',
-      en: 'Screenshot of green DAG runs (customer_behavior_etl, ads_fact_daily, gold_mart_build).',
+      vi: 'Đã chụp danh sách ads_fact_daily, customer_behavior_etl, và gold_mart_build trên Airflow 3.4.0.',
+      en: 'Captured ads_fact_daily, customer_behavior_etl, and gold_mart_build DAG list on Airflow 3.4.0.',
     },
     evidenceFile: 'airflow-dags.png',
-    accentColor: '#edb23f',
   },
   {
-    id: 'grafana',
-    title: { vi: 'Grafana & Prometheus Monitor', en: 'Grafana & Prometheus Monitor' },
+    id: 'github-actions-workflows',
+    status: 'collected',
+    category: { vi: 'CI/CD & FinOps', en: 'CI/CD & FinOps' },
+    title: {
+      vi: 'GitHub Actions — All Workflows (CD + Auto Start/Stop VM1 & VM2)',
+      en: 'GitHub Actions — All Workflows (CD + Auto Start/Stop VM1 & VM2)',
+    },
     caption: {
-      vi: 'Ảnh chụp CPU, RAM, Docker Containers trên VM1 & VM2.',
-      en: 'Screenshot of CPU, RAM, and Docker Containers across VM1 & VM2.',
+      vi: 'Đã chụp 57 workflow runs gồm CD Deploy to Azure VM, VM1 Auto Start/Stop và Auto Start/Stop VM2.',
+      en: 'Captured 57 workflow runs including CD Deploy to Azure VM and FinOps VM1/VM2 schedules.',
+    },
+    evidenceFile: 'github-actions.png',
+  },
+  {
+    id: 'grafana-node-exporter',
+    status: 'collected',
+    category: { vi: 'Observability (1/3)', en: 'Observability (1/3)' },
+    title: {
+      vi: 'Grafana Node Exporter Full (CPU, RAM, Disk, Network)',
+      en: 'Grafana Node Exporter Full (CPU, RAM, Disk, Network)',
+    },
+    caption: {
+      vi: 'Đã chụp Dashboard Node Exporter giám sát tài nguyên VM jde-project (85.211.196.207:9100).',
+      en: 'Captured Node Exporter dashboard monitoring jde-project VM resources.',
     },
     evidenceFile: 'grafana-monitor.png',
-    accentColor: '#00b67d',
   },
   {
-    id: 'api',
-    title: { vi: 'FastAPI Swagger /docs & Response', en: 'FastAPI Swagger /docs & Response' },
-    caption: {
-      vi: 'Ảnh chụp Swagger UI hoặc JSON response trả về từ AWS Redshift.',
-      en: 'Screenshot of Swagger UI or live JSON response queried from AWS Redshift.',
+    id: 'azure-vm-jde',
+    status: 'collected',
+    category: { vi: 'Cloud Infra', en: 'Cloud Infra' },
+    title: {
+      vi: 'Azure Portal — VM jde-project (Standard B2as v2, 2 vCPUs, 8 GiB)',
+      en: 'Azure Portal — VM jde-project (Standard B2as v2, 2 vCPUs, 8 GiB)',
     },
-    evidenceFile: 'fastapi-docs.png',
-    accentColor: '#6d1233',
+    caption: {
+      vi: 'Đã chụp cấu hình máy ảo VM1 trên Azure Portal (Ubuntu 24.04, Public IP 85.211.196.207).',
+      en: 'Captured VM1 configuration in Azure Portal (Ubuntu 24.04, Public IP 85.211.196.207).',
+    },
+    evidenceFile: 'azure-vm-jde.png',
   },
   {
-    id: 'discord',
-    title: { vi: 'Discord SLA & Data Contract Alerts', en: 'Discord SLA & Data Contract Alerts' },
-    caption: {
-      vi: 'Ảnh chụp bot Discord thông báo hoàn thành pipeline trước SLA 08:30 VN.',
-      en: 'Screenshot of Discord bot reporting pipeline completion before the 08:30 VN SLA.',
+    id: 'docker-compose-vms',
+    status: 'collected',
+    category: { vi: 'Containers', en: 'Containers' },
+    title: {
+      vi: 'SSH docker compose ps — VM1 (Airflow + FastAPI) & VM2 (Superset + Grafana)',
+      en: 'SSH docker compose ps — VM1 (Airflow + FastAPI) & VM2 (Superset + Grafana)',
     },
-    evidenceFile: 'discord-alert.png',
-    accentColor: '#4bc1ef',
+    caption: {
+      vi: 'Đã chụp terminal docker compose ps trên cả hai VM xác nhận tất cả container đều healthy.',
+      en: 'Captured docker compose ps terminals on both VMs showing healthy containers.',
+    },
+    evidenceFile: 'docker-compose-ps.png',
+  },
+
+  // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
+  {
+    id: 'missing-row-growth-query',
+    status: 'missing',
+    category: { vi: 'Thiếu #1 · Warehouse', en: 'Missing #1 · Warehouse' },
+    title: {
+      vi: 'Query COUNT(*) GROUP BY report_date & Schema tầng ads',
+      en: 'COUNT(*) GROUP BY report_date Query & ads Schema',
+    },
+    caption: {
+      vi: 'Đề bài yêu cầu ảnh query chứng minh số dòng tăng dần theo từng ngày ở các bảng Data Warehouse.',
+      en: 'Rubric requires query screenshot proving daily row count growth across warehouse tables.',
+    },
+    missingNote: {
+      vi: 'Cần chụp thêm kết quả query SELECT report_date, COUNT(*) FROM gold.ua_roas_daily GROUP BY 1 ORDER BY 1 (và bảng ads.fact_ad_country_daily).',
+      en: 'Need screenshot of SELECT report_date, COUNT(*) GROUP BY 1 ORDER BY 1 across gold and ads tables.',
+    },
+    evidenceFile: 'missing-dw-row-growth.png',
+  },
+  {
+    id: 'missing-airflow-7d-grid',
+    status: 'missing',
+    category: { vi: 'Thiếu #2 · Airflow 7 ngày', en: 'Missing #2 · Airflow 7-Day Grid' },
+    title: {
+      vi: 'Airflow Grid View chi tiết >= 7 ngày chạy tự động theo lịch',
+      en: 'Airflow Grid View >= 7 Scheduled Days (Green)',
+    },
+    caption: {
+      vi: 'Hiện mới có ảnh tổng DAGs list và vẫn còn vài run đỏ ở customer_behavior_etl / gold_mart_build.',
+      en: 'Currently only have DAGs list overview with a few red runs visible.',
+    },
+    missingNote: {
+      vi: 'Cần mở Grid View từng DAG chứng minh >= 7 ngày liên tiếp màu xanh (scheduled run, không trigger tay).',
+      en: 'Capture detailed Grid View showing >= 7 consecutive green scheduled runs without manual triggers.',
+    },
+    evidenceFile: 'missing-airflow-7d-grid.png',
+  },
+  {
+    id: 'missing-cd-and-pr',
+    status: 'missing',
+    category: { vi: 'Thiếu #3 · Git & CD', en: 'Missing #3 · Git & CD' },
+    title: {
+      vi: 'Chi tiết CD Run thành công & Pull Request (PR) đã merge',
+      en: 'CD Run Detail & Merged Pull Request (PR)',
+    },
+    caption: {
+      vi: 'Mục Normal/Hard/Super Hard yêu cầu ảnh PR đã merge và log CD run chi tiết.',
+      en: 'Rubric requires screenshot of a merged PR and detailed CD deployment run.',
+    },
+    missingNote: {
+      vi: 'Cần chụp 1 PR đã merge trên GitHub và trang chi tiết step của workflow CD Deploy to Azure VM.',
+      en: 'Capture 1 merged PR and expanded step logs of CD Deploy to Azure VM.',
+    },
+    evidenceFile: 'missing-cd-pr-merged.png',
+  },
+  {
+    id: 'missing-reconciliation-and-log',
+    status: 'missing',
+    category: { vi: 'Thiếu #4 · Đối soát & Nhật ký', en: 'Missing #4 · Reconciliation & Log' },
+    title: {
+      vi: 'Bảng đối soát 7 ngày x 3 kênh Ads + Nhật ký vận hành & Incident Report',
+      en: '7-Day x 3-Channel Reconciliation Table + Incident Log',
+    },
+    caption: {
+      vi: 'Bắt buộc đối soát tổng spend/installs với Ads Manager (sai số <= 0.1%) và ghi nhật ký sự cố 7 ngày.',
+      en: 'Mandatory 7-day reconciliation against Ads Manager (<= 0.1% diff) plus daily ops/incident log.',
+    },
+    missingNote: {
+      vi: 'Cần ảnh/bảng đối soát Meta/TikTok/Google trong 7 ngày và tài liệu ghi nhận các lỗi đã xử lý (vd lỗi ép kiểu dấu phẩy Redshift).',
+      en: 'Add 7-day reconciliation sheet across Meta/TikTok/Google and incident reports for issues resolved.',
+    },
+    evidenceFile: 'missing-reconciliation-log.png',
+  },
+  {
+    id: 'missing-grafana-3-and-discord',
+    status: 'missing',
+    category: { vi: 'Thiếu #5 · Grafana (2/3) & Discord', en: 'Missing #5 · Grafana (2/3) & Discord' },
+    title: {
+      vi: '2 Dashboard Grafana còn lại (Container, Pipeline) + Ảnh Discord Alert',
+      en: '2 More Grafana Dashboards + Discord SLA Alert Screenshot',
+    },
+    caption: {
+      vi: 'Mục Hard/Super Hard yêu cầu đủ 3 dashboard Grafana và ảnh alert bắn về Discord/Email.',
+      en: 'Hard/Super Hard rubric requires 3 Grafana dashboards plus Discord/Email alert proof.',
+    },
+    missingNote: {
+      vi: 'Mới có 1 ảnh Node Exporter; cần chụp thêm Container/cAdvisor, Pipeline/BigQuery cost và tin nhắn bot Discord trước 08:30 VN.',
+      en: 'Have 1 Node Exporter screenshot; still need Container/Pipeline dashboards and live Discord bot alert message.',
+    },
+    evidenceFile: 'missing-grafana-discord.png',
+  },
+  {
+    id: 'missing-bi-dashboards-and-lessons',
+    status: 'missing',
+    category: { vi: 'Thiếu #6 · Super Hard BI & Bài học', en: 'Missing #6 · Super Hard BI & Lessons' },
+    title: {
+      vi: 'Ảnh từng trang Superset Dashboard + Trang Insight + 5 Bài học rút ra',
+      en: 'Superset Dashboard Pages + Insight Page + 5 Lessons Learned',
+    },
+    caption: {
+      vi: 'Mục Super Hard cần ảnh chụp rõ ràng từng trang Dashboard kinh doanh, trang Insight và 5 điều sẽ làm khác nếu làm lại.',
+      en: 'Super Hard tier requires screenshots of BI dashboard pages, Insight summary, and 5 lessons learned.',
+    },
+    missingNote: {
+      vi: 'Chụp lại Superset Marketing & Behavior (khi VM2 mở) + tổng hợp trang Insight & 5 bài học rút ra để lưu trữ vĩnh viễn.',
+      en: 'Capture Superset Marketing & Behavior pages plus business insight & 5 lessons learned.',
+    },
+    evidenceFile: 'missing-superset-bi-lessons.png',
   },
 ];
 
@@ -466,7 +503,12 @@ export const AIRFLOW_PREVIEW_DAGS = [
     dagId: 'customer_behavior_etl',
     schedule: 'Daily 06:00 VN',
     trigger: 'Cron',
-    tasks: ['extract_ga4_bigquery', 'load_s3_bronze_watermark', 'transform_11_silver_tables', 'dq_behavior_checks'],
+    tasks: [
+      'extract_ga4_bigquery',
+      'load_s3_bronze_watermark',
+      'transform_11_silver_tables',
+      'dq_behavior_checks',
+    ],
     producesAsset: 'redshift://silver/behavior_ready',
     lastRun: 'SUCCESS · 06:42 VN',
   },
@@ -474,7 +516,12 @@ export const AIRFLOW_PREVIEW_DAGS = [
     dagId: 'ads_fact_daily',
     schedule: 'Daily 06:15 VN',
     trigger: 'Cron',
-    tasks: ['extract_meta_ads', 'extract_tiktok_ads', 'extract_google_ads', 'unify_usd_silver_rollup'],
+    tasks: [
+      'extract_meta_ads',
+      'extract_tiktok_ads',
+      'extract_google_ads',
+      'unify_usd_silver_rollup',
+    ],
     producesAsset: 'redshift://silver/marketing_ready',
     lastRun: 'SUCCESS · 06:51 VN',
   },
@@ -498,7 +545,7 @@ export const MARKETING_PREVIEW_METRICS = {
   byChannel: [
     { channel: 'Meta Ads', spend: 68400, installs: 89200, cpi: 0.77, roas: 1.42, color: '#ff6a00' },
     { channel: 'Google Ads', spend: 47200, installs: 58900, cpi: 0.80, roas: 1.31, color: '#00b67d' },
-    { channel: 'TikTok Ads', spend: 33320, installs: 44350, cpi: 0.75, roas: 1.21, color: '#fa4092' },
+    { channel: 'TikTok Ads', spend: 33320, installs: 44350, cpi: 0.75, roas: 1.21, color: '#d97706' },
   ],
   costAlerts: [
     { game: 'Candy Crush Saga', platform: 'Meta Ads', spend: '$18,450', avg7d: '$13,200', status: 'SPIKE (+39.8%)' },
@@ -516,8 +563,8 @@ export const BEHAVIOR_PREVIEW_METRICS = {
   ],
   funnel: [
     { step: '1. Sessions', count: 692400, pct: 100, color: '#ff6a00' },
-    { step: '2. Engaged Sessions', count: 540100, pct: 78, color: '#edb23f' },
-    { step: '3. Levels Started', count: 471200, pct: 68, color: '#fa4092' },
+    { step: '2. Engaged Sessions', count: 540100, pct: 78, color: '#d97706' },
+    { step: '3. Levels Started', count: 471200, pct: 68, color: '#595554' },
     { step: '4. Levels Won', count: 322300, pct: 46.5, color: '#00b67d' },
   ],
   monetization: [

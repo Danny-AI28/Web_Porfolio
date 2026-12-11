@@ -8,7 +8,7 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
       <KpiMetricGrid items={MARKETING_PREVIEW_METRICS.kpis} />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border-2 border-[#462c17] bg-white p-4">
+        <div className="rounded-2xl border border-[#462c17]/20 bg-white p-4">
           <h4 className="font-display text-sm font-bold text-[#462c17]">
             {locale === 'vi'
               ? 'Hiệu suất theo Kênh Ads (gold.ua_roas_daily)'
@@ -37,7 +37,7 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="rounded-2xl border-2 border-[#462c17] bg-white p-4">
+        <div className="rounded-2xl border border-[#462c17]/20 bg-white p-4">
           <h4 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#462c17]">
             <AlertTriangle className="h-4 w-4 text-[#ff6a00]" />
             {locale === 'vi'
@@ -61,10 +61,10 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
                   <span
                     className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                       item.status.startsWith('SPIKE')
-                        ? 'bg-[#fa4092]/20 text-[#6d1233]'
+                        ? 'bg-[#ff6a00]/15 text-[#c2410c]'
                         : item.status.startsWith('DROP')
-                          ? 'bg-[#edb23f]/25 text-[#683105]'
-                          : 'bg-[#00b67d]/20 text-[#00835a]'
+                          ? 'bg-[#fffbeb] text-[#92400e]'
+                          : 'bg-[#ecfdf5] text-[#065f46]'
                     }`}
                   >
                     {item.status}

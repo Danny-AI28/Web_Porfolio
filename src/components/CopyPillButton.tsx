@@ -26,7 +26,7 @@ export function CopyPillButton({ label, value, className }: CopyPillButtonProps)
       onClick={handleCopy}
       className={
         className ??
-        'flex items-center gap-1 rounded-full border border-[#462c17] bg-[#fffaeb] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#462c17] hover:bg-[#f5d346]'
+        'flex items-center gap-1 rounded-full border border-[#462c17]/25 bg-[#fffaeb] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#462c17] hover:bg-[#ff6a00]/15'
       }
     >
       {copied ? <Check className="h-3 w-3 text-[#00835a]" /> : <Copy className="h-3 w-3" />}

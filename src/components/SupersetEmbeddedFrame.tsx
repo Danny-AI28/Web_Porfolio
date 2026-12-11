@@ -62,7 +62,7 @@ export function SupersetEmbeddedFrame({ config, locale }: SupersetEmbeddedFrameP
   }, [config.dashboardId, config.domain, config.guestTokenUrl]);
 
   return (
-    <div className="relative h-[640px] w-full overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
+    <div className="relative h-[640px] w-full overflow-hidden rounded-2xl border border-[#462c17]/25 bg-[#f7f4ef]">
       <div
         ref={mountRef}
         className="h-full w-full [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0"
@@ -87,7 +87,7 @@ export function SupersetEmbeddedFrame({ config, locale }: SupersetEmbeddedFrameP
               ? 'Không thể tải Superset Embedded Dashboard'
               : 'Unable to load Superset Embedded Dashboard'}
           </p>
-          <p className="max-w-lg font-mono text-[11px] text-[#6d1233]">{errorMsg}</p>
+          <p className="max-w-lg font-mono text-[11px] text-[#92400e]">{errorMsg}</p>
           <p className="max-w-lg text-[#595554]">
             {locale === 'vi'
               ? 'Kiểm tra VM1 (FastAPI :8000) và VM2 (Superset :8088) đang bật, hoặc chuyển sang tab Minh chứng / Interactive Preview.'

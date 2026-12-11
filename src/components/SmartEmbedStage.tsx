@@ -41,10 +41,10 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
 
   return (
     <div className="king-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#462c17] bg-[#fffaeb] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#462c17]/15 bg-[#fffaeb] px-4 py-3">
         <div className="flex items-center gap-2.5">
           <span
-            className="inline-block h-3.5 w-3.5 rounded-full border-2 border-[#462c17]"
+            className="inline-block h-3.5 w-3.5 rounded-full border border-[#462c17]/40"
             style={{ backgroundColor: surface.accentColor }}
           />
           <div>
@@ -63,7 +63,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-full border-2 border-[#462c17] bg-[#f0eadf] p-0.5">
+          <div className="flex rounded-full border border-[#462c17]/25 bg-[#f0eadf] p-0.5">
             <button
               type="button"
               onClick={() => setEmbedMode('interactive')}
@@ -93,7 +93,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
               onClick={() => setEmbedMode('evidence')}
               className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
                 embedMode === 'evidence'
-                  ? 'bg-[#6d1233] text-white shadow-sm'
+                  ? 'bg-[#462c17] text-white shadow-sm'
                   : 'text-[#462c17] hover:bg-white/60'
               }`}
             >
@@ -117,7 +117,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             href={surface.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="king-btn flex items-center gap-1.5 rounded-full bg-[#f5d346] px-3.5 py-1 text-xs font-extrabold text-[#462c17]"
+            className="king-btn flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#462c17] hover:bg-[#fffaeb]"
           >
             <span>{locale === 'vi' ? 'Mở trực tiếp' : 'Open Direct'}</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -132,7 +132,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             {surface.goldTables.map((tbl) => (
               <span
                 key={tbl}
-                className="rounded-md border border-[#462c17]/30 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#6d1233]"
+                className="rounded-md border border-[#462c17]/20 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#462c17]"
               >
                 {tbl}
               </span>
@@ -178,14 +178,14 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             </>
           ) : (
             <>
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#edb23f] bg-[#fffaeb] px-3.5 py-2.5 text-xs text-[#462c17]">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#d97706]/40 bg-[#fffbeb] px-3.5 py-2.5 text-xs text-[#462c17]">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6a00]" />
                 <div className="w-full space-y-2">
                   <p className="font-semibold">{embedHint}</p>
                   {vm2Guide && (
                     <div className="rounded-xl border border-[#462c17]/25 bg-[#2a1a0d] p-3 text-[#fffaeb]">
                       <div className="mb-1.5 flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-[#f5d346]">{vm2Guide.title}</span>
+                        <span className="text-[11px] font-bold text-[#ff6a00]">{vm2Guide.title}</span>
                         <CopyPillButton
                           label={locale === 'vi' ? 'Copy lệnh' : 'Copy snippet'}
                           value={vm2Guide.commands}
@@ -201,7 +201,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
                 </div>
               </div>
 
-              <div className="h-[560px] overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
+              <div className="h-[560px] overflow-hidden rounded-2xl border border-[#462c17]/25 bg-[#f7f4ef]">
                 <iframe
                   key={`${surface.id}-${iframeKey}`}
                   src={surface.url}
@@ -219,11 +219,11 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
         <div className="space-y-3 bg-[#fffcf9] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#462c17]/20 bg-[#fffaeb] px-3.5 py-2 text-xs text-[#462c17]">
             <span>{embedHint}</span>
-            <span className="font-mono font-bold text-[#6d1233]">
+            <span className="font-mono font-bold text-[#462c17]">
               public{surface.defaultEvidencePath}
             </span>
           </div>
-          <div className="overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#f7f4ef]">
+          <div className="overflow-hidden rounded-2xl border border-[#462c17]/25 bg-[#f7f4ef]">
             <EvidenceImage
               src={evidenceSrc}
               alt={`${surface.title[locale]} Evidence`}
@@ -238,8 +238,8 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
                   </p>
                   <p className="mt-1">
                     {locale === 'vi'
-                      ? 'Cuộn xuống phần "Minh chứng vận hành" để tải ảnh lên ngay hoặc lưu vào '
-                      : 'Scroll down to the Evidence Vault to upload a screenshot or save to '}
+                      ? 'Chuyển sang tab "Minh chứng" trên thanh điều hướng để tải ảnh lên hoặc lưu vào '
+                      : 'Switch to the "Evidence" tab in the top navigation to upload a screenshot or save to '}
                     <code className="font-mono font-bold">public{surface.defaultEvidencePath}</code>
                   </p>
                 </div>

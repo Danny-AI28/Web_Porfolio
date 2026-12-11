@@ -1,51 +1,37 @@
-# Spec: King Studio Data Platform Portfolio (Variant A — Arcade Portal)
+# Spec: King Studio Data Platform Portfolio v2 (Tabbed & Streamlined)
 
 ## Problem Statement
 
-Data Analyst & Data Platform Builder Nguyen Doan Hai Duong (`Danny-AI28`) needs a public portfolio website showcasing the **King Studio Data Platform** (`KING-STUDIO-PROJECT`) alongside his full CV profile, styled after `https://www.king.com/game/`. External dashboards (Apache Superset Marketing & Behavior, Apache Airflow 3, Grafana, and FastAPI Swagger) live on Azure VMs that enforce `X-Frame-Options` / `SameSite=Lax` cookies and will eventually be shut down to save cloud costs. Without a resilient **Smart Embed** strategy and an **Evidence Vault**, visitors encounter broken iframes or dead endpoints.
+The v1 portfolio suffered from three UX issues highlighted in user feedback:
+1. All sections were stacked vertically on a single scrolling page, forcing visitors to scroll past unrelated personal CV content before inspecting architecture, dashboards, pipeline code, or evidence.
+2. The color palette used too many competing saturated hues (`#fa4092`, `#6d1233`, `#f5d346`, `#4bc1ef`, `#ff6a00`, `#00b67d`) with heavy 3D shadows.
+3. The Engineering Code Library (`dag_function_lib` covering 13 Python modules in `dags/`) and the Big Project 2 Super Hard evidence checklist (separating already-collected proofs from missing proofs) were not structured into paginated in-frame views.
 
 ## Solution
 
-Deliver a responsive bilingual (`VI` / `EN`) React + TypeScript single-page portfolio using the **Variant A (Arcade Portal)** layout promoted from `prototype/ui-theme`:
+Rebuild the portfolio around **4 switchable top-level Portfolio Sections** (no vertical page sprawl, no personal CV section) with a streamlined **Warm King Cream** palette (`#f7f4ef` canvas, `#fffcf9` cards, `#ff6a00` primary accent, `#00b67d` success/live accent, `#d97706` missing-evidence indicator, subtle `1.5px` espresso borders):
 
-1. **King.com Visual Identity**: Tactile 3D espresso shadows (`#462c17`), warm cream canvas (`#f7f4ef`, `#fffaeb`), King orange (`#ff6a00`), candy pink (`#fa4092`), emerald (`#00b67d`), and deep berry (`#6d1233`) accents.
-2. **Hero & Ecosystem**: Flagship project summary paired with Author mini-card (real GitHub avatar), 10-game King ecosystem ribbon, and 4-stage **Medallion Stage** overview plus the real repository architecture blueprint (`public/images/king-studio-architecture.png`).
-3. **Dashboard Hub (`SmartEmbedStage`)**: Five **Dashboard Surface** tabs (`Superset Marketing`, `Superset Behavior`, `Airflow 3`, `Grafana`, `FastAPI Swagger`), each supporting:
-   - `Interactive Preview` (charts/funnels/DAGs/API explorer derived from real Gold Mart SQL schemas),
-   - `Live Iframe` (direct embedding once VM2 allow-embedding is configured via Cách 1, plus inline VM2 config checklist and **Demo Credentials** copy pills),
-   - `Evidence Snapshot` (archived screenshots for post-VM shutdown viewing), and
-   - **Open Direct** external link.
-4. **Evidence Vault (`EvidenceVault`)**: Browser-persisted screenshot upload + notes per surface/Discord SLA alert, paired with static `public/evidence/*.png` paths for permanent deployment.
-5. **Author Profile**: Full CV section for Nguyen Doan Hai Duong (experience, VNUHCM & UEH education, awards, technical skills, and additional data projects).
-
-## User Stories
-
-1. As a recruiter, I want to switch seamlessly between Vietnamese and English so that I can read the portfolio in my preferred language.
-2. As a technical reviewer, I want to inspect the 4-tier Multi-Cloud Medallion architecture and the 10-game scope so that I understand the data engineering depth immediately.
-3. As a reviewer, I want to explore all 5 **Dashboard Surface** tabs (`Superset Marketing`, `Superset Behavior`, `Airflow 3`, `Grafana`, `FastAPI Docs`) with interactive Gold Mart charts even when VMs are offline.
-4. As the portfolio owner with VM2 active, I want a `Live Iframe` mode with copyable **Demo Credentials** and exact VM2 allow-embedding instructions so I can embed Superset and Grafana directly inside my portfolio app.
-5. As a developer evaluating the **FastAPI** serving layer, I want to test live `/api/v1/*` endpoints with an optional `x-api-key` and `game_name` filter, or inspect schema-accurate sample JSON payloads when VM1 is sleeping.
-6. As the portfolio owner planning to shut down Azure VMs later, I want an **Evidence Vault** where I can upload/preview screenshots and map permanent `public/evidence/*.png` files so proof remains visible forever.
-7. As a hiring manager, I want to review Hai Duong's real GitHub avatar, work experience, education, research awards, and technical skills in one place.
+1. **Tổng thể & Kiến trúc (`overview`, default)**: Project context (10 King mobile games), two core business goals (data ready before 08:00/08:30 SLA via FastAPI + direct Manager dashboards), three real engineering challenges, and the Multi-Cloud architecture blueprint (`king-studio-architecture.png`).
+2. **Dashboard + Airflow + API + Grafana (`dashboards`)**: Preserves all 5 **Dashboard Surface** sub-tabs (`Superset Marketing`, `Superset Behavior`, `Airflow 3`, `Grafana`, `FastAPI Docs`), including `@superset-ui/embedded-sdk` Guest Token embedding, Demo Credentials, Interactive Previews, and Evidence Snapshots.
+3. **Tâm đắc Pipeline (`pipeline` — `dag_function_lib`)**: Displays the overall 3-DAG Asset-Triggered ETL Call Graph at the top, followed by an in-frame **numbered pagination viewer (`1..13`)** plus quick `def` function filter covering all 13 modules and functions in `dags/`.
+4. **Minh chứng vận hành (`evidence`)**: Separates **Evidence Slot** items by **Evidence Status** (`all` | `collected` | `missing` per the Big Project 2 Super Hard rubric), rendered inside a numbered pagination frame (`1..N`) with screenshot upload, note persistence, and exact missing-requirement guidance.
 
 ## Implementation Decisions
 
-- **Promoted Layout**: Fold `VariantA` from `prototype/ui-theme` into modular production components (`Navbar`, `HeroSection`, `MedallionSection`, `DashboardHub`, `SmartEmbedStage`, `EvidenceVault`, `AuthorProfileSection`); remove `VariantB`, `VariantC`, and `PrototypeSwitcher` from `master` while keeping `prototype/ui-theme` branch as primary source.
-- **Deep Modules (`codebase-design`)**:
-  - `evidenceStore`: Inject `Storage` adapter behind a 4-method interface (`getAll`, `save`, `remove`, `resolveSrc`) hiding JSON serialization, quota safety, and static path fallback.
-  - `liveApiClient`: Inject `fetch` adapter behind `queryEndpoint(path, options)` hiding URL query building, `x-api-key` header injection, abort timeout, and FinOps offline error formatting.
-  - `surfaceEmbed`: Pure domain policy functions (`getEmbedHint`, `formatCopyValue`) governing **Embed Mode** behavior uniformly across all 5 **Dashboard Surface** definitions.
-- **Bilingual Copy**: Centralized `locale: 'vi' | 'en'` toggle across all sections, defaulting to `'vi'`.
+- **Removed**: `AuthorProfileSection` and personal CV data from the rendered portfolio.
+- **Navigation State**: Top `Navbar` switches active `PortfolioSection` (`'overview' | 'dashboards' | 'pipeline' | 'evidence'`), defaulting to `'overview'`.
+- **Deep Modules**:
+  - Retain `evidenceStore` and `liveApiClient` seams unchanged.
+  - Add pure filter/pagination helpers in `src/domain/dagLibrary.ts` (`filterModulesByQuery`, `paginateItems`) and `evidenceStatus` filtering in `EvidenceVault`.
+- **Palette**: Replace multi-color candy rainbow badges and thick `5px` shadows with Warm King Cream (`#ff6a00` primary, `#00b67d` success, `#d97706` amber warning, subtle `1.5px` border).
 
 ## Testing Decisions
 
-- Use Vitest + Testing Library (`jsdom`), testing strictly at public seams without mocking internal modules:
-  - **Seam 1 (`evidenceStore`)**: Test against an in-memory `Storage` fake for save/load/remove, malformed JSON recovery, and uploaded-vs-static `resolveSrc` precedence.
-  - **Seam 2 (`liveApiClient`)**: Test against a fake `fetch` boundary for query param construction (`limit`, `offset`, `game_name`), `x-api-key` header passing, HTTP error reporting, and network failure fallback messages.
-  - **Seam 3 (`App` UI integration)**: Test rendered user flows via DOM queries and `userEvent` / `fireEvent` (locale toggle `VI`/`EN`, switching between the 5 **Dashboard Surface** tabs, switching **Embed Mode**, filtering FastAPI endpoints, and rendering CV sections).
+- Test `dagLibrary` filtering & pagination at the pure module seam.
+- Test `App` tab switching across all 4 **Portfolio Section** tabs (`overview`, `dashboards`, `pipeline`, `evidence`), numbered `1..13` pagination + `def` search inside `dag_function_lib`, and `collected` vs `missing` filtering inside `EvidenceVault`.
+- Preserve all existing `evidenceStore`, `liveApiClient`, and `surfaceEmbed` tests.
 
 ## Out of Scope
 
-- Automated SSH provisioning or modifying remote Azure VM1/VM2 containers from the browser.
-- Bypassing `X-Frame-Options` or `SameSite=Lax` browser protections via unauthorized proxies.
-- Multi-page routing or backend persistence server for uploaded screenshots.
+- Cropping low-res images out of the user's feedback PDF (slots are prepared for crisp original PNG uploads).
+- Changing backend FastAPI or VM2 Superset Guest Token endpoints.
