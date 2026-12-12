@@ -1,7 +1,6 @@
-export interface StorageLike {
-  getItem: (key: string) => string | null;
-  setItem: (key: string, value: string) => void;
-}
+import { createJsonStorageMap, type StorageLike } from './jsonStorageMap';
+
+export type { StorageLike };
 
 export interface EvidenceEntry {
   dataUrl?: string;
@@ -17,48 +16,26 @@ const EVIDENCE_STORAGE_KEY = 'king_studio_evidence_map_v1';
  * Deep module hiding Evidence Snapshot persistence, note persistence,
  * malformed JSON recovery, and uploaded-vs-static image resolution.
  */
-export function createEvidenceStore(storage: StorageLike | null = getBrowserStorage()) {
-  const readAll = (): EvidenceMap => {
-    if (!storage) return {};
-    try {
-      const raw = storage.getItem(EVIDENCE_STORAGE_KEY);
-      if (!raw) return {};
-      const parsed: unknown = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' ? (parsed as EvidenceMap) : {};
-    } catch {
-      return {};
-    }
-  };
-
-  const writeAll = (next: EvidenceMap): void => {
-    if (!storage) return;
-    try {
-      storage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore quota errors so UI preview continues working
-    }
-  };
+export function createEvidenceStore(storage?: StorageLike | null) {
+  const mapStore = createJsonStorageMap<EvidenceEntry>(EVIDENCE_STORAGE_KEY, storage);
 
   return {
-    getAll: readAll,
+    getAll: mapStore.readAll,
     save: (slotId: string, entry: EvidenceEntry): EvidenceMap => {
-      const current = readAll()[slotId] ?? {};
-      const next = { ...readAll(), [slotId]: { ...current, ...entry } };
-      writeAll(next);
+      const currentMap = mapStore.readAll();
+      const merged = { ...(currentMap[slotId] ?? {}), ...entry };
+      const next = { ...currentMap, [slotId]: merged };
+      mapStore.writeAll(next);
       return next;
     },
     remove: (slotId: string): EvidenceMap => {
-      const next = { ...readAll() };
+      const next = { ...mapStore.readAll() };
       delete next[slotId];
-      writeAll(next);
+      mapStore.writeAll(next);
       return next;
     },
     resolveSrc: (slotId: string, staticFallbackPath: string): string => {
-      return readAll()[slotId]?.dataUrl ?? staticFallbackPath;
+      return mapStore.readAll()[slotId]?.dataUrl ?? staticFallbackPath;
     },
   };
-}
-
-function getBrowserStorage(): StorageLike | null {
-  return typeof window !== 'undefined' ? window.localStorage : null;
 }

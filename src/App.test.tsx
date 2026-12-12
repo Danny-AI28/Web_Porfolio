@@ -78,6 +78,14 @@ describe('King Studio Portfolio App v2', () => {
       'https://game.malaysiawest.cloudapp.azure.com/api/v1/user-daily?limit=5&offset=0&game_name=Candy+Crush+Saga',
       expect.any(Object),
     );
+
+    // Save the live response snapshot and verify it persists after switching tabs
+    fireEvent.click(screen.getByRole('button', { name: /Lưu kết quả/i }));
+    fireEvent.click(screen.getByRole('button', { name: '/api/v1/ua-roas' }));
+    fireEvent.click(screen.getByRole('button', { name: '/api/v1/user-daily' }));
+    expect(screen.getByText(/SAVED SNAPSHOT/i)).toBeInTheDocument();
+    expect(screen.getByText(/"dau": 500/i)).toBeInTheDocument();
+
     fetchSpy.mockRestore();
   });
 
