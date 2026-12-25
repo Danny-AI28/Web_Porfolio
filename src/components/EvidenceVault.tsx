@@ -1,9 +1,22 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Camera, Check, CheckCircle2, ImagePlus, Trash2 } from 'lucide-react';
+import {
+  AlertTriangle,
+  Camera,
+  Check,
+  CheckCircle2,
+  ImagePlus,
+  Plus,
+  Trash2,
+} from 'lucide-react';
 import { EVIDENCE_SLOTS, type EvidenceStatus, type Locale } from '../data/portfolioData';
-import { paginateItems } from '../domain/pagination';
+import {
+  createCustomEvidenceStore,
+  type CustomEvidenceItem,
+} from '../domain/customEvidenceStore';
 import { createEvidenceStore, type EvidenceMap } from '../domain/evidenceStore';
+import { paginateItems } from '../domain/pagination';
 import { toRepoEvidencePath, toStaticEvidenceUrl } from '../domain/surfaceEmbed';
+import { AddCustomEvidenceForm, type NewCustomEvidenceInput } from './AddCustomEvidenceForm';
 import { EvidenceImage } from './EvidenceImage';
 import { NumberPagination } from './NumberPagination';
 
@@ -13,27 +26,78 @@ interface EvidenceVaultProps {
 
 type EvidenceFilter = 'all' | EvidenceStatus;
 
+interface UnifiedEvidenceCard {
+  id: string;
+  isCustom: boolean;
+  status: EvidenceStatus;
+  categoryLabel: string;
+  titleLabel: string;
+  captionLabel: string;
+  missingNoteLabel?: string;
+  previewSrc: string;
+  note: string;
+  updatedAt?: string;
+  staticPathLabel: string;
+}
+
 const PAGE_SIZE = 3;
 
 export function EvidenceVault({ locale }: EvidenceVaultProps) {
   const store = useMemo(() => createEvidenceStore(), []);
+  const customStore = useMemo(() => createCustomEvidenceStore(), []);
+
   const [evidenceMap, setEvidenceMap] = useState<EvidenceMap>(() => store.getAll());
+  const [customItems, setCustomItems] = useState<CustomEvidenceItem[]>(() => customStore.list());
   const [savedSlot, setSavedSlot] = useState<string | null>(null);
   const [filter, setFilter] = useState<EvidenceFilter>('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const [showAddForm, setShowAddForm] = useState(false);
 
-  const collectedCount = EVIDENCE_SLOTS.filter((s) => s.status === 'collected').length;
-  const missingCount = EVIDENCE_SLOTS.filter((s) => s.status === 'missing').length;
+  const allCards = useMemo<UnifiedEvidenceCard[]>(() => {
+    const mappedCustom: UnifiedEvidenceCard[] = customItems.map((item) => ({
+      id: item.id,
+      isCustom: true,
+      status: 'collected',
+      categoryLabel: item.category,
+      titleLabel: item.title,
+      captionLabel: item.caption || (locale === 'vi' ? 'Minh chứng bổ sung' : 'Custom evidence'),
+      previewSrc: item.dataUrl,
+      note: item.note ?? '',
+      updatedAt: item.updatedAt,
+      staticPathLabel: 'Browser Storage (Custom)',
+    }));
 
-  const filteredSlots = useMemo(
-    () =>
-      filter === 'all' ? EVIDENCE_SLOTS : EVIDENCE_SLOTS.filter((slot) => slot.status === filter),
-    [filter],
+    const mappedBuiltIn: UnifiedEvidenceCard[] = EVIDENCE_SLOTS.map((slot) => {
+      const entry = evidenceMap[slot.id];
+      return {
+        id: slot.id,
+        isCustom: false,
+        status: slot.status,
+        categoryLabel: slot.category[locale],
+        titleLabel: slot.title[locale],
+        captionLabel: slot.caption[locale],
+        missingNoteLabel: slot.missingNote?.[locale],
+        previewSrc: entry?.dataUrl ?? toStaticEvidenceUrl(slot.evidenceFile),
+        note: entry?.note ?? '',
+        updatedAt: entry?.updatedAt,
+        staticPathLabel: toRepoEvidencePath(slot.evidenceFile),
+      };
+    });
+
+    return [...mappedCustom, ...mappedBuiltIn];
+  }, [customItems, evidenceMap, locale]);
+
+  const collectedCount = allCards.filter((c) => c.status === 'collected').length;
+  const missingCount = allCards.filter((c) => c.status === 'missing').length;
+
+  const filteredCards = useMemo(
+    () => (filter === 'all' ? allCards : allCards.filter((c) => c.status === filter)),
+    [allCards, filter],
   );
 
   const pagination = useMemo(
-    () => paginateItems(filteredSlots, currentPage, PAGE_SIZE),
-    [filteredSlots, currentPage],
+    () => paginateItems(filteredCards, currentPage, PAGE_SIZE),
+    [filteredCards, currentPage],
   );
 
   const handleFilterChange = (next: EvidenceFilter) => {
@@ -41,28 +105,52 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
     setCurrentPage(1);
   };
 
-  const handleFileUpload = (slotId: string, file: File | undefined) => {
+  const handleCreateCustom = (input: NewCustomEvidenceInput) => {
+    customStore.add({
+      id: `custom-${Date.now()}`,
+      title: input.title,
+      category: input.category,
+      caption: input.caption,
+      dataUrl: input.dataUrl,
+      updatedAt: new Date().toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US'),
+    });
+    setCustomItems(customStore.list());
+    setShowAddForm(false);
+    setFilter('all');
+    setCurrentPage(1);
+  };
+
+  const handleFileUpload = (card: UnifiedEvidenceCard, file: File | undefined) => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== 'string') return;
-      const next = store.save(slotId, {
-        dataUrl: reader.result,
-        updatedAt: new Date().toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US'),
-      });
-      setEvidenceMap(next);
-      setSavedSlot(slotId);
+      const updatedAt = new Date().toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US');
+      if (card.isCustom) {
+        setCustomItems(customStore.replaceImage(card.id, reader.result, updatedAt));
+      } else {
+        setEvidenceMap(store.save(card.id, { dataUrl: reader.result, updatedAt }));
+      }
+      setSavedSlot(card.id);
       setTimeout(() => setSavedSlot(null), 2000);
     };
     reader.readAsDataURL(file);
   };
 
-  const handleNoteChange = (slotId: string, note: string) => {
-    setEvidenceMap(store.save(slotId, { note }));
+  const handleNoteChange = (card: UnifiedEvidenceCard, note: string) => {
+    if (card.isCustom) {
+      setCustomItems(customStore.updateNote(card.id, note));
+    } else {
+      setEvidenceMap(store.save(card.id, { note }));
+    }
   };
 
-  const handleClearSlot = (slotId: string) => {
-    setEvidenceMap(store.remove(slotId));
+  const handleClearCard = (card: UnifiedEvidenceCard) => {
+    if (card.isCustom) {
+      setCustomItems(customStore.remove(card.id));
+    } else {
+      setEvidenceMap(store.remove(card.id));
+    }
   };
 
   return (
@@ -83,12 +171,12 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
             </h1>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#595554]">
               {locale === 'vi'
-                ? 'Tách riêng các minh chứng bạn đã chụp (Redshift, Airflow list, Actions, Grafana Node Exporter, Azure VM, Docker ps) với danh sách còn thiếu theo đề bài Super Hard để bạn bổ sung trước khi tắt VM.'
-                : 'Separates collected screenshots from remaining Big Project 2 Super Hard checklist items so you can upload crisp PNGs before shutting down Azure VMs.'}
+                ? 'Tách riêng các minh chứng đã chụp với danh sách còn thiếu theo đề bài Super Hard. Bạn cũng có thể tạo thêm mục minh chứng mới để tải các hình ảnh khác lên.'
+                : 'Separates collected screenshots from remaining Super Hard checklist items. You can also create new custom evidence cards to upload additional screenshots.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleFilterChange('all')}
@@ -98,7 +186,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                   : 'border-[#462c17]/20 bg-[#f7f4ef] text-[#462c17]'
               }`}
             >
-              {locale === 'vi' ? `Tất cả (${EVIDENCE_SLOTS.length})` : `All (${EVIDENCE_SLOTS.length})`}
+              {locale === 'vi' ? `Tất cả (${allCards.length})` : `All (${allCards.length})`}
             </button>
             <button
               type="button"
@@ -124,10 +212,26 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
               <AlertTriangle className="h-3.5 w-3.5" />
               {locale === 'vi' ? `Còn thiếu (${missingCount})` : `Missing (${missingCount})`}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowAddForm((prev) => !prev)}
+              className="king-btn flex items-center gap-1.5 rounded-full bg-[#ff6a00] px-3.5 py-1.5 text-xs font-extrabold text-white"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              {locale === 'vi' ? 'Thêm minh chứng mới' : 'Add New Evidence'}
+            </button>
           </div>
         </div>
 
-        {/* Pagination Toolbar inside Frame */}
+        {showAddForm && (
+          <AddCustomEvidenceForm
+            locale={locale}
+            onAdd={handleCreateCustom}
+            onCancel={() => setShowAddForm(false)}
+          />
+        )}
+
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#462c17]/10 bg-[#f7f4ef] px-4 py-2.5">
           <NumberPagination
             currentPage={pagination.currentPage}
@@ -141,15 +245,12 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
         </div>
 
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {pagination.items.map((slot) => {
-            const entry = evidenceMap[slot.id];
-            const previewSrc = entry?.dataUrl ?? toStaticEvidenceUrl(slot.evidenceFile);
-            const repoPath = toRepoEvidencePath(slot.evidenceFile);
-            const isMissing = slot.status === 'missing';
+          {pagination.items.map((card) => {
+            const isMissing = card.status === 'missing';
 
             return (
               <div
-                key={slot.id}
+                key={card.id}
                 className="flex flex-col justify-between rounded-2xl border border-[#462c17]/20 bg-[#fffcf9] p-4"
               >
                 <div>
@@ -157,8 +258,8 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
                         isMissing
-                          ? 'bg-[#fffbeb] text-[#b45309] border border-[#d97706]/35'
-                          : 'bg-[#ecfdf5] text-[#065f46] border border-[#00b67d]/35'
+                          ? 'border border-[#d97706]/35 bg-[#fffbeb] text-[#b45309]'
+                          : 'border border-[#00b67d]/35 bg-[#ecfdf5] text-[#065f46]'
                       }`}
                     >
                       {isMissing ? (
@@ -166,30 +267,30 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                       ) : (
                         <CheckCircle2 className="h-3 w-3" />
                       )}
-                      {slot.category[locale]}
+                      {card.categoryLabel}
                     </span>
-                    {entry?.updatedAt && (
+                    {card.updatedAt && (
                       <span className="font-mono text-[10px] font-bold text-[#00835a]">
-                        {entry.updatedAt}
+                        {card.updatedAt}
                       </span>
                     )}
                   </div>
 
                   <h3 className="mt-2 font-display text-sm font-bold text-[#462c17]">
-                    {slot.title[locale]}
+                    {card.titleLabel}
                   </h3>
-                  <p className="mt-1 text-xs text-[#595554]">{slot.caption[locale]}</p>
+                  <p className="mt-1 text-xs text-[#595554]">{card.captionLabel}</p>
 
-                  {slot.missingNote && (
+                  {card.missingNoteLabel && (
                     <div className="mt-2 rounded-lg border border-[#d97706]/25 bg-[#fffbeb] px-2.5 py-1.5 text-[11px] text-[#92400e]">
-                      {slot.missingNote[locale]}
+                      {card.missingNoteLabel}
                     </div>
                   )}
 
                   <div className="mt-3 overflow-hidden rounded-xl border border-dashed border-[#462c17]/30 bg-[#f7f4ef]">
                     <EvidenceImage
-                      src={previewSrc}
-                      alt={slot.title[locale]}
+                      src={card.previewSrc}
+                      alt={card.titleLabel}
                       className="h-40 w-full object-cover"
                       fallback={
                         <div className="flex h-40 flex-col items-center justify-center p-3 text-center text-xs text-[#595554]">
@@ -197,7 +298,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                           <span className="font-bold text-[#462c17]">
                             {locale === 'vi' ? 'Chưa tải ảnh gốc' : 'Upload original PNG'}
                           </span>
-                          <span className="mt-1 font-mono text-[10px]">{repoPath}</span>
+                          <span className="mt-1 font-mono text-[10px]">{card.staticPathLabel}</span>
                         </div>
                       }
                     />
@@ -207,8 +308,8 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                 <div className="mt-3 space-y-2">
                   <input
                     type="text"
-                    value={entry?.note ?? ''}
-                    onChange={(e) => handleNoteChange(slot.id, e.target.value)}
+                    value={card.note}
+                    onChange={(e) => handleNoteChange(card, e.target.value)}
                     placeholder={
                       locale === 'vi'
                         ? 'Ghi chú minh chứng (VD: Đã chạy xanh 7 ngày)...'
@@ -219,7 +320,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
 
                   <div className="flex items-center justify-between gap-2">
                     <label className="king-btn flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#ff6a00] px-3 py-1.5 text-xs font-extrabold text-white">
-                      {savedSlot === slot.id ? (
+                      {savedSlot === card.id ? (
                         <>
                           <Check className="h-3.5 w-3.5" />
                           {locale === 'vi' ? 'Đã lưu!' : 'Saved!'}
@@ -234,23 +335,31 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        onChange={(e) => handleFileUpload(slot.id, e.target.files?.[0])}
+                        onChange={(e) => handleFileUpload(card, e.target.files?.[0])}
                       />
                     </label>
 
-                    {(entry?.dataUrl || entry?.note) && (
+                    {(card.isCustom || evidenceMap[card.id]?.dataUrl || evidenceMap[card.id]?.note) && (
                       <button
                         type="button"
-                        onClick={() => handleClearSlot(slot.id)}
+                        onClick={() => handleClearCard(card)}
                         className="rounded-full border border-[#462c17]/30 bg-white p-1.5 text-[#595554] hover:bg-[#f7f4ef]"
-                        title={locale === 'vi' ? 'Xóa dữ liệu tạm' : 'Clear saved slot'}
+                        title={
+                          card.isCustom
+                            ? locale === 'vi'
+                              ? 'Xóa mục minh chứng này'
+                              : 'Delete custom card'
+                            : locale === 'vi'
+                              ? 'Xóa dữ liệu tạm'
+                              : 'Clear saved slot'
+                        }
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     )}
                   </div>
 
-                  <p className="font-mono text-[10px] text-[#595554]">Static path: {repoPath}</p>
+                  <p className="font-mono text-[10px] text-[#595554]">{card.staticPathLabel}</p>
                 </div>
               </div>
             );

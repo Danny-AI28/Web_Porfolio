@@ -119,4 +119,47 @@ describe('King Studio Portfolio App', () => {
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
     expect(persisted[0].value).toBe('Need COUNT(*) screenshot');
   });
+
+  it('creates a new custom evidence card with uploaded image and keeps it persisted', async () => {
+    const originalFileReader = globalThis.FileReader;
+    class FakeFileReader {
+      result: string | null = null;
+      onload: (() => void) | null = null;
+      readAsDataURL() {
+        this.result = 'data:image/png;base64,newcustom';
+        this.onload?.();
+      }
+    }
+    Object.defineProperty(globalThis, 'FileReader', {
+      configurable: true,
+      value: FakeFileReader,
+    });
+
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Thêm minh chứng mới/i }));
+
+    fireEvent.change(screen.getByPlaceholderText(/Tiêu đề minh chứng/i), {
+      target: { value: 'Discord SLA Alert Proof' },
+    });
+    const file = new File(['png'], 'discord-sla.png', { type: 'image/png' });
+    fireEvent.change(screen.getByLabelText(/Choose custom evidence image/i), {
+      target: { files: [file] },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Lưu minh chứng/i }));
+
+    expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Tất cả \(13\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(7\)/i })).toBeInTheDocument();
+
+    unmount();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
+    expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
+
+    Object.defineProperty(globalThis, 'FileReader', {
+      configurable: true,
+      value: originalFileReader,
+    });
+  });
 });
