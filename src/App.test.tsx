@@ -15,12 +15,12 @@ function installFakeStorage() {
   });
 }
 
-describe('King Studio Portfolio App v2', () => {
+describe('King Studio Portfolio App', () => {
   beforeEach(() => {
     installFakeStorage();
   });
 
-  it('defaults to Overview & Architecture without personal CV section', () => {
+  it('defaults to Overview & Architecture with 3 top-level tabs and no Pipeline or CV sections', () => {
     render(<App />);
 
     expect(
@@ -29,24 +29,24 @@ describe('King Studio Portfolio App v2', () => {
     expect(screen.getByText('Mục tiêu bài toán')).toBeInTheDocument();
     expect(screen.getByText('Khó khăn khi thực hiện')).toBeInTheDocument();
 
-    // Personal CV content removed per feedback
+    expect(screen.queryByRole('button', { name: /Tâm đắc Pipeline/i })).not.toBeInTheDocument();
     expect(screen.queryByText('Nguyen Doan Hai Duong')).not.toBeInTheDocument();
-    expect(screen.queryByText('Nha Be Garment Corporation')).not.toBeInTheDocument();
   });
 
-  it('switches between the 4 top-level sections and toggles VI/EN language', () => {
+  it('switches between the 3 top-level sections and toggles VI/EN language', () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: /VI \/ EN/i }));
     expect(
       screen.getByText('King Studio Data Platform — Overview & Architecture'),
     ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /Pipeline Code Lib/i }));
-    expect(screen.getByText(/Pipeline Engineering Library \(dag_function_lib\)/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Dashboards \+ Airflow \+ API \+ Grafana/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Evidence$/i })).toBeInTheDocument();
   });
 
-  it('renders Dashboards + Airflow + API + Grafana tab with all 5 surfaces and live FastAPI test', async () => {
+  it('renders Dashboards + Airflow + API + Grafana tab with all 5 surfaces and saves FastAPI snapshot', async () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValue(
@@ -79,7 +79,6 @@ describe('King Studio Portfolio App v2', () => {
       expect.any(Object),
     );
 
-    // Save the live response snapshot and verify it persists after switching tabs
     fireEvent.click(screen.getByRole('button', { name: /Lưu kết quả/i }));
     fireEvent.click(screen.getByRole('button', { name: '/api/v1/ua-roas' }));
     fireEvent.click(screen.getByRole('button', { name: '/api/v1/user-daily' }));
@@ -89,26 +88,21 @@ describe('King Studio Portfolio App v2', () => {
     fetchSpy.mockRestore();
   });
 
-  it('paginates across 13 dag_function_lib modules and filters functions by def name', () => {
-    render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /Tâm đắc Pipeline/i }));
-
-    expect(screen.getByText(/Trang 1 \/ 13 — dags\/common\/alerts\.py/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: '5' }));
-    expect(screen.getByText(/Trang 5 \/ 13 — dags\/customer_behavior\/Load_silver\.py/i)).toBeInTheDocument();
-
-    fireEvent.change(screen.getByPlaceholderText(/Tìm nhanh hàm def/i), {
-      target: { value: 'def check_data_contract' },
-    });
-    expect(screen.getByText(/Trang 1 \/ 1 — dags\/gold\/mart_builder\.py/i)).toBeInTheDocument();
-  });
-
-  it('splits Evidence Vault into Collected vs Missing items with numbered pagination and note persistence', () => {
+  it('splits Evidence Vault into Collected vs Missing, persists notes, and zooms evidence images on click', () => {
     const { unmount } = render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /Minh chứng/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
     expect(screen.getByRole('button', { name: /Đã có \(6\)/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Còn thiếu \(6\)/i })).toBeInTheDocument();
+
+    // Clicking an evidence image opens the enlarged lightbox modal
+    const firstZoomTrigger = screen.getByRole('button', {
+      name: /Zoom Redshift Query Editor v2/i,
+    });
+    fireEvent.click(firstZoomTrigger);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Close enlarged image/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(6\)/i }));
     expect(
@@ -120,7 +114,7 @@ describe('King Studio Portfolio App v2', () => {
 
     unmount();
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /Minh chứng/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
     fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(6\)/i }));
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
     expect(persisted[0].value).toBe('Need COUNT(*) screenshot');

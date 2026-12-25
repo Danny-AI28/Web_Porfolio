@@ -1,11 +1,11 @@
 # King Studio Portfolio
 
-Domain vocabulary for the King Studio Data Platform portfolio, interactive pipeline library, and evidence hub.
+Domain vocabulary for the King Studio Data Platform portfolio and evidence hub.
 
 ## Language
 
 **Portfolio Section**:
-One of the four top-level navigation tabs (`overview`, `dashboards`, `pipeline`, `evidence`) rendered one at a time without full-page vertical scrolling.
+One of the three top-level navigation tabs (`overview`, `dashboards`, `evidence`) rendered one at a time without full-page vertical scrolling.
 _Avoid_: Page route, scroll section
 
 **Dashboard Surface**:
@@ -15,10 +15,6 @@ _Avoid_: Iframe page, external tab, widget
 **Embed Mode**:
 The rendering state of a **Dashboard Surface**, switching between `Interactive Preview`, `Live Iframe` (including Superset Embedded SDK), and `Evidence Snapshot`.
 _Avoid_: Fallback view, mock mode, demo toggle
-
-**Code Library Module**:
-One of the 13 Python modules documented in `dag_function_lib`, navigated via numbered pagination (`1..13`) or function search inside **Portfolio Section** `pipeline`.
-_Avoid_: Doc card, code snippet, wiki page
 
 **Evidence Slot**:
 A tracked proof item in **Portfolio Section** `evidence`, classified by **Evidence Status** (`collected` or `missing`) against the Big Project 2 Super Hard checklist.

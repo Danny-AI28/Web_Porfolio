@@ -1,6 +1,6 @@
 export type Locale = 'vi' | 'en';
 
-export type PortfolioSection = 'overview' | 'dashboards' | 'pipeline' | 'evidence';
+export type PortfolioSection = 'overview' | 'dashboards' | 'evidence';
 
 export type EmbedMode = 'interactive' | 'iframe' | 'evidence';
 

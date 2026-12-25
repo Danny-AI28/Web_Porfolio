@@ -129,12 +129,10 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
           </span>
           <button
             type="button"
-            onClick={() => onNavigate('pipeline')}
+            onClick={() => onNavigate('evidence')}
             className="text-xs font-bold text-[#ff6a00] hover:underline"
           >
-            {locale === 'vi'
-              ? 'Xem chi tiết hàm ETL (dag_function_lib) →'
-              : 'Explore ETL Code Lib →'}
+            {locale === 'vi' ? 'Xem minh chứng vận hành →' : 'View Operations Evidence →'}
           </button>
         </div>
         <img

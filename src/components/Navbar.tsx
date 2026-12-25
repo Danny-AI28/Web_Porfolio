@@ -1,4 +1,4 @@
-import { BarChart3, Camera, Code2, Crown, GitBranch, Layers } from 'lucide-react';
+import { BarChart3, Camera, Crown, GitBranch, Layers } from 'lucide-react';
 import { PORTFOLIO_LINKS, type Locale, type PortfolioSection } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -22,11 +22,6 @@ const SECTION_TABS: {
     id: 'dashboards',
     label: { vi: 'Dashboard + Airflow + API + Grafana', en: 'Dashboards + Airflow + API + Grafana' },
     icon: BarChart3,
-  },
-  {
-    id: 'pipeline',
-    label: { vi: 'Tâm đắc Pipeline', en: 'Pipeline Code Lib' },
-    icon: Code2,
   },
   {
     id: 'evidence',

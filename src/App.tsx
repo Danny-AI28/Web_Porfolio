@@ -3,7 +3,6 @@ import { DashboardHub } from './components/DashboardHub';
 import { EvidenceVault } from './components/EvidenceVault';
 import { Navbar } from './components/Navbar';
 import { OverviewSection } from './components/OverviewSection';
-import { PipelineLibrarySection } from './components/PipelineLibrarySection';
 import type { Locale, PortfolioSection } from './data/portfolioData';
 
 export function App() {
@@ -26,7 +25,6 @@ export function App() {
           <OverviewSection locale={locale} onNavigate={setActiveSection} />
         )}
         {activeSection === 'dashboards' && <DashboardHub locale={locale} />}
-        {activeSection === 'pipeline' && <PipelineLibrarySection locale={locale} />}
         {activeSection === 'evidence' && <EvidenceVault locale={locale} />}
       </main>
     </div>
