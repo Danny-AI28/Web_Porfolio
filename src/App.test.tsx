@@ -24,8 +24,9 @@ describe('King Studio Portfolio App', () => {
     render(<App />);
 
     expect(
-      screen.getByText('Tổng thể & Kiến trúc King Studio Data Platform'),
+      screen.getByText(/Xây dựng Data Warehouse và Dashboard phục vụ vận hành Marketing/i),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Sản phẩm đầu ra \(Data Warehouse & Dashboards\)/i)).toBeInTheDocument();
     expect(screen.getByText('Mục tiêu bài toán')).toBeInTheDocument();
     expect(screen.getByText('Khó khăn khi thực hiện')).toBeInTheDocument();
 
@@ -38,7 +39,7 @@ describe('King Studio Portfolio App', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /VI \/ EN/i }));
     expect(
-      screen.getByText('King Studio Data Platform — Overview & Architecture'),
+      screen.getByText(/Building Data Warehouse & Analytics Dashboards for King Studio/i),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /Dashboards \+ Airflow \+ API \+ Grafana/i }),

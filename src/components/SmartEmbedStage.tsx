@@ -66,7 +66,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
               }`}
             >
               <Eye className="h-3.5 w-3.5 text-[#ff6a00]" />
-              Interactive Preview
+              {locale === 'vi' ? 'Xem trước (Offline)' : 'Interactive Preview'}
             </button>
             <button
               type="button"
@@ -78,7 +78,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
               }`}
             >
               <Layers className="h-3.5 w-3.5 text-[#00b67d]" />
-              Live Iframe
+              {locale === 'vi' ? 'Chạy trực tiếp (Iframe)' : 'Live Iframe'}
             </button>
             <button
               type="button"
@@ -90,7 +90,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
               }`}
             >
               <Camera className="h-3.5 w-3.5 text-[#462c17]" />
-              {locale === 'vi' ? 'Minh chứng' : 'Evidence Snapshot'}
+              {locale === 'vi' ? 'Ảnh minh chứng' : 'Evidence Snapshot'}
             </button>
           </div>
 

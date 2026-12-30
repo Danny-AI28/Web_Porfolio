@@ -4,10 +4,18 @@ import { getSurfaceById, SmartEmbedStage } from './SmartEmbedStage';
 
 interface DashboardHubProps {
   locale: Locale;
+  activeSurfaceId?: DashboardSurface['id'];
+  onSelectSurface?: (id: DashboardSurface['id']) => void;
 }
 
-export function DashboardHub({ locale }: DashboardHubProps) {
-  const [activeSurfaceId, setActiveSurfaceId] = useState<DashboardSurface['id']>('marketing');
+export function DashboardHub({
+  locale,
+  activeSurfaceId: controlledId,
+  onSelectSurface,
+}: DashboardHubProps) {
+  const [internalId, setInternalId] = useState<DashboardSurface['id']>('marketing');
+  const activeSurfaceId = controlledId ?? internalId;
+  const setActiveSurfaceId = onSelectSurface ?? setInternalId;
   const activeSurface = getSurfaceById(activeSurfaceId);
 
   return (
@@ -20,8 +28,8 @@ export function DashboardHub({ locale }: DashboardHubProps) {
         </h1>
         <p className="mt-1 text-sm text-[#595554]">
           {locale === 'vi'
-            ? 'Chọn công cụ bên dưới để chuyển giữa Interactive Preview, Live Iframe (Embedded SDK) và Minh chứng.'
-            : 'Switch across Superset Marketing, Superset Behavior, Airflow 3, Grafana, and FastAPI Gold Marts.'}
+            ? 'Chọn công cụ bên trái để chuyển giữa bản Xem trước (Offline), Chạy trực tiếp (Iframe) và Ảnh minh chứng.'
+            : 'Choose a tool on the left to switch between Interactive Preview, Live Iframe, and Evidence Snapshot.'}
         </p>
       </div>
 
