@@ -442,6 +442,20 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
     },
     evidenceFile: 'superset-marketing.png',
   },
+  {
+    id: 'github-actions-latest',
+    status: 'collected',
+    category: { vi: 'CI/CD & FinOps · Mới nhất', en: 'CI/CD & FinOps · Latest' },
+    title: {
+      vi: 'GitHub Actions — 116 Workflow Runs (30/12 · CD #30 & FinOps)',
+      en: 'GitHub Actions — 116 Workflow Runs (Dec 30 · CD #30 & FinOps)',
+    },
+    caption: {
+      vi: 'Ảnh chụp mới nhất 30/12 với 116 workflow runs xanh: CD Deploy to Azure VM #30 (48a7bce), VM1 Auto Start/Stop #53–#56 và VM2 Auto Start/Stop #29–#30.',
+      en: 'Latest Dec 30 capture with 116 green runs: CD Deploy to Azure VM #30 (48a7bce), VM1 Auto Start/Stop #53–#56, and VM2 Auto Start/Stop #29–#30.',
+    },
+    evidenceFile: 'github-actions-latest.png',
+  },
 
   // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
   {
@@ -499,27 +513,9 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
     evidenceFile: 'missing-cd-pr-merged.png',
   },
   {
-    id: 'missing-reconciliation-and-log',
-    status: 'missing',
-    category: { vi: 'Thiếu #4 · Đối soát & Nhật ký', en: 'Missing #4 · Reconciliation & Log' },
-    title: {
-      vi: 'Bảng đối soát 7 ngày x 3 kênh Ads + Nhật ký vận hành & Incident Report',
-      en: '7-Day x 3-Channel Reconciliation Table + Incident Log',
-    },
-    caption: {
-      vi: 'Bắt buộc đối soát tổng spend/installs với Ads Manager (sai số <= 0.1%) và ghi nhật ký sự cố 7 ngày.',
-      en: 'Mandatory 7-day reconciliation against Ads Manager (<= 0.1% diff) plus daily ops/incident log.',
-    },
-    missingNote: {
-      vi: 'Cần ảnh/bảng đối soát Meta/TikTok/Google trong 7 ngày và tài liệu ghi nhận các lỗi đã xử lý (vd lỗi ép kiểu dấu phẩy Redshift).',
-      en: 'Add 7-day reconciliation sheet across Meta/TikTok/Google and incident reports for issues resolved.',
-    },
-    evidenceFile: 'missing-reconciliation-log.png',
-  },
-  {
     id: 'missing-grafana-3-and-discord',
     status: 'missing',
-    category: { vi: 'Thiếu #5 · Grafana (2/3) & Discord', en: 'Missing #5 · Grafana (2/3) & Discord' },
+    category: { vi: 'Thiếu #4 · Grafana (2/3) & Discord', en: 'Missing #4 · Grafana (2/3) & Discord' },
     title: {
       vi: '2 Dashboard Grafana còn lại (Container, Pipeline) + Ảnh Discord Alert',
       en: '2 More Grafana Dashboards + Discord SLA Alert Screenshot',
@@ -537,7 +533,7 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'missing-bi-dashboards-and-lessons',
     status: 'missing',
-    category: { vi: 'Thiếu #6 · Super Hard BI & Bài học', en: 'Missing #6 · Super Hard BI & Lessons' },
+    category: { vi: 'Thiếu #5 · Super Hard BI & Bài học', en: 'Missing #5 · Super Hard BI & Lessons' },
     title: {
       vi: 'Ảnh từng trang Superset Dashboard + Trang Insight + 5 Bài học rút ra',
       en: 'Superset Dashboard Pages + Insight Page + 5 Lessons Learned',

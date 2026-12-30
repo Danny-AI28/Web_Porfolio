@@ -92,8 +92,8 @@ describe('King Studio Portfolio App', () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
-    expect(screen.getByRole('button', { name: /Đã có \(10\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Còn thiếu \(6\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(11\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Còn thiếu \(5\)/i })).toBeInTheDocument();
 
     // Clicking an evidence image opens the enlarged lightbox modal
     const firstZoomTrigger = screen.getByRole('button', {
@@ -104,7 +104,7 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Close enlarged image/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(6\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(5\)/i }));
     expect(
       screen.getByText(/Query COUNT\(\*\) GROUP BY report_date & Schema tầng ads/i),
     ).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('King Studio Portfolio App', () => {
     unmount();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(6\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(5\)/i }));
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
     expect(persisted[0].value).toBe('Need COUNT(*) screenshot');
   });
@@ -150,7 +150,7 @@ describe('King Studio Portfolio App', () => {
 
     expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Tất cả \(17\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Đã có \(11\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(12\)/i })).toBeInTheDocument();
 
     unmount();
     render(<App />);
