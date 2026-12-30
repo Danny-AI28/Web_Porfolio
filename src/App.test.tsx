@@ -92,8 +92,8 @@ describe('King Studio Portfolio App', () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
-    expect(screen.getByRole('button', { name: /Đã có \(11\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Còn thiếu \(5\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(12\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Còn thiếu \(4\)/i })).toBeInTheDocument();
 
     // Clicking an evidence image opens the enlarged lightbox modal
     const firstZoomTrigger = screen.getByRole('button', {
@@ -104,20 +104,20 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Close enlarged image/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(5\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(4\)/i }));
     expect(
-      screen.getByText(/Query COUNT\(\*\) GROUP BY report_date & Schema tầng ads/i),
+      screen.getByText(/Airflow Grid View chi tiết >= 7 ngày chạy tự động theo lịch/i),
     ).toBeInTheDocument();
 
     const noteInputs = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i);
-    fireEvent.change(noteInputs[0], { target: { value: 'Need COUNT(*) screenshot' } });
+    fireEvent.change(noteInputs[0], { target: { value: 'Need 7d green grid screenshot' } });
 
     unmount();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(5\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(4\)/i }));
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
-    expect(persisted[0].value).toBe('Need COUNT(*) screenshot');
+    expect(persisted[0].value).toBe('Need 7d green grid screenshot');
   });
 
   it('creates a new custom evidence card with uploaded image and keeps it persisted', async () => {
@@ -150,7 +150,7 @@ describe('King Studio Portfolio App', () => {
 
     expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Tất cả \(17\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Đã có \(12\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(13\)/i })).toBeInTheDocument();
 
     unmount();
     render(<App />);

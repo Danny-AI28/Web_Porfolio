@@ -456,30 +456,26 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
     },
     evidenceFile: 'github-actions-latest.png',
   },
+  {
+    id: 'redshift-row-growth-query',
+    status: 'collected',
+    category: { vi: 'Data Warehouse · Query COUNT(*)', en: 'Data Warehouse · Query COUNT(*)' },
+    title: {
+      vi: 'Redshift Query — COUNT(*) GROUP BY report_date (gold.ua_roas_daily)',
+      en: 'Redshift Query — COUNT(*) GROUP BY report_date (gold.ua_roas_daily)',
+    },
+    caption: {
+      vi: 'Kết quả SELECT report_date, COUNT(*) AS so_dong FROM gold.ua_roas_daily GROUP BY 1 ORDER BY 1: đầy đủ 26 ngày (246 dòng/ngày, 227 ms).',
+      en: 'Result of SELECT report_date, COUNT(*) AS so_dong FROM gold.ua_roas_daily GROUP BY 1 ORDER BY 1: 26 days complete (246 rows/day, 227 ms).',
+    },
+    evidenceFile: 'redshift-row-growth.png',
+  },
 
   // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
   {
-    id: 'missing-row-growth-query',
-    status: 'missing',
-    category: { vi: 'Thiếu #1 · Warehouse', en: 'Missing #1 · Warehouse' },
-    title: {
-      vi: 'Query COUNT(*) GROUP BY report_date & Schema tầng ads',
-      en: 'COUNT(*) GROUP BY report_date Query & ads Schema',
-    },
-    caption: {
-      vi: 'Đề bài yêu cầu ảnh query chứng minh số dòng tăng dần theo từng ngày ở các bảng Data Warehouse.',
-      en: 'Rubric requires query screenshot proving daily row count growth across warehouse tables.',
-    },
-    missingNote: {
-      vi: 'Cần chụp thêm kết quả query SELECT report_date, COUNT(*) FROM gold.ua_roas_daily GROUP BY 1 ORDER BY 1 (và bảng ads.fact_ad_country_daily).',
-      en: 'Need screenshot of SELECT report_date, COUNT(*) GROUP BY 1 ORDER BY 1 across gold and ads tables.',
-    },
-    evidenceFile: 'missing-dw-row-growth.png',
-  },
-  {
     id: 'missing-airflow-7d-grid',
     status: 'missing',
-    category: { vi: 'Thiếu #2 · Airflow 7 ngày', en: 'Missing #2 · Airflow 7-Day Grid' },
+    category: { vi: 'Thiếu #1 · Airflow 7 ngày', en: 'Missing #1 · Airflow 7-Day Grid' },
     title: {
       vi: 'Airflow Grid View chi tiết >= 7 ngày chạy tự động theo lịch',
       en: 'Airflow Grid View >= 7 Scheduled Days (Green)',
@@ -497,7 +493,7 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'missing-cd-and-pr',
     status: 'missing',
-    category: { vi: 'Thiếu #3 · Git & CD', en: 'Missing #3 · Git & CD' },
+    category: { vi: 'Thiếu #2 · Git & CD', en: 'Missing #2 · Git & CD' },
     title: {
       vi: 'Chi tiết CD Run thành công & Pull Request (PR) đã merge',
       en: 'CD Run Detail & Merged Pull Request (PR)',
@@ -515,7 +511,7 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'missing-grafana-3-and-discord',
     status: 'missing',
-    category: { vi: 'Thiếu #4 · Grafana (2/3) & Discord', en: 'Missing #4 · Grafana (2/3) & Discord' },
+    category: { vi: 'Thiếu #3 · Grafana (2/3) & Discord', en: 'Missing #3 · Grafana (2/3) & Discord' },
     title: {
       vi: '2 Dashboard Grafana còn lại (Container, Pipeline) + Ảnh Discord Alert',
       en: '2 More Grafana Dashboards + Discord SLA Alert Screenshot',
@@ -533,7 +529,7 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'missing-bi-dashboards-and-lessons',
     status: 'missing',
-    category: { vi: 'Thiếu #5 · Super Hard BI & Bài học', en: 'Missing #5 · Super Hard BI & Lessons' },
+    category: { vi: 'Thiếu #4 · Super Hard BI & Bài học', en: 'Missing #4 · Super Hard BI & Lessons' },
     title: {
       vi: 'Ảnh từng trang Superset Dashboard + Trang Insight + 5 Bài học rút ra',
       en: 'Superset Dashboard Pages + Insight Page + 5 Lessons Learned',
