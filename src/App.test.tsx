@@ -92,12 +92,12 @@ describe('King Studio Portfolio App', () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
-    expect(screen.getByRole('button', { name: /Đã có \(6\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(9\)/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Còn thiếu \(6\)/i })).toBeInTheDocument();
 
     // Clicking an evidence image opens the enlarged lightbox modal
     const firstZoomTrigger = screen.getByRole('button', {
-      name: /Zoom Redshift Query Editor v2/i,
+      name: /Zoom Redshift Query Editor v2 — Gold \(5 bảng\)/i,
     });
     fireEvent.click(firstZoomTrigger);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -149,8 +149,8 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Lưu minh chứng/i }));
 
     expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Tất cả \(13\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Đã có \(7\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Tất cả \(16\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(10\)/i })).toBeInTheDocument();
 
     unmount();
     render(<App />);

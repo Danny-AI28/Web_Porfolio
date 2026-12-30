@@ -307,14 +307,28 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
     status: 'collected',
     category: { vi: 'Data Warehouse', en: 'Data Warehouse' },
     title: {
-      vi: 'Redshift Query Editor v2 — Gold (5 bảng) & Silver (10 bảng)',
-      en: 'Redshift Query Editor v2 — Gold (5) & Silver (10 tables)',
+      vi: 'Redshift Query Editor v2 — Gold (5 bảng)',
+      en: 'Redshift Query Editor v2 — Gold (5 tables)',
     },
     caption: {
-      vi: 'Đã chụp cấu trúc schema gold, public.flat_events và 10 bảng silver trên Amazon Redshift Serverless.',
-      en: 'Captured gold, public.flat_events, and 10 silver tables in Amazon Redshift Serverless.',
+      vi: 'Cấu trúc schema gold với 5 bảng Marts trên Amazon Redshift Serverless.',
+      en: 'Gold schema with 5 Marts tables in Amazon Redshift Serverless.',
     },
     evidenceFile: 'redshift-schemas.png',
+  },
+  {
+    id: 'redshift-silver-tables',
+    status: 'collected',
+    category: { vi: 'Data Warehouse', en: 'Data Warehouse' },
+    title: {
+      vi: 'Redshift Query Editor v2 — Public & Silver (11 bảng)',
+      en: 'Redshift Query Editor v2 — Public & Silver (11 tables)',
+    },
+    caption: {
+      vi: 'Bảng public.flat_events và 10 bảng sự kiện sạch tầng silver trên Redshift.',
+      en: 'public.flat_events and 10 cleansed event tables in Redshift silver schema.',
+    },
+    evidenceFile: 'redshift-silver-tables.png',
   },
   {
     id: 'airflow-dags-list',
@@ -375,16 +389,44 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'docker-compose-vms',
     status: 'collected',
-    category: { vi: 'Containers', en: 'Containers' },
+    category: { vi: 'Containers · VM1', en: 'Containers · VM1' },
     title: {
-      vi: 'SSH docker compose ps — VM1 (Airflow + FastAPI) & VM2 (Superset + Grafana)',
-      en: 'SSH docker compose ps — VM1 (Airflow + FastAPI) & VM2 (Superset + Grafana)',
+      vi: 'SSH VM1 (jde-project) — docker compose ps (Airflow 3 + FastAPI)',
+      en: 'SSH VM1 (jde-project) — docker compose ps (Airflow 3 + FastAPI)',
     },
     caption: {
-      vi: 'Đã chụp terminal docker compose ps trên cả hai VM xác nhận tất cả container đều healthy.',
-      en: 'Captured docker compose ps terminals on both VMs showing healthy containers.',
+      vi: 'Terminal docker compose ps trên VM1 cho thấy toàn bộ cụm Airflow 3 và data-api đều healthy.',
+      en: 'VM1 terminal docker compose ps confirming Airflow 3 and data-api containers are healthy.',
     },
     evidenceFile: 'docker-compose-ps.png',
+  },
+  {
+    id: 'docker-vm2-observability',
+    status: 'collected',
+    category: { vi: 'Containers · VM2', en: 'Containers · VM2' },
+    title: {
+      vi: 'SSH VM2 (monitor-project) — Observability (Grafana + Prometheus)',
+      en: 'SSH VM2 (monitor-project) — Observability (Grafana + Prometheus)',
+    },
+    caption: {
+      vi: 'Terminal docker compose ps thư mục observability trên VM2 (grafana :3000, prometheus :9090).',
+      en: 'VM2 observability docker compose ps showing grafana :3000 and prometheus :9090.',
+    },
+    evidenceFile: 'docker-vm2-observability.png',
+  },
+  {
+    id: 'docker-vm2-superset',
+    status: 'collected',
+    category: { vi: 'Containers · VM2', en: 'Containers · VM2' },
+    title: {
+      vi: 'SSH VM2 (monitor-project) — Superset Stack (:8088)',
+      en: 'SSH VM2 (monitor-project) — Superset Stack (:8088)',
+    },
+    caption: {
+      vi: 'Terminal docker compose ps thư mục superset trên VM2 (superset_app, redis, postgres, worker).',
+      en: 'VM2 superset docker compose ps showing superset_app, redis, postgres, and workers.',
+    },
+    evidenceFile: 'docker-vm2-superset.png',
   },
 
   // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
