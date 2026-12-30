@@ -92,8 +92,8 @@ describe('King Studio Portfolio App', () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
-    expect(screen.getByRole('button', { name: /Đã có \(12\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Còn thiếu \(4\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(14\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Còn thiếu \(3\)/i })).toBeInTheDocument();
 
     // Clicking an evidence image opens the enlarged lightbox modal
     const firstZoomTrigger = screen.getByRole('button', {
@@ -104,20 +104,20 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Close enlarged image/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(4\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(3\)/i }));
     expect(
-      screen.getByText(/Airflow Grid View chi tiết >= 7 ngày chạy tự động theo lịch/i),
+      screen.getByText(/Chi tiết CD Run thành công & Pull Request \(PR\) đã merge/i),
     ).toBeInTheDocument();
 
     const noteInputs = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i);
-    fireEvent.change(noteInputs[0], { target: { value: 'Need 7d green grid screenshot' } });
+    fireEvent.change(noteInputs[0], { target: { value: 'Need merged PR & CD detail screenshot' } });
 
     unmount();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(4\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(3\)/i }));
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
-    expect(persisted[0].value).toBe('Need 7d green grid screenshot');
+    expect(persisted[0].value).toBe('Need merged PR & CD detail screenshot');
   });
 
   it('creates a new custom evidence card with uploaded image and keeps it persisted', async () => {
@@ -149,8 +149,8 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Lưu minh chứng/i }));
 
     expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Tất cả \(17\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Đã có \(13\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Tất cả \(18\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đã có \(15\)/i })).toBeInTheDocument();
 
     unmount();
     render(<App />);

@@ -470,30 +470,40 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
     },
     evidenceFile: 'redshift-row-growth.png',
   },
+  {
+    id: 'airflow-grid-view-10d',
+    status: 'collected',
+    category: { vi: 'Orchestration · Grid View', en: 'Orchestration · Grid View' },
+    title: {
+      vi: 'Airflow 3 Grid View — ads_fact_daily (10 ngày chạy xanh liên tiếp)',
+      en: 'Airflow 3 Grid View — ads_fact_daily (10 Consecutive Green Runs)',
+    },
+    caption: {
+      vi: 'Grid View lịch chạy 0 6 * * * từ 16/12–25/12: 0 Failed Tasks, 0 Failed Runs across toàn bộ task extract/transform/load/validate.',
+      en: 'Scheduled 0 6 * * * Grid View from Dec 16–25: 0 Failed Tasks, 0 Failed Runs across all ETL & validation tasks.',
+    },
+    evidenceFile: 'airflow-grid-view.png',
+  },
+  {
+    id: 'discord-sla-alerts',
+    status: 'collected',
+    category: { vi: 'Alerting · Discord Bot', en: 'Alerting · Discord Bot' },
+    title: {
+      vi: 'Discord #báo-cáo-project — SLA Gold Mart 06:01 VN & Grafana Alerts',
+      en: 'Discord #báo-cáo-project — 06:01 VN SLA Report & Grafana Alerts',
+    },
+    caption: {
+      vi: 'Thông báo tự động SLA trước 08:30 VN: True (Tổng Ads Spend $1,159,978.71, số dòng 5 bảng Gold) và cảnh báo hạ tầng từ Grafana VM1-Alerts.',
+      en: 'Automated SLA report before 08:30 VN: True (Ads Spend $1,159,978.71, 5 Gold row counts) alongside Grafana VM1-Alerts.',
+    },
+    evidenceFile: 'discord-alerts.png',
+  },
 
   // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
   {
-    id: 'missing-airflow-7d-grid',
-    status: 'missing',
-    category: { vi: 'Thiếu #1 · Airflow 7 ngày', en: 'Missing #1 · Airflow 7-Day Grid' },
-    title: {
-      vi: 'Airflow Grid View chi tiết >= 7 ngày chạy tự động theo lịch',
-      en: 'Airflow Grid View >= 7 Scheduled Days (Green)',
-    },
-    caption: {
-      vi: 'Hiện mới có ảnh tổng DAGs list và vẫn còn vài run đỏ ở customer_behavior_etl / gold_mart_build.',
-      en: 'Currently only have DAGs list overview with a few red runs visible.',
-    },
-    missingNote: {
-      vi: 'Cần mở Grid View từng DAG chứng minh >= 7 ngày liên tiếp màu xanh (scheduled run, không trigger tay).',
-      en: 'Capture detailed Grid View showing >= 7 consecutive green scheduled runs without manual triggers.',
-    },
-    evidenceFile: 'missing-airflow-7d-grid.png',
-  },
-  {
     id: 'missing-cd-and-pr',
     status: 'missing',
-    category: { vi: 'Thiếu #2 · Git & CD', en: 'Missing #2 · Git & CD' },
+    category: { vi: 'Thiếu #1 · Git & CD', en: 'Missing #1 · Git & CD' },
     title: {
       vi: 'Chi tiết CD Run thành công & Pull Request (PR) đã merge',
       en: 'CD Run Detail & Merged Pull Request (PR)',
@@ -511,25 +521,25 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   {
     id: 'missing-grafana-3-and-discord',
     status: 'missing',
-    category: { vi: 'Thiếu #3 · Grafana (2/3) & Discord', en: 'Missing #3 · Grafana (2/3) & Discord' },
+    category: { vi: 'Thiếu #2 · Grafana (2/3)', en: 'Missing #2 · Grafana (2/3)' },
     title: {
-      vi: '2 Dashboard Grafana còn lại (Container, Pipeline) + Ảnh Discord Alert',
-      en: '2 More Grafana Dashboards + Discord SLA Alert Screenshot',
+      vi: '2 Dashboard Grafana còn lại (Container / cAdvisor & Pipeline)',
+      en: '2 Remaining Grafana Dashboards (Container / cAdvisor & Pipeline)',
     },
     caption: {
-      vi: 'Mục Hard/Super Hard yêu cầu đủ 3 dashboard Grafana và ảnh alert bắn về Discord/Email.',
-      en: 'Hard/Super Hard rubric requires 3 Grafana dashboards plus Discord/Email alert proof.',
+      vi: 'Đã có ảnh Node Exporter và Discord Alert; mục Hard/Super Hard yêu cầu thêm 2 dashboard Grafana chuyên sâu.',
+      en: 'Node Exporter & Discord Alert are collected; Hard/Super Hard rubric still needs 2 more Grafana dashboards.',
     },
     missingNote: {
-      vi: 'Mới có 1 ảnh Node Exporter; cần chụp thêm Container/cAdvisor, Pipeline/BigQuery cost và tin nhắn bot Discord trước 08:30 VN.',
-      en: 'Have 1 Node Exporter screenshot; still need Container/Pipeline dashboards and live Discord bot alert message.',
+      vi: 'Cần chụp thêm dashboard Container/cAdvisor và Pipeline/BigQuery cost trên Grafana.',
+      en: 'Capture Container/cAdvisor and Pipeline/BigQuery cost dashboards in Grafana.',
     },
     evidenceFile: 'missing-grafana-discord.png',
   },
   {
     id: 'missing-bi-dashboards-and-lessons',
     status: 'missing',
-    category: { vi: 'Thiếu #4 · Super Hard BI & Bài học', en: 'Missing #4 · Super Hard BI & Lessons' },
+    category: { vi: 'Thiếu #3 · Super Hard BI & Bài học', en: 'Missing #3 · Super Hard BI & Lessons' },
     title: {
       vi: 'Ảnh từng trang Superset Dashboard + Trang Insight + 5 Bài học rút ra',
       en: 'Superset Dashboard Pages + Insight Page + 5 Lessons Learned',
