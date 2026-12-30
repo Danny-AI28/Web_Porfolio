@@ -4,8 +4,6 @@ export type PortfolioSection = 'overview' | 'dashboards' | 'evidence';
 
 export type EmbedMode = 'interactive' | 'iframe' | 'evidence';
 
-export type EvidenceStatus = 'collected' | 'missing';
-
 export interface SurfaceCredentials {
   username: string;
   password: string;
@@ -37,11 +35,9 @@ export interface DashboardSurface {
 
 export interface EvidenceSlot {
   id: string;
-  status: EvidenceStatus;
   category: Record<Locale, string>;
   title: Record<Locale, string>;
   caption: Record<Locale, string>;
-  missingNote?: Record<Locale, string>;
   evidenceFile: string;
 }
 
@@ -301,10 +297,8 @@ export const DASHBOARD_SURFACES: DashboardSurface[] = [
 ];
 
 export const EVIDENCE_SLOTS: EvidenceSlot[] = [
-  // === COLLECTED BASELINE PROOFS (from Feedback PDF pages 3-7) ===
   {
     id: 'redshift-gold-silver',
-    status: 'collected',
     category: { vi: 'Data Warehouse', en: 'Data Warehouse' },
     title: {
       vi: 'Redshift Query Editor v2 — Gold (5 bảng)',
@@ -318,7 +312,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'redshift-silver-tables',
-    status: 'collected',
     category: { vi: 'Data Warehouse', en: 'Data Warehouse' },
     title: {
       vi: 'Redshift Query Editor v2 — Public & Silver (11 bảng)',
@@ -332,7 +325,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'airflow-dags-list',
-    status: 'collected',
     category: { vi: 'Orchestration', en: 'Orchestration' },
     title: {
       vi: 'Airflow 3 Web UI — Danh sách 3 DAGs (85.211.196.207:8080)',
@@ -346,7 +338,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'github-actions-workflows',
-    status: 'collected',
     category: { vi: 'CI/CD & FinOps', en: 'CI/CD & FinOps' },
     title: {
       vi: 'GitHub Actions — All Workflows (CD + Auto Start/Stop VM1 & VM2)',
@@ -360,8 +351,7 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'grafana-node-exporter',
-    status: 'collected',
-    category: { vi: 'Observability (1/3)', en: 'Observability (1/3)' },
+    category: { vi: 'Observability', en: 'Observability' },
     title: {
       vi: 'Grafana Node Exporter Full (CPU, RAM, Disk, Network)',
       en: 'Grafana Node Exporter Full (CPU, RAM, Disk, Network)',
@@ -374,7 +364,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'azure-vm-jde',
-    status: 'collected',
     category: { vi: 'Cloud Infra', en: 'Cloud Infra' },
     title: {
       vi: 'Azure Portal — VM jde-project (Standard B2as v2, 2 vCPUs, 8 GiB)',
@@ -388,7 +377,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'docker-compose-vms',
-    status: 'collected',
     category: { vi: 'Containers · VM1', en: 'Containers · VM1' },
     title: {
       vi: 'SSH VM1 (jde-project) — docker compose ps (Airflow 3 + FastAPI)',
@@ -402,7 +390,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'docker-vm2-observability',
-    status: 'collected',
     category: { vi: 'Containers · VM2', en: 'Containers · VM2' },
     title: {
       vi: 'SSH VM2 (monitor-project) — Observability (Grafana + Prometheus)',
@@ -416,7 +403,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'docker-vm2-superset',
-    status: 'collected',
     category: { vi: 'Containers · VM2', en: 'Containers · VM2' },
     title: {
       vi: 'SSH VM2 (monitor-project) — Superset Stack (:8088)',
@@ -430,7 +416,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'superset-marketing-dashboard',
-    status: 'collected',
     category: { vi: 'BI Dashboard · Marketing', en: 'BI Dashboard · Marketing' },
     title: {
       vi: 'Apache Superset — Marketing Situation Dashboard (UA & ROAS)',
@@ -444,7 +429,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'github-actions-latest',
-    status: 'collected',
     category: { vi: 'CI/CD & FinOps · Mới nhất', en: 'CI/CD & FinOps · Latest' },
     title: {
       vi: 'GitHub Actions — 116 Workflow Runs (30/12 · CD #30 & FinOps)',
@@ -458,7 +442,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'redshift-row-growth-query',
-    status: 'collected',
     category: { vi: 'Data Warehouse · Query COUNT(*)', en: 'Data Warehouse · Query COUNT(*)' },
     title: {
       vi: 'Redshift Query — COUNT(*) GROUP BY report_date (gold.ua_roas_daily)',
@@ -472,7 +455,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'airflow-grid-view-10d',
-    status: 'collected',
     category: { vi: 'Orchestration · Grid View', en: 'Orchestration · Grid View' },
     title: {
       vi: 'Airflow 3 Grid View — ads_fact_daily (10 ngày chạy xanh liên tiếp)',
@@ -486,7 +468,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
   },
   {
     id: 'discord-sla-alerts',
-    status: 'collected',
     category: { vi: 'Alerting · Discord Bot', en: 'Alerting · Discord Bot' },
     title: {
       vi: 'Discord #báo-cáo-project — SLA Gold Mart 06:01 VN & Grafana Alerts',
@@ -497,62 +478,6 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
       en: 'Automated SLA report before 08:30 VN: True (Ads Spend $1,159,978.71, 5 Gold row counts) alongside Grafana VM1-Alerts.',
     },
     evidenceFile: 'discord-alerts.png',
-  },
-
-  // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
-  {
-    id: 'missing-cd-and-pr',
-    status: 'missing',
-    category: { vi: 'Thiếu #1 · Git & CD', en: 'Missing #1 · Git & CD' },
-    title: {
-      vi: 'Chi tiết CD Run thành công & Pull Request (PR) đã merge',
-      en: 'CD Run Detail & Merged Pull Request (PR)',
-    },
-    caption: {
-      vi: 'Mục Normal/Hard/Super Hard yêu cầu ảnh PR đã merge và log CD run chi tiết.',
-      en: 'Rubric requires screenshot of a merged PR and detailed CD deployment run.',
-    },
-    missingNote: {
-      vi: 'Cần chụp 1 PR đã merge trên GitHub và trang chi tiết step của workflow CD Deploy to Azure VM.',
-      en: 'Capture 1 merged PR and expanded step logs of CD Deploy to Azure VM.',
-    },
-    evidenceFile: 'missing-cd-pr-merged.png',
-  },
-  {
-    id: 'missing-grafana-3-and-discord',
-    status: 'missing',
-    category: { vi: 'Thiếu #2 · Grafana (2/3)', en: 'Missing #2 · Grafana (2/3)' },
-    title: {
-      vi: '2 Dashboard Grafana còn lại (Container / cAdvisor & Pipeline)',
-      en: '2 Remaining Grafana Dashboards (Container / cAdvisor & Pipeline)',
-    },
-    caption: {
-      vi: 'Đã có ảnh Node Exporter và Discord Alert; mục Hard/Super Hard yêu cầu thêm 2 dashboard Grafana chuyên sâu.',
-      en: 'Node Exporter & Discord Alert are collected; Hard/Super Hard rubric still needs 2 more Grafana dashboards.',
-    },
-    missingNote: {
-      vi: 'Cần chụp thêm dashboard Container/cAdvisor và Pipeline/BigQuery cost trên Grafana.',
-      en: 'Capture Container/cAdvisor and Pipeline/BigQuery cost dashboards in Grafana.',
-    },
-    evidenceFile: 'missing-grafana-discord.png',
-  },
-  {
-    id: 'missing-bi-dashboards-and-lessons',
-    status: 'missing',
-    category: { vi: 'Thiếu #3 · Super Hard BI & Bài học', en: 'Missing #3 · Super Hard BI & Lessons' },
-    title: {
-      vi: 'Ảnh từng trang Superset Dashboard + Trang Insight + 5 Bài học rút ra',
-      en: 'Superset Dashboard Pages + Insight Page + 5 Lessons Learned',
-    },
-    caption: {
-      vi: 'Mục Super Hard cần ảnh chụp rõ ràng từng trang Dashboard kinh doanh, trang Insight và 5 điều sẽ làm khác nếu làm lại.',
-      en: 'Super Hard tier requires screenshots of BI dashboard pages, Insight summary, and 5 lessons learned.',
-    },
-    missingNote: {
-      vi: 'Chụp lại Superset Marketing & Behavior (khi VM2 mở) + tổng hợp trang Insight & 5 bài học rút ra để lưu trữ vĩnh viễn.',
-      en: 'Capture Superset Marketing & Behavior pages plus business insight & 5 lessons learned.',
-    },
-    evidenceFile: 'missing-superset-bi-lessons.png',
   },
 ];
 

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   Camera,
   Check,
   CheckCircle2,
@@ -8,7 +7,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
-import { EVIDENCE_SLOTS, type EvidenceStatus, type Locale } from '../data/portfolioData';
+import { EVIDENCE_SLOTS, type Locale } from '../data/portfolioData';
 import {
   createCustomEvidenceStore,
   type CustomEvidenceItem,
@@ -24,16 +23,12 @@ interface EvidenceVaultProps {
   locale: Locale;
 }
 
-type EvidenceFilter = 'all' | EvidenceStatus;
-
 interface UnifiedEvidenceCard {
   id: string;
   isCustom: boolean;
-  status: EvidenceStatus;
   categoryLabel: string;
   titleLabel: string;
   captionLabel: string;
-  missingNoteLabel?: string;
   previewSrc: string;
   note: string;
   updatedAt?: string;
@@ -49,7 +44,6 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
   const [evidenceMap, setEvidenceMap] = useState<EvidenceMap>(() => store.getAll());
   const [customItems, setCustomItems] = useState<CustomEvidenceItem[]>(() => customStore.list());
   const [savedSlot, setSavedSlot] = useState<string | null>(null);
-  const [filter, setFilter] = useState<EvidenceFilter>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -57,7 +51,6 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
     const mappedCustom: UnifiedEvidenceCard[] = customItems.map((item) => ({
       id: item.id,
       isCustom: true,
-      status: 'collected',
       categoryLabel: item.category,
       titleLabel: item.title,
       captionLabel: item.caption || (locale === 'vi' ? 'Minh chứng bổ sung' : 'Custom evidence'),
@@ -72,11 +65,9 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
       return {
         id: slot.id,
         isCustom: false,
-        status: slot.status,
         categoryLabel: slot.category[locale],
         titleLabel: slot.title[locale],
         captionLabel: slot.caption[locale],
-        missingNoteLabel: slot.missingNote?.[locale],
         previewSrc: entry?.dataUrl ?? toStaticEvidenceUrl(slot.evidenceFile),
         note: entry?.note ?? '',
         updatedAt: entry?.updatedAt,
@@ -87,23 +78,10 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
     return [...mappedCustom, ...mappedBuiltIn];
   }, [customItems, evidenceMap, locale]);
 
-  const collectedCount = allCards.filter((c) => c.status === 'collected').length;
-  const missingCount = allCards.filter((c) => c.status === 'missing').length;
-
-  const filteredCards = useMemo(
-    () => (filter === 'all' ? allCards : allCards.filter((c) => c.status === filter)),
-    [allCards, filter],
-  );
-
   const pagination = useMemo(
-    () => paginateItems(filteredCards, currentPage, PAGE_SIZE),
-    [filteredCards, currentPage],
+    () => paginateItems(allCards, currentPage, PAGE_SIZE),
+    [allCards, currentPage],
   );
-
-  const handleFilterChange = (next: EvidenceFilter) => {
-    setFilter(next);
-    setCurrentPage(1);
-  };
 
   const handleCreateCustom = (input: NewCustomEvidenceInput) => {
     customStore.add({
@@ -116,7 +94,6 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
     });
     setCustomItems(customStore.list());
     setShowAddForm(false);
-    setFilter('all');
     setCurrentPage(1);
   };
 
@@ -160,58 +137,27 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#462c17]/20 bg-[#fffaeb] px-3 py-0.5 text-xs font-bold text-[#462c17]">
               <Camera className="h-3.5 w-3.5 text-[#ff6a00]" />
-              {locale === 'vi'
-                ? 'Kiểm kê Minh chứng theo Rubric Super Hard'
-                : 'Evidence Inventory vs Super Hard Rubric'}
+              {locale === 'vi' ? 'Minh chứng hệ thống' : 'System Evidence'}
             </span>
             <h1 className="mt-2 font-display text-2xl font-bold text-[#462c17]">
               {locale === 'vi'
-                ? 'Minh chứng vận hành (Đã có & Còn thiếu)'
-                : 'Operations Evidence Vault (Collected & Missing)'}
+                ? 'Minh chứng vận hành dự án'
+                : 'Operations Evidence Gallery'}
             </h1>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#595554]">
               {locale === 'vi'
-                ? 'Tách riêng các minh chứng đã chụp với danh sách còn thiếu theo đề bài Super Hard. Bạn cũng có thể tạo thêm mục minh chứng mới để tải các hình ảnh khác lên.'
-                : 'Separates collected screenshots from remaining Super Hard checklist items. You can also create new custom evidence cards to upload additional screenshots.'}
+                ? 'Tổng hợp ảnh chụp thực tế hạ tầng, pipeline, data warehouse, BI và alerting. Nhấn vào từng ảnh để phóng to hoặc tạo thêm minh chứng mới.'
+                : 'Gallery of production screenshots across infrastructure, pipelines, warehouse, BI, and alerting. Click any image to zoom or add new evidence.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleFilterChange('all')}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
-                filter === 'all'
-                  ? 'border-[#462c17] bg-[#ff6a00] text-white'
-                  : 'border-[#462c17]/20 bg-[#f7f4ef] text-[#462c17]'
-              }`}
-            >
-              {locale === 'vi' ? `Tất cả (${allCards.length})` : `All (${allCards.length})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleFilterChange('collected')}
-              className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
-                filter === 'collected'
-                  ? 'border-[#462c17] bg-[#00b67d] text-white'
-                  : 'border-[#00b67d]/35 bg-[#ecfdf5] text-[#065f46]'
-              }`}
-            >
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00b67d]/35 bg-[#ecfdf5] px-3.5 py-1.5 text-xs font-bold text-[#065f46]">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              {locale === 'vi' ? `Đã có (${collectedCount})` : `Collected (${collectedCount})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleFilterChange('missing')}
-              className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
-                filter === 'missing'
-                  ? 'border-[#462c17] bg-[#d97706] text-white'
-                  : 'border-[#d97706]/35 bg-[#fffbeb] text-[#92400e]'
-              }`}
-            >
-              <AlertTriangle className="h-3.5 w-3.5" />
-              {locale === 'vi' ? `Còn thiếu (${missingCount})` : `Missing (${missingCount})`}
-            </button>
+              {locale === 'vi'
+                ? `${allCards.length} ảnh minh chứng`
+                : `${allCards.length} screenshots`}
+            </span>
 
             <button
               type="button"
@@ -245,49 +191,30 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
         </div>
 
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {pagination.items.map((card) => {
-            const isMissing = card.status === 'missing';
-
-            return (
-              <div
-                key={card.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#462c17]/20 bg-[#fffcf9] p-4"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
-                        isMissing
-                          ? 'border border-[#d97706]/35 bg-[#fffbeb] text-[#b45309]'
-                          : 'border border-[#00b67d]/35 bg-[#ecfdf5] text-[#065f46]'
-                      }`}
-                    >
-                      {isMissing ? (
-                        <AlertTriangle className="h-3 w-3" />
-                      ) : (
-                        <CheckCircle2 className="h-3 w-3" />
-                      )}
-                      {card.categoryLabel}
+          {pagination.items.map((card) => (
+            <div
+              key={card.id}
+              className="flex flex-col justify-between rounded-2xl border border-[#462c17]/20 bg-[#fffcf9] p-4"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#00b67d]/35 bg-[#ecfdf5] px-2.5 py-0.5 text-[10px] font-extrabold text-[#065f46]">
+                    <CheckCircle2 className="h-3 w-3" />
+                    {card.categoryLabel}
+                  </span>
+                  {card.updatedAt && (
+                    <span className="font-mono text-[10px] font-bold text-[#00835a]">
+                      {card.updatedAt}
                     </span>
-                    {card.updatedAt && (
-                      <span className="font-mono text-[10px] font-bold text-[#00835a]">
-                        {card.updatedAt}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="mt-2 font-display text-sm font-bold text-[#462c17]">
-                    {card.titleLabel}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#595554]">{card.captionLabel}</p>
-
-                  {card.missingNoteLabel && (
-                    <div className="mt-2 rounded-lg border border-[#d97706]/25 bg-[#fffbeb] px-2.5 py-1.5 text-[11px] text-[#92400e]">
-                      {card.missingNoteLabel}
-                    </div>
                   )}
+                </div>
 
-                  <div className="mt-3 overflow-hidden rounded-xl border border-dashed border-[#462c17]/30 bg-[#f7f4ef]">
+                <h3 className="mt-2 font-display text-sm font-bold text-[#462c17]">
+                  {card.titleLabel}
+                </h3>
+                <p className="mt-1 text-xs text-[#595554]">{card.captionLabel}</p>
+
+                <div className="mt-3 overflow-hidden rounded-xl border border-dashed border-[#462c17]/30 bg-[#f7f4ef]">
                     <EvidenceImage
                       src={card.previewSrc}
                       alt={card.titleLabel}
@@ -362,8 +289,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                   <p className="font-mono text-[10px] text-[#595554]">{card.staticPathLabel}</p>
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>

@@ -88,12 +88,13 @@ describe('King Studio Portfolio App', () => {
     fetchSpy.mockRestore();
   });
 
-  it('splits Evidence Vault into Collected vs Missing, persists notes, and zooms evidence images on click', () => {
+  it('displays evidence gallery without collected/missing tags, persists notes, and zooms images on click', () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
-    expect(screen.getByRole('button', { name: /Đã có \(14\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Còn thiếu \(3\)/i })).toBeInTheDocument();
+    expect(screen.getByText(/14 ảnh minh chứng/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Đã có/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Còn thiếu/i })).not.toBeInTheDocument();
 
     // Clicking an evidence image opens the enlarged lightbox modal
     const firstZoomTrigger = screen.getByRole('button', {
@@ -104,20 +105,14 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Close enlarged image/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(3\)/i }));
-    expect(
-      screen.getByText(/Chi tiết CD Run thành công & Pull Request \(PR\) đã merge/i),
-    ).toBeInTheDocument();
-
     const noteInputs = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i);
-    fireEvent.change(noteInputs[0], { target: { value: 'Need merged PR & CD detail screenshot' } });
+    fireEvent.change(noteInputs[0], { target: { value: 'Verified Redshift gold tables' } });
 
     unmount();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Còn thiếu \(3\)/i }));
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
-    expect(persisted[0].value).toBe('Need merged PR & CD detail screenshot');
+    expect(persisted[0].value).toBe('Verified Redshift gold tables');
   });
 
   it('creates a new custom evidence card with uploaded image and keeps it persisted', async () => {
@@ -149,8 +144,7 @@ describe('King Studio Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Lưu minh chứng/i }));
 
     expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Tất cả \(18\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Đã có \(15\)/i })).toBeInTheDocument();
+    expect(screen.getByText(/15 ảnh minh chứng/i)).toBeInTheDocument();
 
     unmount();
     render(<App />);
