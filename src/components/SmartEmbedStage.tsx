@@ -41,63 +41,55 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
 
   return (
     <div className="king-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#462c17]/15 bg-[#fffaeb] px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <span
-            className="inline-block h-3.5 w-3.5 rounded-full border border-[#462c17]/40"
-            style={{ backgroundColor: surface.accentColor }}
-          />
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-display text-base font-bold text-[#462c17]">
-                {surface.title[locale]}
-              </h3>
-              <span className="rounded-full border border-[#462c17] bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-[#462c17]">
-                {surface.badge}
-              </span>
-            </div>
-            <p className="font-mono text-[11px] text-[#595554]">
-              {surface.vmName} · FinOps: {surface.finopsWindow}
-            </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#462c17]/10 bg-white px-5 py-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-display text-lg font-bold text-[#462c17]">
+              {surface.title[locale]}
+            </h2>
+            <span className="rounded-md bg-[#f7f4ef] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#595554]">
+              {surface.vmName} · {surface.finopsWindow}
+            </span>
           </div>
+          <p className="mt-1 text-xs leading-relaxed text-[#595554]">{surface.summary[locale]}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-full border border-[#462c17]/25 bg-[#f0eadf] p-0.5">
+          <div className="flex rounded-xl bg-[#f4f1ec] p-1">
             <button
               type="button"
               onClick={() => setEmbedMode('interactive')}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                 embedMode === 'interactive'
-                  ? 'bg-[#ff6a00] text-white shadow-sm'
-                  : 'text-[#462c17] hover:bg-white/60'
+                  ? 'bg-white text-[#462c17] shadow-sm'
+                  : 'text-[#595554] hover:text-[#462c17]'
               }`}
             >
-              <Eye className="h-3.5 w-3.5" />
+              <Eye className="h-3.5 w-3.5 text-[#ff6a00]" />
               Interactive Preview
             </button>
             <button
               type="button"
               onClick={() => setEmbedMode('iframe')}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                 embedMode === 'iframe'
-                  ? 'bg-[#00b67d] text-white shadow-sm'
-                  : 'text-[#462c17] hover:bg-white/60'
+                  ? 'bg-white text-[#462c17] shadow-sm'
+                  : 'text-[#595554] hover:text-[#462c17]'
               }`}
             >
-              <Layers className="h-3.5 w-3.5" />
+              <Layers className="h-3.5 w-3.5 text-[#00b67d]" />
               Live Iframe
             </button>
             <button
               type="button"
               onClick={() => setEmbedMode('evidence')}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                 embedMode === 'evidence'
-                  ? 'bg-[#462c17] text-white shadow-sm'
-                  : 'text-[#462c17] hover:bg-white/60'
+                  ? 'bg-white text-[#462c17] shadow-sm'
+                  : 'text-[#595554] hover:text-[#462c17]'
               }`}
             >
-              <Camera className="h-3.5 w-3.5" />
+              <Camera className="h-3.5 w-3.5 text-[#462c17]" />
               {locale === 'vi' ? 'Minh chứng' : 'Evidence Snapshot'}
             </button>
           </div>
@@ -106,8 +98,9 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             <button
               type="button"
               onClick={() => setIframeKey((k) => k + 1)}
-              className="king-btn flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#462c17]"
+              className="king-btn flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-xs font-bold text-[#462c17] hover:bg-[#f7f4ef]"
               title="Reload iframe"
+              aria-label="Reload iframe"
             >
               <RefreshCw className="h-3.5 w-3.5" />
             </button>
@@ -117,7 +110,7 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             href={surface.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="king-btn flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#462c17] hover:bg-[#fffaeb]"
+            className="king-btn flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#462c17] hover:bg-[#f7f4ef]"
           >
             <span>{locale === 'vi' ? 'Mở trực tiếp' : 'Open Direct'}</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -125,38 +118,38 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
         </div>
       </div>
 
-      <div className="space-y-2 border-b border-[#462c17]/15 bg-[#f7f4ef] px-4 py-2.5 text-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[#595554]">{surface.summary[locale]}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {surface.goldTables.map((tbl) => (
-              <span
-                key={tbl}
-                className="rounded-md border border-[#462c17]/20 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#462c17]"
-              >
-                {tbl}
-              </span>
-            ))}
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#462c17]/10 bg-[#faf8f5] px-5 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {surface.goldTables.map((tbl) => (
+            <span
+              key={tbl}
+              className="rounded-md bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#462c17] ring-1 ring-[#462c17]/10"
+            >
+              {tbl}
+            </span>
+          ))}
         </div>
 
         {surface.credentials && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#462c17]/25 bg-[#fffcf9] px-3 py-2">
-            <div className="flex items-center gap-2 text-[#462c17]">
-              <KeyRound className="h-4 w-4 shrink-0 text-[#ff6a00]" />
-              <span className="font-semibold">{surface.credentials.note[locale]}</span>
+          <details className="w-full pt-1 sm:w-auto sm:pt-0">
+            <summary className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#c2410c] hover:underline">
+              <KeyRound className="h-3.5 w-3.5" />
+              {locale === 'vi' ? 'Tài khoản đăng nhập' : 'Login credentials'}
+            </summary>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#462c17]/12 bg-white px-3 py-2">
+              <span className="text-[11px] text-[#595554]">{surface.credentials.note[locale]}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <CopyPillButton
+                  label={formatCopyValue('username', surface.credentials.username, locale)}
+                  value={surface.credentials.username}
+                />
+                <CopyPillButton
+                  label={formatCopyValue('password', surface.credentials.password, locale)}
+                  value={surface.credentials.password}
+                />
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <CopyPillButton
-                label={formatCopyValue('username', surface.credentials.username, locale)}
-                value={surface.credentials.username}
-              />
-              <CopyPillButton
-                label={formatCopyValue('password', surface.credentials.password, locale)}
-                value={surface.credentials.password}
-              />
-            </div>
-          </div>
+          </details>
         )}
       </div>
 

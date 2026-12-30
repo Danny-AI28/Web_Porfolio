@@ -23,7 +23,7 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
                     ${ch.spend.toLocaleString()} · CPI ${ch.cpi.toFixed(2)} · ROAS {ch.roas}x
                   </span>
                 </div>
-                <div className="h-3 overflow-hidden rounded-full border border-[#462c17] bg-[#f0eadf]">
+                <div className="h-2.5 overflow-hidden rounded-full bg-[#f0eadf]">
                   <div
                     className="h-full rounded-full"
                     style={{

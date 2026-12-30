@@ -108,7 +108,7 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <div className="rounded-2xl border-2 border-[#462c17] bg-[#fffaeb] p-4">
+      <div className="rounded-xl border border-[#462c17]/15 bg-[#faf8f5] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="rounded-md bg-[#00b67d] px-2 py-0.5 font-mono text-xs font-extrabold text-white">
@@ -125,7 +125,7 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
         <p className="mt-2 text-xs text-[#595554]">{selectedEndpoint.description[locale]}</p>
 
         <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-          <label className="flex items-center gap-2 rounded-xl border-2 border-[#462c17] bg-white px-3 py-1.5 text-xs">
+          <label className="flex items-center gap-2 rounded-xl border border-[#462c17]/20 bg-white px-3 py-1.5 text-xs">
             <KeyRound className="h-3.5 w-3.5 text-[#ff6a00]" />
             <input
               type="password"
@@ -144,13 +144,13 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
             value={gameFilter}
             onChange={(e) => setGameFilter(e.target.value)}
             placeholder="game_name (e.g. Candy Crush Saga)"
-            className="rounded-xl border-2 border-[#462c17] bg-white px-3 py-1.5 text-xs text-[#462c17] outline-none"
+            className="rounded-xl border border-[#462c17]/20 bg-white px-3 py-1.5 text-xs text-[#462c17] outline-none"
           />
           <button
             type="button"
             onClick={handleTestLiveApi}
             disabled={liveStatus === 'loading'}
-            className="king-btn flex items-center justify-center gap-1.5 rounded-xl bg-[#ff6a00] px-4 py-1.5 text-xs font-extrabold text-white disabled:opacity-60"
+            className="king-btn flex items-center justify-center gap-1.5 rounded-xl border-transparent bg-[#ff6a00] px-4 py-1.5 text-xs font-bold text-white disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
             {liveStatus === 'loading' ? 'Calling...' : 'Test Live API'}
@@ -158,7 +158,7 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border-2 border-[#462c17] bg-[#2a1a0d] text-[#fffaeb]">
+      <div className="overflow-hidden rounded-xl border border-[#462c17]/15 bg-[#2a1a0d] text-[#fffaeb]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-4 py-2 font-mono text-[11px]">
           <span className="flex items-center gap-1.5 text-[#f5d346]">
             <Terminal className="h-3.5 w-3.5" />

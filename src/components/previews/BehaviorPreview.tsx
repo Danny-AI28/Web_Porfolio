@@ -26,7 +26,7 @@ export function BehaviorPreview({ locale }: { locale: Locale }) {
                     {step.count.toLocaleString()} ({step.pct}%)
                   </span>
                 </div>
-                <div className="h-3.5 overflow-hidden rounded-full border border-[#462c17] bg-[#f0eadf]">
+                <div className="h-2.5 overflow-hidden rounded-full bg-[#f0eadf]">
                   <div
                     className="h-full rounded-full"
                     style={{ width: `${step.pct}%`, backgroundColor: step.color }}

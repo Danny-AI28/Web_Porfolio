@@ -35,7 +35,7 @@ interface UnifiedEvidenceCard {
   staticPathLabel: string;
 }
 
-const PAGE_SIZE = 3;
+const PAGE_SIZE = 6;
 
 export function EvidenceVault({ locale }: EvidenceVaultProps) {
   const store = useMemo(() => createEvidenceStore(), []);
@@ -135,7 +135,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
       <div className="king-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#462c17]/15 pb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#462c17]/20 bg-[#fffaeb] px-3 py-0.5 text-xs font-bold text-[#462c17]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff7ed] px-3 py-1 text-xs font-bold text-[#c2410c]">
               <Camera className="h-3.5 w-3.5 text-[#ff6a00]" />
               {locale === 'vi' ? 'Minh chứng hệ thống' : 'System Evidence'}
             </span>
@@ -152,7 +152,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00b67d]/35 bg-[#ecfdf5] px-3.5 py-1.5 text-xs font-bold text-[#065f46]">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ecfdf5] px-3 py-1.5 text-xs font-bold text-[#065f46]">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {locale === 'vi'
                 ? `${allCards.length} ảnh minh chứng`
@@ -162,7 +162,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
             <button
               type="button"
               onClick={() => setShowAddForm((prev) => !prev)}
-              className="king-btn flex items-center gap-1.5 rounded-full bg-[#ff6a00] px-3.5 py-1.5 text-xs font-extrabold text-white"
+              className="king-btn flex items-center gap-1.5 rounded-lg border-transparent bg-[#ff6a00] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#ea580c]"
             >
               <Plus className="h-3.5 w-3.5" />
               {locale === 'vi' ? 'Thêm minh chứng mới' : 'Add New Evidence'}
@@ -178,7 +178,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
           />
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#462c17]/10 bg-[#f7f4ef] px-4 py-2.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#faf8f5] px-4 py-2.5">
           <NumberPagination
             currentPage={pagination.currentPage}
             totalPages={pagination.totalPages}
@@ -190,49 +190,61 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
           </span>
         </div>
 
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {pagination.items.map((card) => (
-            <div
+            <article
               key={card.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#462c17]/20 bg-[#fffcf9] p-4"
+              className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#462c17]/12 bg-white shadow-xs transition hover:border-[#462c17]/25"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#00b67d]/35 bg-[#ecfdf5] px-2.5 py-0.5 text-[10px] font-extrabold text-[#065f46]">
-                    <CheckCircle2 className="h-3 w-3" />
-                    {card.categoryLabel}
-                  </span>
-                  {card.updatedAt && (
-                    <span className="font-mono text-[10px] font-bold text-[#00835a]">
-                      {card.updatedAt}
+                <div className="bg-[#f7f4ef]">
+                  <EvidenceImage
+                    src={card.previewSrc}
+                    alt={card.titleLabel}
+                    className="aspect-video w-full object-cover"
+                    fallback={
+                      <div className="flex aspect-video flex-col items-center justify-center p-3 text-center text-xs text-[#595554]">
+                        <ImagePlus className="mb-1.5 h-6 w-6 text-[#ff6a00]" />
+                        <span className="font-bold text-[#462c17]">
+                          {locale === 'vi' ? 'Chưa tải ảnh gốc' : 'Upload original PNG'}
+                        </span>
+                        <span className="mt-1 font-mono text-[10px]">{card.staticPathLabel}</span>
+                      </div>
+                    }
+                  />
+                </div>
+
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[#ecfdf5] px-2 py-0.5 text-[10px] font-bold text-[#065f46]">
+                      <CheckCircle2 className="h-3 w-3" />
+                      {card.categoryLabel}
                     </span>
+                    {card.updatedAt && (
+                      <span className="font-mono text-[10px] font-semibold text-[#00835a]">
+                        {card.updatedAt}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-2 font-display text-sm font-bold leading-snug text-[#462c17]">
+                    {card.titleLabel}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#595554]">{card.captionLabel}</p>
+
+                  {card.note && (
+                    <p className="mt-2 rounded-lg bg-[#fff7ed] px-2.5 py-1.5 text-[11px] font-medium text-[#9a3412]">
+                      {card.note}
+                    </p>
                   )}
                 </div>
+              </div>
 
-                <h3 className="mt-2 font-display text-sm font-bold text-[#462c17]">
-                  {card.titleLabel}
-                </h3>
-                <p className="mt-1 text-xs text-[#595554]">{card.captionLabel}</p>
-
-                <div className="mt-3 overflow-hidden rounded-xl border border-dashed border-[#462c17]/30 bg-[#f7f4ef]">
-                    <EvidenceImage
-                      src={card.previewSrc}
-                      alt={card.titleLabel}
-                      className="h-40 w-full object-cover"
-                      fallback={
-                        <div className="flex h-40 flex-col items-center justify-center p-3 text-center text-xs text-[#595554]">
-                          <ImagePlus className="mb-1.5 h-6 w-6 text-[#ff6a00]" />
-                          <span className="font-bold text-[#462c17]">
-                            {locale === 'vi' ? 'Chưa tải ảnh gốc' : 'Upload original PNG'}
-                          </span>
-                          <span className="mt-1 font-mono text-[10px]">{card.staticPathLabel}</span>
-                        </div>
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-3 space-y-2">
+              <details className="border-t border-[#462c17]/10 bg-[#faf8f5] px-4 py-2.5">
+                <summary className="cursor-pointer text-[11px] font-bold text-[#595554] hover:text-[#462c17]">
+                  {locale === 'vi' ? 'Ghi chú & thay ảnh' : 'Note & replace screenshot'}
+                </summary>
+                <div className="mt-2.5 space-y-2">
                   <input
                     type="text"
                     value={card.note}
@@ -242,19 +254,19 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                         ? 'Ghi chú minh chứng (VD: Đã chạy xanh 7 ngày)...'
                         : 'Evidence note (e.g. 7 scheduled green runs)...'
                     }
-                    className="w-full rounded-xl border border-[#462c17]/20 bg-white px-2.5 py-1.5 text-xs text-[#462c17] outline-none"
+                    className="w-full rounded-lg border border-[#462c17]/20 bg-white px-2.5 py-1.5 text-xs text-[#462c17] outline-none"
                   />
 
                   <div className="flex items-center justify-between gap-2">
-                    <label className="king-btn flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#ff6a00] px-3 py-1.5 text-xs font-extrabold text-white">
+                    <label className="king-btn flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#462c17] hover:bg-[#fffaeb]">
                       {savedSlot === card.id ? (
                         <>
-                          <Check className="h-3.5 w-3.5" />
+                          <Check className="h-3.5 w-3.5 text-[#00b67d]" />
                           {locale === 'vi' ? 'Đã lưu!' : 'Saved!'}
                         </>
                       ) : (
                         <>
-                          <ImagePlus className="h-3.5 w-3.5" />
+                          <ImagePlus className="h-3.5 w-3.5 text-[#ff6a00]" />
                           {locale === 'vi' ? 'Tải ảnh minh chứng' : 'Upload Screenshot'}
                         </>
                       )}
@@ -270,7 +282,7 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                       <button
                         type="button"
                         onClick={() => handleClearCard(card)}
-                        className="rounded-full border border-[#462c17]/30 bg-white p-1.5 text-[#595554] hover:bg-[#f7f4ef]"
+                        className="cursor-pointer rounded-lg border border-[#462c17]/20 bg-white p-1.5 text-[#595554] hover:bg-[#f7f4ef]"
                         title={
                           card.isCustom
                             ? locale === 'vi'
@@ -286,9 +298,12 @@ export function EvidenceVault({ locale }: EvidenceVaultProps) {
                     )}
                   </div>
 
-                  <p className="font-mono text-[10px] text-[#595554]">{card.staticPathLabel}</p>
+                  <p className="truncate font-mono text-[10px] text-[#595554]">
+                    {card.staticPathLabel}
+                  </p>
                 </div>
-              </div>
+              </details>
+            </article>
           ))}
         </div>
       </div>

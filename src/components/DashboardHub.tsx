@@ -11,47 +11,60 @@ export function DashboardHub({ locale }: DashboardHubProps) {
   const activeSurface = getSurfaceById(activeSurfaceId);
 
   return (
-    <section className="mx-auto max-w-6xl space-y-4 px-4 pt-6 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-[#462c17] sm:text-3xl">
-            {locale === 'vi'
-              ? 'Dashboard + Airflow + API + Grafana'
-              : 'Dashboards + Airflow + API + Grafana'}
-          </h1>
-          <p className="text-sm text-[#595554]">
-            {locale === 'vi'
-              ? 'Chọn công cụ bên dưới để chuyển giữa Interactive Preview, Live Iframe (Embedded SDK) và Minh chứng.'
-              : 'Switch across Superset Marketing, Superset Behavior, Airflow 3, Grafana, and FastAPI Gold Marts.'}
-          </p>
+    <section className="mx-auto max-w-6xl space-y-5 px-4 pt-6 sm:px-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-[#462c17] sm:text-3xl">
+          {locale === 'vi'
+            ? 'Dashboard + Airflow + API + Grafana'
+            : 'Dashboards + Airflow + API + Grafana'}
+        </h1>
+        <p className="mt-1 text-sm text-[#595554]">
+          {locale === 'vi'
+            ? 'Chọn công cụ bên dưới để chuyển giữa Interactive Preview, Live Iframe (Embedded SDK) và Minh chứng.'
+            : 'Switch across Superset Marketing, Superset Behavior, Airflow 3, Grafana, and FastAPI Gold Marts.'}
+        </p>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[260px_1fr] lg:items-start">
+        <aside
+          aria-label={locale === 'vi' ? 'Danh sách công cụ' : 'Platform tools'}
+          className="king-card flex gap-2 overflow-x-auto p-2 lg:flex-col"
+        >
+          {DASHBOARD_SURFACES.map((surface) => {
+            const active = surface.id === activeSurfaceId;
+            return (
+              <button
+                key={surface.id}
+                type="button"
+                onClick={() => setActiveSurfaceId(surface.id)}
+                aria-current={active ? 'true' : undefined}
+                className={`flex min-w-[200px] shrink-0 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition lg:min-w-0 lg:w-full ${
+                  active
+                    ? 'bg-[#fff7ed] text-[#462c17] ring-1 ring-[#ff6a00]/45'
+                    : 'text-[#595554] hover:bg-[#f7f4ef] hover:text-[#462c17]'
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: surface.accentColor }}
+                  />
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-bold">{surface.title[locale]}</div>
+                    <div className="truncate font-mono text-[10px] text-[#595554]">
+                      {surface.badge}
+                    </div>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </aside>
+
+        <div className="min-w-0">
+          <SmartEmbedStage surface={activeSurface} locale={locale} />
         </div>
       </div>
-
-      <div className="flex flex-wrap gap-2">
-        {DASHBOARD_SURFACES.map((surface) => {
-          const active = surface.id === activeSurfaceId;
-          return (
-            <button
-              key={surface.id}
-              type="button"
-              onClick={() => setActiveSurfaceId(surface.id)}
-              className={`king-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold sm:text-sm ${
-                active
-                  ? 'bg-[#ff6a00] text-white'
-                  : 'bg-[#fffcf9] text-[#462c17] hover:bg-[#fffaeb]'
-              }`}
-            >
-              <span
-                className="h-2.5 w-2.5 rounded-full border border-[#462c17]/40"
-                style={{ backgroundColor: active ? '#fffcf9' : surface.accentColor }}
-              />
-              {surface.title[locale]}
-            </button>
-          );
-        })}
-      </div>
-
-      <SmartEmbedStage surface={activeSurface} locale={locale} />
     </section>
   );
 }
