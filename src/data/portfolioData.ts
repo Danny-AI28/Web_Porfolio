@@ -428,6 +428,20 @@ export const EVIDENCE_SLOTS: EvidenceSlot[] = [
     },
     evidenceFile: 'docker-vm2-superset.png',
   },
+  {
+    id: 'superset-marketing-dashboard',
+    status: 'collected',
+    category: { vi: 'BI Dashboard · Marketing', en: 'BI Dashboard · Marketing' },
+    title: {
+      vi: 'Apache Superset — Marketing Situation Dashboard (UA & ROAS)',
+      en: 'Apache Superset — Marketing Situation Dashboard (UA & ROAS)',
+    },
+    caption: {
+      vi: 'Dashboard theo dõi Total Cost ($41,407.36/ngày), Total Install (10.2k), Blended ROAS (0.2245), Blended CPI ($4.06) và biểu đồ Total Revenue vs Total Cost qua 3 nền tảng Ads & 10 game.',
+      en: 'Dashboard tracking Total Cost ($41,407.36/day), Total Install (10.2k), Blended ROAS (0.2245), Blended CPI ($4.06), and Total Revenue vs Total Cost across 3 Ad platforms & 10 games.',
+    },
+    evidenceFile: 'superset-marketing.png',
+  },
 
   // === MISSING PROOFS PER BIG PROJECT 2 SUPER HARD RUBRIC ===
   {
