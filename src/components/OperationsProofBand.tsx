@@ -22,13 +22,13 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
             {locale === 'vi'
-              ? '27 ngày chạy tự động, 2 ngày lỗi đã xử lý'
-              : '27 days automated, 2 incidents resolved'}
+              ? '27 ngày chạy tự động, 2 ngày gặp lỗi và cách mình xử lý'
+              : '27 days automated, 2 incidents and how I fixed them'}
           </h2>
           <p className="mt-3 max-w-[66ch] text-[17px] text-[#5e5863]">
             {locale === 'vi'
-              ? 'Mỗi ô là một ngày, từ 03/12 đến 29/12. Ô xanh là ngày chạy thành công, ô đỏ là ngày bị lỗi.'
-              : 'Each cell is one daily schedule from Dec 03 to Dec 29. Green means succeeded; red highlights a failed day.'}
+              ? 'Mỗi ô tương ứng với một ngày từ 03/12 đến 29/12. Ô xanh là chạy trơn tru, ô đỏ là ngày gặp sự cố.'
+              : 'Each cell is one daily schedule from Dec 03 to Dec 29. Green means smooth; red highlights an incident day.'}
           </p>
 
           <div className="mt-8 grid gap-3.5">
@@ -113,13 +113,13 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
               <figcaption className="mt-3 px-1">
                 <strong className="block text-sm font-extrabold text-[#231f20]">
                   {locale === 'vi'
-                    ? 'Theo dõi máy chủ theo thời gian thực (Grafana + Prometheus)'
-                    : 'Real-time host monitoring (Grafana + Prometheus)'}
+                    ? 'Cách mình theo dõi máy chủ qua Grafana + Prometheus'
+                    : 'How I monitor servers with Grafana + Prometheus'}
                 </strong>
                 <p className="mt-1 text-xs leading-relaxed text-[#5e5863]">
                   {locale === 'vi'
-                    ? 'Node Exporter đo CPU (38,5%), Load (50,5%), RAM (37,5% / 8 GiB) và ổ đĩa (27,1% / 28 GiB) trên VM jde-project. Các khoảng trống giữa biểu đồ chứng minh máy ảo tự bật/tắt theo lịch FinOps.'
-                    : 'Node Exporter tracks CPU (38.5%), Load (50.5%), RAM (37.5% / 8 GiB), and disk (27.1% / 28 GiB) on jde-project VM. Daily chart gaps reflect scheduled FinOps VM auto-stop.'}
+                    ? 'Mình gắn Node Exporter lên VM để đo CPU (38,5%), tải hệ thống (50,5%), RAM (37,5% / 8 GiB) và ổ đĩa (27,1% / 28 GiB). Các khoảng trống đứt đoạn trên biểu đồ theo ngày chính là lúc hệ thống tự tắt VM ngoài giờ làm việc để tiết kiệm chi phí.'
+                    : 'I attached Node Exporter to measure CPU (38.5%), Sys Load (50.5%), RAM (37.5% / 8 GiB), and disk (27.1% / 28 GiB). Gaps between daily chart blocks show FinOps auto-stopping the VM outside working hours.'}
                 </p>
               </figcaption>
             </figure>
@@ -137,13 +137,13 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
               <figcaption className="mt-3 px-1">
                 <strong className="block text-sm font-extrabold text-[#231f20]">
                   {locale === 'vi'
-                    ? 'Cảnh báo SLA & tài nguyên về Discord'
-                    : 'Automated SLA & infra alerts on Discord'}
+                    ? 'Nhận báo cáo & cảnh báo tự động qua Discord'
+                    : 'Automated SLA reports & infra alerts via Discord'}
                 </strong>
                 <p className="mt-1 text-xs leading-relaxed text-[#5e5863]">
                   {locale === 'vi'
-                    ? 'Báo cáo Gold Mart Ready và cảnh báo ngưỡng tài nguyên Grafana (RAM > 85%, lỗi datasource/task) tự động gửi qua Discord Webhook.'
-                    : 'Daily Gold Mart Ready reports and Grafana threshold alerts (RAM > 85%, datasource/task issues) pushed via Discord Webhook.'}
+                    ? 'Mỗi sáng khi bảng Gold chạy xong, hệ thống tự gửi tin nhắn chốt số về Discord. Nếu máy chủ quá tải (RAM > 85%) hoặc luồng dữ liệu lỗi, Grafana cũng báo ngay vào đây để mình vào xử lý kịp.'
+                    : 'Every morning after Gold tables finish, Airflow posts an SLA summary to Discord. If RAM exceeds 85% or a task fails, Grafana alerts appear here right away.'}
                 </p>
               </figcaption>
             </figure>
@@ -159,8 +159,8 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
             {locale === 'vi'
-              ? 'Ba việc khó nhất và cách xử lý'
-              : 'Three hardest challenges & how they were solved'}
+              ? 'Ba điểm khó nhất khi làm dự án và cách mình giải quyết'
+              : 'Three toughest challenges & how I solved them'}
           </h2>
 
           <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-[clamp(24px,4vw,52px)]">

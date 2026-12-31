@@ -783,18 +783,21 @@ export const PIPELINE_FLOW_STEPS: PipelineFlowStep[] = [
     time: { vi: 'Nguồn', en: 'Sources' },
     label: { vi: 'Dữ liệu gốc', en: 'Raw inputs' },
     place: { vi: 'GA4 và 3 nền tảng Ads', en: 'GA4 & 3 Ads platforms' },
-    heading: { vi: 'Hai nguồn chưa nói chuyện với nhau', en: 'Two disconnected data sources' },
+    heading: {
+      vi: 'Dữ liệu nằm rải rác ở 4 nơi khác nhau',
+      en: 'Data lives across four separate places',
+    },
     input: {
-      vi: 'Người chơi mở game, người dùng bấm quảng cáo',
-      en: 'Players open the game, users tap ads',
+      vi: 'Lượt người dùng bấm quảng cáo và thao tác của người chơi trong game',
+      en: 'Ad clicks/spend and in-game player actions',
     },
     process: {
-      vi: 'GA4 và các nền tảng quảng cáo tự ghi lại',
-      en: 'GA4 and ad networks record raw logs',
+      vi: 'GA4 và 3 nền tảng quảng cáo tự động ghi nhận dữ liệu thô hằng ngày',
+      en: 'GA4 and 3 ad platforms record raw daily logs independently',
     },
     output: {
-      vi: 'Sự kiện trong game và báo cáo chi phí theo ngày',
-      en: 'In-game events and daily ad spend reports',
+      vi: 'Sự kiện hành vi trong game (JSON) và báo cáo chi phí Ads theo ngày',
+      en: 'In-game event logs and daily ad spend reports',
     },
     tools: {
       vi: 'BigQuery, Meta Ads API, TikTok Ads API, Google Ads API',
@@ -803,29 +806,59 @@ export const PIPELINE_FLOW_STEPS: PipelineFlowStep[] = [
     visual: {
       kind: 'list',
       items: [
-        { title: 'GA4', desc: { vi: 'Người chơi làm gì trong game', en: 'In-game player events & sessions' } },
-        { title: 'Meta Ads', desc: { vi: 'Chi phí, lượt cài, doanh thu', en: 'Spend, installs, purchase value' } },
-        { title: 'TikTok Ads', desc: { vi: 'Chi phí, lượt cài, doanh thu', en: 'Spend, installs, purchase value' } },
-        { title: 'Google Ads', desc: { vi: 'Chi phí, lượt cài', en: 'Spend, installs & clicks' } },
+        {
+          title: 'GA4',
+          desc: {
+            vi: 'Ghi lại người chơi mở game, qua màn hay mua gói nào',
+            en: 'Tracks player sessions, level progress, and purchases',
+          },
+        },
+        {
+          title: 'Meta Ads',
+          desc: {
+            vi: 'Chi phí chạy quảng cáo, lượt cài và doanh thu trả về',
+            en: 'Ad spend, installs, and attributed purchase value',
+          },
+        },
+        {
+          title: 'TikTok Ads',
+          desc: {
+            vi: 'Chi phí chạy quảng cáo, lượt cài và doanh thu trả về',
+            en: 'Ad spend, installs, and attributed purchase value',
+          },
+        },
+        {
+          title: 'Google Ads',
+          desc: {
+            vi: 'Chi phí chạy quảng cáo và số lượt cài game hằng ngày',
+            en: 'Daily ad spend, clicks, and installs',
+          },
+        },
       ],
     },
   },
   {
     id: 'ingest',
     time: { vi: '06:00', en: '06:00' },
-    label: { vi: 'Lấy dữ liệu', en: 'Extract' },
+    label: { vi: 'Kéo dữ liệu', en: 'Extract' },
     place: { vi: 'Airflow', en: 'Airflow' },
-    heading: { vi: 'Hai luồng chạy cùng lúc, đúng 06:00', en: 'Two parallel DAGs trigger at 06:00' },
-    input: { vi: 'GA4 và ba API quảng cáo', en: 'GA4 & three ad network APIs' },
+    heading: {
+      vi: 'Đúng 6h sáng, 2 luồng kéo dữ liệu chạy song song',
+      en: 'At 6:00 AM sharp, two parallel pipelines kick off',
+    },
+    input: {
+      vi: 'Dữ liệu mới từ GA4 (BigQuery) và 3 API quảng cáo',
+      en: 'Latest slices from GA4 (BigQuery) and 3 ad APIs',
+    },
     process: {
-      vi: 'Airflow gọi từng nguồn, lỗi thì tự thử lại',
-      en: 'Airflow extracts each source with automatic retries',
+      vi: 'Mình cấu hình Airflow tự gọi từng nguồn; nếu gặp lỗi mạng thì tự động thử lại',
+      en: 'Airflow extracts each source on schedule with automatic retries on transient failures',
     },
     output: {
-      vi: 'Dữ liệu gốc của những ngày mới nhất',
-      en: 'Raw incremental slices for the latest days',
+      vi: 'Dữ liệu thô của ngày gần nhất được kéo về an toàn',
+      en: 'Fresh raw slices pulled safely for the latest day',
     },
-    tools: { vi: 'Airflow 3, chạy trong Docker trên Azure', en: 'Airflow 3 in Docker on Azure VM1' },
+    tools: { vi: 'Airflow 3, chạy trong Docker trên Azure VM1', en: 'Airflow 3 in Docker on Azure VM1' },
     visual: {
       kind: 'image',
       src: '/evidence/airflow-grid-view.png',
@@ -834,7 +867,7 @@ export const PIPELINE_FLOW_STEPS: PipelineFlowStep[] = [
         en: 'Airflow: latest 10 green runs of ads_fact_daily',
       },
       caption: {
-        vi: 'Luồng quảng cáo ổn định liên tiếp trên Airflow Grid View (lần chạy gần nhất ~1 phút 7 giây).',
+        vi: 'Ảnh Grid View trên Airflow: luồng quảng cáo chạy xanh liên tục, lượt gần nhất mất khoảng 1 phút 7 giây.',
         en: 'Ads pipeline running green consistently on Airflow Grid View (latest run ~1m 07s).',
       },
     },
@@ -844,28 +877,40 @@ export const PIPELINE_FLOW_STEPS: PipelineFlowStep[] = [
     time: { vi: '06:00', en: '06:00' },
     label: { vi: 'Lưu bản gốc', en: 'Bronze S3' },
     place: { vi: 'Amazon S3', en: 'Amazon S3' },
-    heading: { vi: 'Giữ nguyên bản gốc để làm lại khi cần', en: 'Keep immutable raw files for safe replay' },
-    input: { vi: 'Dữ liệu vừa lấy về', en: 'Newly extracted payloads' },
-    process: {
-      vi: 'Lưu thành file Parquet, không ghi đè bản cũ',
-      en: 'Write append-only Parquet partitions without overwriting',
+    heading: {
+      vi: 'Lưu giữ nguyên bản gốc lên S3 để dễ sửa khi cần',
+      en: 'Keep immutable raw files on S3 for safe replay',
     },
-    output: { vi: 'Kho dữ liệu gốc (tầng Bronze)', en: 'Raw Data Lake (Bronze layer)' },
+    input: { vi: 'Dữ liệu thô vừa kéo về từ các nguồn', en: 'Newly extracted raw payloads' },
+    process: {
+      vi: 'Mình ghi thành file Parquet theo ngày lên S3, tuyệt đối không ghi đè dữ liệu cũ',
+      en: 'Write append-only Parquet partitions by date without overwriting history',
+    },
+    output: { vi: 'Kho lưu trữ gốc (tầng Bronze)', en: 'Raw Data Lake (Bronze layer)' },
     tools: { vi: 'Amazon S3, Parquet', en: 'Amazon S3, Parquet' },
     visual: {
       kind: 'list',
       items: [
         {
-          title: 'Bước sau bị lỗi',
-          desc: { vi: 'Nạp lại từ đây, không phải gọi lại nguồn', en: 'Replay directly from S3 without hitting APIs again' },
+          title: 'Khi bước sau bị lỗi',
+          desc: {
+            vi: 'Mình chỉ cần nạp lại từ S3, không phải gọi lại API nguồn tốn thời gian',
+            en: 'Replay directly from S3 without hitting external APIs again',
+          },
         },
         {
-          title: 'Cần tính lại số cũ',
-          desc: { vi: 'Bản gốc của ngày đó vẫn còn', en: 'Historical partitions stay intact for backfill' },
+          title: 'Khi cần tính lại số cũ',
+          desc: {
+            vi: 'Bản gốc của từng ngày vẫn nằm nguyên đó để chạy lại bất cứ lúc nào',
+            en: 'Historical partitions remain intact for clean backfills',
+          },
         },
         {
-          title: 'Chạy lại nhiều lần',
-          desc: { vi: 'Mỗi lần là một file riêng theo thời gian', en: 'Each run writes a timestamped partition' },
+          title: 'Không lo mất dữ liệu',
+          desc: {
+            vi: 'Mỗi lần chạy đều tạo một file riêng gắn mốc thời gian rõ ràng',
+            en: 'Each run writes an isolated timestamped partition',
+          },
         },
       ],
     },
@@ -875,50 +920,83 @@ export const PIPELINE_FLOW_STEPS: PipelineFlowStep[] = [
     time: { vi: '06:01', en: '06:01' },
     label: { vi: 'Làm sạch', en: 'Silver Clean' },
     place: { vi: 'Redshift, tầng Silver', en: 'Redshift, Silver' },
-    heading: { vi: 'Từ dữ liệu thô thành bảng dễ đọc', en: 'Flatten raw telemetry into clean tables' },
-    input: { vi: 'File gốc trên S3', en: 'Raw S3 Parquet files' },
-    process: {
-      vi: 'Tách JSON, đổi tiền về USD, kiểm tra trùng',
-      en: 'Unnest JSON, normalize USD currency, deduplicate rows',
+    heading: {
+      vi: 'Biến dữ liệu thô rối rắm thành các bảng rõ ràng',
+      en: 'Turn nested raw payloads into clean SQL tables',
     },
-    output: { vi: '11 bảng người chơi và 1 bảng quảng cáo', en: '11 player event tables & 1 ad fact table' },
-    tools: { vi: 'Amazon Redshift, SQL', en: 'Amazon Redshift Serverless, SQL' },
+    input: { vi: 'Các file Parquet thô nằm trên Amazon S3', en: 'Raw S3 Parquet files' },
+    process: {
+      vi: 'Mình viết SQL tách các trường JSON lồng nhau, quy đổi tiền tệ về USD và lọc bỏ dòng trùng',
+      en: 'Flatten nested JSON, convert currencies to USD, and deduplicate rows',
+    },
+    output: {
+      vi: '11 bảng hành vi người chơi và 1 bảng chi phí quảng cáo sạch',
+      en: '11 clean player event tables & 1 unified ad fact table',
+    },
+    tools: { vi: 'Amazon Redshift Serverless, SQL', en: 'Amazon Redshift Serverless, SQL' },
     visual: {
       kind: 'code',
-      beforeTitle: { vi: 'Trước: một sự kiện lồng nhiều lớp', en: 'Before: deeply nested GA4 event JSON' },
+      beforeTitle: {
+        vi: 'Trước: một sự kiện trong game lồng nhiều lớp JSON',
+        en: 'Before: deeply nested GA4 event JSON',
+      },
       beforeCode: `{ "event_name": "level_end",\n  "event_params": [\n    { "key": "level",   "value": 12 },\n    { "key": "success", "value": 1 } ] }`,
-      afterTitle: { vi: 'Sau: một dòng trong bảng level_end', en: 'After: flat row in silver.level_end' },
+      afterTitle: {
+        vi: 'Sau: một dòng gọn gàng trong bảng level_end',
+        en: 'After: flat row in silver.level_end',
+      },
       afterCode: `user_id   level   success\nu_001     12      1`,
-      caption: { vi: 'Ví dụ minh hoạ cấu trúc tách JSON sang bảng phẳng.', en: 'Illustrative example of JSON flattening.' },
+      caption: {
+        vi: 'Ví dụ minh hoạ cách mình tách chuỗi JSON của GA4 thành từng cột dễ truy vấn.',
+        en: 'Illustrative example showing how GA4 JSON arrays are flattened into columns.',
+      },
     },
   },
   {
     id: 'gold',
     time: { vi: '06:02', en: '06:02' },
-    label: { vi: 'Tạo bảng báo cáo', en: 'Gold Marts' },
+    label: { vi: 'Tổng hợp báo cáo', en: 'Gold Marts' },
     place: { vi: 'Redshift, tầng Gold', en: 'Redshift, Gold' },
-    heading: { vi: 'Mỗi bảng trả lời một câu hỏi', en: 'Each Gold mart answers one decision question' },
+    heading: {
+      vi: 'Ghép số liệu lại để trả lời thẳng câu hỏi kinh doanh',
+      en: 'Join spend and revenue into decision-ready Gold tables',
+    },
     input: {
-      vi: 'Hai luồng sạch, chờ đủ cả hai mới chạy',
-      en: 'Both Silver assets (Asset-triggered once both finish)',
+      vi: 'Cả 2 luồng Silver (chỉ chạy tiếp khi cả hai đã xong đủ)',
+      en: 'Both Silver assets (Asset-triggered only once both finish)',
     },
     process: {
-      vi: 'Ghép chi phí với doanh thu, kiểm tra trước khi xuất',
-      en: 'Join spend with revenue & validate row checks before publishing',
+      vi: 'Mình ghép chi phí quảng cáo với doanh thu người chơi, kiểm tra lại số dòng trước khi xuất bảng',
+      en: 'Join ad spend with player revenue and validate row counts before publishing',
     },
     output: {
-      vi: '5 bảng báo cáo và tin nhắn báo xong trên Discord',
-      en: '5 Gold marts + SLA summary sent to Discord',
+      vi: '5 bảng báo cáo tầng Gold và một tin nhắn báo xong gửi về Discord',
+      en: '5 Gold marts + automated SLA message sent to Discord',
     },
     tools: { vi: 'Amazon Redshift, Airflow Asset, Discord', en: 'Amazon Redshift, Airflow Asset, Discord' },
     visual: {
       kind: 'list',
       items: [
-        { title: 'ua_roas_daily', desc: { vi: 'Quảng cáo hôm đó lời hay lỗ?', en: 'Daily spend, installs, CPI & ROAS by campaign' } },
-        { title: 'cohort_roas_d7', desc: { vi: 'Sau 7 ngày thu lại bao nhiêu?', en: 'Day-7 retention and cumulative cohort ROAS' } },
-        { title: 'cost_monitoring', desc: { vi: 'Chi phí có tăng giảm bất thường?', en: '7-day average comparison with SPIKE/DROP alerts' } },
-        { title: 'user_daily', desc: { vi: 'Bao nhiêu người chơi, chơi bao lâu?', en: 'DAU, new users, IAP & ad revenue per user' } },
-        { title: 'game_revenue_reconciliation_daily', desc: { vi: 'Doanh thu các nguồn có khớp?', en: 'Reconciles GA4 vs Ad Network revenue' } },
+        {
+          title: 'ua_roas_daily',
+          desc: { vi: 'Chiến dịch hôm đó đang lời hay lỗ?', en: 'Daily spend, installs, CPI & ROAS by campaign' },
+        },
+        {
+          title: 'cohort_roas_d7',
+          desc: { vi: 'Sau 7 ngày người chơi thu hồi vốn được bao nhiêu?', en: 'Day-7 retention and cumulative cohort ROAS' },
+        },
+        {
+          title: 'cost_monitoring',
+          desc: { vi: 'Chi phí có tăng hoặc tụt bất thường không?', en: '7-day average comparison with SPIKE/DROP flags' },
+        },
+        {
+          title: 'user_daily',
+          desc: { vi: 'Hôm nay có bao nhiêu người chơi và họ chi tiêu ra sao?', en: 'DAU, new users, IAP & ad revenue per user' },
+        },
+        {
+          title: 'game_revenue_reconciliation_daily',
+          desc: { vi: 'Doanh thu giữa GA4 và mạng quảng cáo có khớp nhau không?', en: 'Reconciles GA4 vs Ad Network revenue' },
+        },
       ],
     },
   },
@@ -927,21 +1005,36 @@ export const PIPELINE_FLOW_STEPS: PipelineFlowStep[] = [
     time: { vi: '07:00', en: '07:00' },
     label: { vi: 'Xem số', en: 'Dashboards & API' },
     place: { vi: 'Superset và API', en: 'Superset & FastAPI' },
-    heading: { vi: 'Mỗi người xem theo cách của mình', en: 'Everyone consumes clean numbers their way' },
-    input: { vi: '5 bảng báo cáo Gold', en: '5 validated Gold marts' },
-    process: {
-      vi: 'Superset vẽ biểu đồ, API trả số theo yêu cầu',
-      en: 'Superset renders BI charts; FastAPI serves JSON endpoints',
+    heading: {
+      vi: 'Mỗi team dùng số liệu theo đúng cách mình cần',
+      en: 'Every team consumes clean numbers their own way',
     },
-    output: { vi: 'Số liệu có trước giờ họp 08:30', en: 'Fresh metrics ready before the 08:30 standup' },
+    input: { vi: '5 bảng báo cáo đã kiểm tra ở tầng Gold', en: '5 validated Gold marts' },
+    process: {
+      vi: 'Superset tự vẽ biểu đồ trực quan, còn FastAPI mở đường dẫn để ứng dụng khác lấy số',
+      en: 'Superset renders BI charts while FastAPI exposes clean JSON endpoints',
+    },
+    output: { vi: 'Đầy đủ báo cáo sẵn sàng trước giờ họp 8h30 sáng', en: 'Fresh metrics ready well before 8:30 AM' },
     tools: { vi: 'Superset, FastAPI, Grafana', en: 'Superset, FastAPI, Grafana' },
     visual: {
       kind: 'list',
       items: [
-        { title: 'Đội marketing', desc: { vi: 'Dashboard chi phí và ROAS', en: 'UA spend & ROAS dashboard' } },
-        { title: 'Đội sản phẩm', desc: { vi: 'Dashboard người chơi', en: 'Player engagement & monetization' } },
-        { title: 'Ứng dụng khác', desc: { vi: 'Lấy số qua API, có khoá bảo vệ', en: 'Authenticated REST API endpoints' } },
-        { title: 'Người vận hành', desc: { vi: 'Grafana theo dõi máy chủ', en: 'Grafana container & VM telemetry' } },
+        {
+          title: 'Team Marketing',
+          desc: { vi: 'Vào Superset xem chi phí, lượt cài, CPI và ROAS từng game', en: 'UA spend & ROAS dashboard' },
+        },
+        {
+          title: 'Team Product',
+          desc: { vi: 'Theo dõi số người chơi mỗi ngày và doanh thu trong game', en: 'Player engagement & monetization' },
+        },
+        {
+          title: 'Ứng dụng nội bộ',
+          desc: { vi: 'Gọi qua FastAPI để lấy số liệu tự động, có khoá bảo vệ', en: 'Authenticated REST API endpoints' },
+        },
+        {
+          title: 'Theo dõi hệ thống',
+          desc: { vi: 'Mở Grafana xem sức khoẻ máy chủ và cảnh báo tài nguyên', en: 'Grafana container & VM telemetry' },
+        },
       ],
     },
   },
@@ -951,15 +1044,15 @@ export const DASHBOARD_FLAGSHIPS = [
   {
     id: 'marketing' as const,
     question: {
-      vi: 'Tiền quảng cáo đang tiêu có hiệu quả không?',
-      en: 'Is our UA ad spend paying back?',
+      vi: 'Tiền quảng cáo đang tiêu có thực sự mang lại hiệu quả không?',
+      en: 'Is our UA ad spend actually paying back?',
     },
     metric: { vi: '1,35 triệu USD', en: '$1.35M' },
     description: {
-      vi: 'chi trong 30 ngày, từ 28/11 đến 27/12, trên ba nền tảng. Đội marketing xem chi phí, lượt cài, CPI và ROAS theo ngày, game và quốc gia.',
-      en: 'spent across 30 days (Nov 28 – Dec 27) on Meta, TikTok & Google. Track spend, installs, CPI, and ROAS by game and country.',
+      vi: 'là tổng chi phí trong 30 ngày (từ 28/11 đến 27/12) trên cả 3 nền tảng. Team Marketing có thể xem ngay chi phí, lượt cài, CPI và ROAS theo từng ngày, từng game hay quốc gia.',
+      en: 'spent across 30 days (Nov 28 – Dec 27) on Meta, TikTok & Google. Marketing can break down spend, installs, CPI, and ROAS by day, game, or country.',
     },
-    cta: { vi: 'Mở dashboard Marketing', en: 'Inspect Marketing Dashboard' },
+    cta: { vi: 'Xem chi tiết dashboard Marketing', en: 'Inspect Marketing Dashboard' },
     imageSrc: '/evidence/superset-marketing.png',
     imageAlt: {
       vi: 'Dashboard marketing: chi phí theo ngày khoảng 41 đến 51 nghìn USD, doanh thu từ quảng cáo khoảng 10 đến 14 nghìn USD',
@@ -969,15 +1062,15 @@ export const DASHBOARD_FLAGSHIPS = [
   {
     id: 'behavior' as const,
     question: {
-      vi: 'Có bao nhiêu người chơi, họ có chi tiền không?',
+      vi: 'Có bao nhiêu người đang chơi và họ có chi tiền trong game không?',
       en: 'How many players are active and monetizing?',
     },
     metric: { vi: '412 người chơi', en: '412 DAU' },
     description: {
-      vi: 'hoạt động trong chu kỳ báo cáo gần nhất. Đội sản phẩm xem người chơi mới, DAU, doanh thu IAP/Quảng cáo và đối soát doanh thu toàn game.',
-      en: 'active in the latest daily snapshot. Product teams track active users, new installs, in-game IAP + Ad revenue, and ARPU.',
+      vi: 'hoạt động trong ngày gần nhất (28/12). Team Product dùng bảng này để theo dõi người chơi mới, doanh thu mua gói (IAP), doanh thu quảng cáo trong game và đối soát doanh thu toàn game.',
+      en: 'active in the latest daily snapshot. Product teams track new users, in-game IAP + Ad revenue, and daily game revenue reconciliation.',
     },
-    cta: { vi: 'Mở dashboard Người chơi', en: 'Inspect Behavior Dashboard' },
+    cta: { vi: 'Xem chi tiết dashboard Người chơi', en: 'Inspect Behavior Dashboard' },
     imageSrc: '/evidence/redshift-row-growth.png',
     imageAlt: {
       vi: 'Bảng số liệu Redshift Gold và hành vi người chơi theo ngày',
@@ -992,49 +1085,52 @@ export const RUN_HISTORY_27D = {
   pipelines: [
     {
       id: 'ads',
-      name: { vi: 'Lấy dữ liệu quảng cáo', en: 'Ad spend ingestion' },
+      name: { vi: 'Kéo dữ liệu quảng cáo', en: 'Ad spend ingestion' },
       failedDays: [] as number[],
     },
     {
       id: 'behavior',
-      name: { vi: 'Lấy dữ liệu người chơi', en: 'Player telemetry ingestion' },
+      name: { vi: 'Kéo dữ liệu người chơi', en: 'Player telemetry ingestion' },
       failedDays: [] as number[],
     },
     {
       id: 'gold',
-      name: { vi: 'Tạo bảng báo cáo', en: 'Gold mart build' },
+      name: { vi: 'Tổng hợp bảng báo cáo', en: 'Gold mart build' },
       failedDays: [6, 7],
     },
   ],
   incident: {
-    prefix: { vi: 'Hai ngày lỗi: 06/12 và 07/12.', en: 'Two failed days: Dec 06 and Dec 07.' },
+    prefix: { vi: 'Sự cố ngày 06/12 và 07/12:', en: 'Incident on Dec 06 and Dec 07:' },
     detail: {
-      vi: 'Bước tạo bảng báo cáo bị gián đoạn do lệch timeout kết nối khi chờ đồng bộ Asset, đã bổ sung cơ chế retry/backfill và chạy lại thành công lúc 15:45 ngày 07/12; ổn định liên tục từ 08/12 và hoàn tất trước 06:07 mỗi sáng.',
-      en: 'Gold mart generation stalled during Asset synchronization; fixed idempotent SQL backfill and retry config, manually recovered at 15:45 on Dec 07, and ran green before 06:07 AM daily from Dec 08 onward.',
+      vi: 'Khi đó bước tổng hợp bảng báo cáo bị kẹt do lệch nhịp chờ đồng bộ giữa 2 luồng dữ liệu. Mình đã bổ sung cơ chế chờ đủ Asset kèm tự động thử lại, rồi chạy bù bằng tay xong lúc 15h45 ngày 07/12. Từ 08/12 tới nay hệ thống chạy ổn định liên tục trước 6h07 mỗi sáng.',
+      en: 'Gold mart aggregation stalled while waiting for both Silver assets to sync. I added proper Asset dependency waits plus retry/backfill handling and manually recovered it at 15:45 on Dec 07. Since Dec 08 it has finished cleanly before 6:07 AM every day.',
     },
   },
 };
 
 export const KEY_CHALLENGES_3 = [
   {
-    title: { vi: 'Dữ liệu GA4 lồng nhiều lớp', en: 'Deeply nested GA4 telemetry' },
+    title: { vi: '1. Dữ liệu GA4 lồng quá nhiều lớp', en: '1. Deeply nested GA4 events' },
     body: {
-      vi: 'Mỗi sự kiện là một khối JSON. Dự án tách thành 11 bảng phẳng trong tầng Silver để viết truy vấn và nối bảng dễ dàng hơn.',
-      en: 'Each GA4 event arrives as nested JSON arrays. The pipeline flattens events into 11 clean Silver tables for reliable SQL analytics.',
+      vi: 'Mỗi thao tác của người chơi trả về một khối JSON lồng ghép rất phức tạp. Để viết truy vấn dễ hơn, mình tách toàn bộ ra thành 11 bảng phẳng sạch sẽ ở tầng Silver.',
+      en: 'Each GA4 event comes as complex nested JSON arrays. To make SQL queries readable and fast, I flattened them into 11 clean Silver tables.',
     },
   },
   {
-    title: { vi: 'Ba nền tảng, ba kiểu số liệu', en: 'Three ad networks, three schemas' },
+    title: {
+      vi: '2. Ba nền tảng quảng cáo, ba kiểu đặt tên khác nhau',
+      en: '2. Three ad networks, three different schemas',
+    },
     body: {
-      vi: 'Tên cột, mã chiến dịch và tiền tệ từ Meta, TikTok, Google khác nhau. Dự án chuẩn hoá về một bảng chung và quy đổi thống nhất về USD.',
-      en: 'Meta, TikTok, and Google Ads report incompatible column schemas and currencies. The pipeline normalizes all metrics into a unified USD fact table.',
+      vi: 'Meta, TikTok và Google Ads trả về tên cột, mã chiến dịch và đơn vị tiền tệ hoàn toàn khác nhau. Mình chuẩn hóa tất cả về một bảng chung và quy đổi đồng bộ sang USD.',
+      en: 'Meta, TikTok, and Google Ads report incompatible columns and currencies. I standardized all three into one unified table normalized to USD.',
     },
   },
   {
-    title: { vi: 'Giữ chi phí máy chủ thấp', en: 'Strict FinOps server budget' },
+    title: { vi: '3. Giữ chi phí thuê máy chủ ở mức thấp nhất', en: '3. Keeping VM costs minimal' },
     body: {
-      vi: 'Hai máy ảo Azure tự bật và tắt theo khung giờ thực tế bằng GitHub Actions: máy ETL chạy 05:30–11:00, máy dashboard mở 07:00–23:00.',
-      en: 'Azure VMs auto-start and auto-stop on GitHub Actions cron schedules: ETL VM runs 05:30–11:00 VN and BI VM serves 07:00–23:00 VN.',
+      vi: 'Thay vì bật máy ảo 24/24 rất tốn tiền, mình cài lịch GitHub Actions để hai máy ảo Azure tự bật đúng giờ cần dùng: máy kéo dữ liệu mở từ 5h30–11h00, máy dashboard mở từ 7h00–23h00.',
+      en: 'Instead of leaving Azure VMs running 24/7, I scheduled GitHub Actions to auto-start and auto-stop them by actual usage windows: ETL VM runs 05:30–11:00 and BI VM serves 07:00–23:00.',
     },
   },
 ];
@@ -1042,31 +1138,31 @@ export const KEY_CHALLENGES_3 = [
 export const PLATFORM_DIRECT_LINKS = [
   {
     label: 'Airflow',
-    desc: { vi: 'Lịch chạy của ba luồng DAG (Admin)', en: 'Orchestration schedule for all 3 DAGs' },
+    desc: { vi: 'Lịch chạy 3 luồng ETL hằng ngày', en: 'Daily schedule for all 3 ETL DAGs' },
     hours: { vi: '05:30–11:00', en: '05:30–11:00 VN' },
     url: PORTFOLIO_LINKS.airflowUrl,
   },
   {
     label: 'Superset',
-    desc: { vi: 'Hai dashboard Marketing & Behavior', en: 'Marketing & Behavior BI dashboards' },
+    desc: { vi: 'Hai dashboard Marketing & Người chơi', en: 'Marketing & Behavior BI dashboards' },
     hours: { vi: '07:00–23:00', en: '07:00–23:00 VN' },
     url: PORTFOLIO_LINKS.supersetMarketing,
   },
   {
     label: 'Grafana',
-    desc: { vi: 'Giám sát sức khoẻ máy chủ & container', en: 'Host VM & Docker observability metrics' },
+    desc: { vi: 'Theo dõi sức khoẻ máy chủ VM & Docker', en: 'Host VM & Docker observability metrics' },
     hours: { vi: '07:00–23:00', en: '07:00–23:00 VN' },
     url: PORTFOLIO_LINKS.grafanaUrl,
   },
   {
     label: 'API',
-    desc: { vi: 'Tài liệu Swagger UI & thử truy vấn Gold', en: 'FastAPI Swagger UI & live Gold queries' },
+    desc: { vi: 'Thử truy vấn trực tiếp các bảng Gold qua Swagger', en: 'FastAPI Swagger UI & live Gold queries' },
     hours: { vi: '05:30–11:00', en: '05:30–11:00 VN' },
     url: PORTFOLIO_LINKS.apiDocsUrl,
   },
   {
     label: 'GitHub',
-    desc: { vi: 'Toàn bộ mã nguồn và README dự án', en: 'Full repository source code & README' },
+    desc: { vi: 'Toàn bộ mã nguồn và tài liệu dự án', en: 'Full repository source code & README' },
     hours: { vi: 'Luôn mở', en: 'Always open' },
     url: PORTFOLIO_LINKS.githubRepo,
   },

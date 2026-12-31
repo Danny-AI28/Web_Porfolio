@@ -41,7 +41,7 @@ export function App() {
           <div className="mx-auto max-w-[1240px]">
             <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
               {locale === 'vi'
-                ? 'Hai dashboard trả lời hai câu hỏi'
+                ? 'Hai dashboard trả lời hai câu hỏi lớn'
                 : 'Two dashboards answering two core questions'}
             </h2>
 
@@ -107,7 +107,7 @@ export function App() {
       >
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
-            {locale === 'vi' ? 'Xem trực tiếp' : 'Live platform links'}
+            {locale === 'vi' ? 'Trải nghiệm trực tiếp hệ thống' : 'Live platform links'}
           </h2>
           <ul className="m-0 mt-5 grid list-none p-0">
             {PLATFORM_DIRECT_LINKS.map((link) => (

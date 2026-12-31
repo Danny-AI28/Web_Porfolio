@@ -41,12 +41,14 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
     >
       <div className="mx-auto max-w-[1240px]">
         <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-[#231f20]">
-          {locale === 'vi' ? 'Một buổi sáng của dữ liệu' : 'One morning inside the pipeline'}
+          {locale === 'vi'
+            ? 'Một buổi sáng dữ liệu chạy như thế nào?'
+            : 'How the morning pipeline runs step by step'}
         </h2>
         <p className="mt-3 max-w-[66ch] text-[17px] text-[#5e5863]">
           {locale === 'vi'
-            ? 'Bấm vào từng bước để xem dữ liệu vào, được xử lý và đi ra như thế nào.'
-            : 'Select any step along the timeline to inspect what enters, what changes, and what goes out.'}
+            ? 'Bấm vào từng bước bên dưới để xem mình lấy dữ liệu từ đâu, xử lý ra sao và đưa lên báo cáo thế nào.'
+            : 'Click any step below to see where data comes from, how it is cleaned, and how reports get delivered.'}
         </p>
 
         {/* 6-step timeline tablist */}

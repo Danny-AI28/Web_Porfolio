@@ -24,15 +24,23 @@ describe('King Studio Portfolio App', () => {
     render(<App />);
 
     expect(
-      screen.getByText(/Số liệu quảng cáo và người chơi của 10 game, sẵn sàng trước 06:07 mỗi sáng/i),
+      screen.getByText(
+        /Theo dõi hiệu quả quảng cáo và hành vi người chơi của 10 game trên cùng một Dashboard/i,
+      ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Một buổi sáng của dữ liệu/i)).toBeInTheDocument();
-    expect(screen.getByText(/Hai dashboard trả lời hai câu hỏi/i)).toBeInTheDocument();
-    expect(screen.getByText(/27 ngày chạy tự động, 2 ngày lỗi đã xử lý/i)).toBeInTheDocument();
-    expect(screen.getByText(/Theo dõi máy chủ theo thời gian thực \(Grafana \+ Prometheus\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Ba việc khó nhất và cách xử lý/i)).toBeInTheDocument();
+    expect(screen.getByText(/Một buổi sáng dữ liệu chạy như thế nào\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Hai dashboard trả lời hai câu hỏi lớn/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/27 ngày chạy tự động, 2 ngày gặp lỗi và cách mình xử lý/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Cách mình theo dõi máy chủ qua Grafana \+ Prometheus/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Ba điểm khó nhất khi làm dự án và cách mình giải quyết/i),
+    ).toBeInTheDocument();
     expect(screen.getByText('25/27')).toBeInTheDocument();
-    expect(screen.getByText(/Xem trực tiếp/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trải nghiệm trực tiếp hệ thống/i)).toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /Tâm đắc Pipeline/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/Nguyễn Đoàn Hải Dương/i)).not.toBeInTheDocument();
@@ -42,26 +50,32 @@ describe('King Studio Portfolio App', () => {
   it('supports keyboard and click switching in the 6-step data flow tablist and VI/EN toggle', () => {
     render(<App />);
 
-    // Default active step is "06:00 Lấy dữ liệu" (Airflow)
-    const extractTab = screen.getByRole('tab', { name: /Lấy dữ liệu/i });
+    // Default active step is "06:00 Kéo dữ liệu" (Airflow)
+    const extractTab = screen.getByRole('tab', { name: /Kéo dữ liệu/i });
     expect(extractTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByText(/Hai luồng chạy cùng lúc, đúng 06:00/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Đúng 6h sáng, 2 luồng kéo dữ liệu chạy song song/i),
+    ).toBeInTheDocument();
 
     // ArrowRight moves sequentially to S3 -> Silver SQL transform
     fireEvent.keyDown(extractTab, { key: 'ArrowRight' });
-    expect(screen.getByText(/Giữ nguyên bản gốc để làm lại khi cần/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Lưu giữ nguyên bản gốc lên S3 để dễ sửa khi cần/i),
+    ).toBeInTheDocument();
 
     const cleanTab = screen.getByRole('tab', { name: /Làm sạch/i });
     fireEvent.click(cleanTab);
-    expect(screen.getByText(/Từ dữ liệu thô thành bảng dễ đọc/i)).toBeInTheDocument();
-    expect(screen.getByText(/Trước: một sự kiện lồng nhiều lớp/i)).toBeInTheDocument();
+    expect(screen.getByText(/Biến dữ liệu thô rối rắm thành các bảng rõ ràng/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trước: một sự kiện trong game lồng nhiều lớp JSON/i)).toBeInTheDocument();
 
     // VI / EN toggle updates headings and anchor labels
     fireEvent.click(screen.getByRole('button', { name: /Switch to English/i }));
     expect(
-      screen.getByText(/Ad spend and player telemetry across 10 games, ready before 06:07 AM daily/i),
+      screen.getByText(
+        /Track ad performance and player behavior for 10 games on one unified Dashboard/i,
+      ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/One morning inside the pipeline/i)).toBeInTheDocument();
+    expect(screen.getByText(/How the morning pipeline runs step by step/i)).toBeInTheDocument();
   });
 
   it('renders all 5 workbench surfaces, supports flagship shortcuts, and saves FastAPI snapshot', async () => {
@@ -79,7 +93,7 @@ describe('King Studio Portfolio App', () => {
     expect(screen.getByRole('button', { name: /Superset: Player Behavior/i })).toBeInTheDocument();
 
     // Clicking the Behavior flagship button switches the active surface cleanly
-    fireEvent.click(screen.getByRole('button', { name: /Mở dashboard Người chơi/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Xem chi tiết dashboard Người chơi/i }));
     expect(screen.getByRole('button', { name: /Superset: Player Behavior/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Airflow 3: Orchestration/i }));
