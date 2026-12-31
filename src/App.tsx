@@ -25,7 +25,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#35122f]">
+    <div className="min-h-screen bg-white text-[#231f20]">
       <Navbar locale={locale} onToggleLocale={toggleLocale} />
 
       <main>
@@ -36,7 +36,7 @@ export function App() {
         {/* Band 3: Flagship Dashboard Answers + Interactive 5-Surface Workbench */}
         <section
           id="dashboard"
-          className="bg-white px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#35122f]"
+          className="bg-white px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#231f20]"
         >
           <div className="mx-auto max-w-[1240px]">
             <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
@@ -52,19 +52,19 @@ export function App() {
                   className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[clamp(24px,4vw,56px)]"
                 >
                   <div>
-                    <h3 className="text-xl font-extrabold leading-snug text-[#35122f]">
+                    <h3 className="text-xl font-extrabold leading-snug text-[#231f20]">
                       {item.question[locale]}
                     </h3>
-                    <div className="mt-4 text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#d9156f] sm:text-[44px]">
+                    <div className="mt-4 text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#c2410c] sm:text-[44px]">
                       {item.metric[locale]}
                     </div>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#6d5068]">
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#5e5863]">
                       {item.description[locale]}
                     </p>
                     <button
                       type="button"
                       onClick={() => handleOpenSurface(item.id)}
-                      className="mt-3.5 inline-block cursor-pointer py-2 text-[15px] font-semibold text-[#35122f] underline decoration-[#d9156f] decoration-2 underline-offset-4 hover:text-[#d9156f]"
+                      className="mt-3.5 inline-block cursor-pointer py-2 text-[15px] font-semibold text-[#231f20] underline decoration-[#c2410c] decoration-2 underline-offset-4 hover:text-[#c2410c]"
                     >
                       {item.cta[locale]}
                     </button>
@@ -74,7 +74,7 @@ export function App() {
                     <EvidenceImage
                       src={item.imageSrc}
                       alt={item.imageAlt[locale]}
-                      className="w-full rounded-xl border border-[#eedfd6] object-cover"
+                      className="w-full rounded-xl border border-[#e7e1da] object-cover"
                     />
                   </figure>
                 </div>
@@ -83,7 +83,7 @@ export function App() {
           </div>
 
           {/* Interactive 5-Surface Workbench (Superset, Airflow, Grafana, FastAPI Explorer + Save Snapshot) */}
-          <div id="workbench" className="mx-auto mt-14 max-w-[1240px] border-t border-[#eedfd6] pt-10">
+          <div id="workbench" className="mx-auto mt-14 max-w-[1240px] border-t border-[#e7e1da] pt-10">
             <DashboardHub
               locale={locale}
               activeSurfaceId={selectedSurfaceId}
@@ -95,7 +95,7 @@ export function App() {
         <OperationsProofBand locale={locale} />
 
         {/* Band 6: Preserved Evidence Vault */}
-        <section id="minh-chung" className="border-t border-[#eedfd6] bg-[#fffaf5]">
+        <section id="minh-chung" className="border-t border-[#e7e1da] bg-[#faf8f5]">
           <EvidenceVault locale={locale} />
         </section>
       </main>
@@ -103,7 +103,7 @@ export function App() {
       {/* Band 7: Direct Platform Links Footer */}
       <footer
         id="lien-ket"
-        className="bg-[#35122f] px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-white"
+        className="bg-[#231f20] px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-white"
       >
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
@@ -113,7 +113,7 @@ export function App() {
             {PLATFORM_DIRECT_LINKS.map((link) => (
               <li
                 key={link.label}
-                className="grid grid-cols-1 gap-1 border-b border-[#64405d] py-3.5 last:border-b-0 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,3fr)] md:gap-4"
+                className="grid grid-cols-1 gap-1 border-b border-[#3a343b] py-3.5 last:border-b-0 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,3fr)] md:gap-4"
               >
                 <b className="font-extrabold">
                   <a
@@ -125,8 +125,8 @@ export function App() {
                     {link.label}
                   </a>
                 </b>
-                <span className="text-[#ecd9e6]">{link.desc[locale]}</span>
-                <span className="text-[#ecd9e6] md:text-right">{link.hours[locale]}</span>
+                <span className="text-[#d6d0d8]">{link.desc[locale]}</span>
+                <span className="text-[#d6d0d8] md:text-right">{link.hours[locale]}</span>
               </li>
             ))}
           </ul>

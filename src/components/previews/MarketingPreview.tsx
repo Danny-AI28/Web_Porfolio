@@ -8,8 +8,8 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
       <KpiMetricGrid items={MARKETING_PREVIEW_METRICS.kpis} />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#462c17]/20 bg-white p-4">
-          <h4 className="font-display text-sm font-bold text-[#462c17]">
+        <div className="rounded-2xl border border-[#231f20]/20 bg-white p-4">
+          <h4 className="font-display text-sm font-bold text-[#231f20]">
             {locale === 'vi'
               ? 'Hiệu suất theo Kênh Ads (gold.ua_roas_daily)'
               : 'Channel Performance (gold.ua_roas_daily)'}
@@ -17,13 +17,13 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
           <div className="mt-3 space-y-3">
             {MARKETING_PREVIEW_METRICS.byChannel.map((ch) => (
               <div key={ch.channel} className="space-y-1">
-                <div className="flex justify-between text-xs font-bold text-[#462c17]">
+                <div className="flex justify-between text-xs font-bold text-[#231f20]">
                   <span>{ch.channel}</span>
                   <span>
                     ${ch.spend.toLocaleString()} · CPI ${ch.cpi.toFixed(2)} · ROAS {ch.roas}x
                   </span>
                 </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-[#f0eadf]">
+                <div className="h-2.5 overflow-hidden rounded-full bg-[#e7e1da]">
                   <div
                     className="h-full rounded-full"
                     style={{
@@ -37,9 +37,9 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#462c17]/20 bg-white p-4">
-          <h4 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#462c17]">
-            <AlertTriangle className="h-4 w-4 text-[#ff6a00]" />
+        <div className="rounded-2xl border border-[#231f20]/20 bg-white p-4">
+          <h4 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#231f20]">
+            <AlertTriangle className="h-4 w-4 text-[#c2410c]" />
             {locale === 'vi'
               ? 'Giám sát biến động chi phí (gold.cost_monitoring)'
               : 'Spend Anomaly Monitor (gold.cost_monitoring)'}
@@ -48,22 +48,22 @@ export function MarketingPreview({ locale }: { locale: Locale }) {
             {MARKETING_PREVIEW_METRICS.costAlerts.map((item) => (
               <div
                 key={item.game}
-                className="flex items-center justify-between rounded-xl border border-[#462c17]/20 bg-[#f7f4ef] px-3 py-2 text-xs"
+                className="flex items-center justify-between rounded-xl border border-[#231f20]/20 bg-[#faf8f5] px-3 py-2 text-xs"
               >
                 <div>
-                  <p className="font-bold text-[#462c17]">{item.game}</p>
-                  <p className="text-[11px] text-[#595554]">
+                  <p className="font-bold text-[#231f20]">{item.game}</p>
+                  <p className="text-[11px] text-[#5e5863]">
                     {item.platform} · 7d Avg: {item.avg7d}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono font-bold text-[#462c17]">{item.spend}</p>
+                  <p className="font-mono font-bold text-[#231f20]">{item.spend}</p>
                   <span
                     className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                       item.status.startsWith('SPIKE')
-                        ? 'bg-[#ff6a00]/15 text-[#c2410c]'
+                        ? 'bg-[#c2410c]/15 text-[#c2410c]'
                         : item.status.startsWith('DROP')
-                          ? 'bg-[#fffbeb] text-[#92400e]'
+                          ? 'bg-[#fffbeb] text-[#9a3412]'
                           : 'bg-[#ecfdf5] text-[#065f46]'
                     }`}
                   >

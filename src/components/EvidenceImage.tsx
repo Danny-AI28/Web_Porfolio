@@ -31,7 +31,7 @@ export function EvidenceImage({ src, alt, className, fallback }: EvidenceImagePr
     return (
       <>
         {fallback ?? (
-          <div className="rounded-xl border border-dashed border-[#eedfd6] bg-[#fffaf5] p-6 text-center text-sm text-[#6d5068]">
+          <div className="rounded-xl border border-dashed border-[#e7e1da] bg-[#fffaf5] p-6 text-center text-sm text-[#5e5863]">
             {alt}
           </div>
         )}
@@ -56,7 +56,7 @@ export function EvidenceImage({ src, alt, className, fallback }: EvidenceImagePr
           }}
           className={`${className} transition-transform duration-200 group-hover:scale-[1.02]`}
         />
-        <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-[#462c17]/80 px-2.5 py-1 text-[10px] font-bold text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+        <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-[#231f20]/80 px-2.5 py-1 text-[10px] font-bold text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
           <ZoomIn className="h-3 w-3" />
           Zoom
         </span>
@@ -72,15 +72,15 @@ export function EvidenceImage({ src, alt, className, fallback }: EvidenceImagePr
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] max-w-[95vw] flex-col overflow-hidden rounded-2xl border border-[#462c17]/30 bg-[#fffcf9] shadow-2xl"
+            className="relative flex max-h-[92vh] max-w-[95vw] flex-col overflow-hidden rounded-2xl border border-[#231f20]/30 bg-[#faf8f5] shadow-2xl"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-[#462c17]/15 bg-[#fffaeb] px-4 py-2.5">
-              <p className="truncate font-display text-sm font-bold text-[#462c17]">{alt}</p>
+            <div className="flex items-center justify-between gap-4 border-b border-[#231f20]/15 bg-[#fff4ee] px-4 py-2.5">
+              <p className="truncate font-display text-sm font-bold text-[#231f20]">{alt}</p>
               <button
                 type="button"
                 onClick={() => setZoomed(false)}
                 aria-label="Close enlarged image"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#462c17]/25 bg-white text-[#462c17] transition hover:bg-[#ff6a00] hover:text-white"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#231f20]/25 bg-white text-[#231f20] transition hover:bg-[#c2410c] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

@@ -24,7 +24,7 @@ export function NumberPagination({
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage <= 1}
         aria-label="Previous page"
-        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#462c17]/25 bg-white text-[#462c17] transition hover:bg-[#fffaeb] disabled:opacity-40"
+        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#231f20]/25 bg-white text-[#231f20] transition hover:bg-[#fff4ee] disabled:opacity-40"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -39,8 +39,8 @@ export function NumberPagination({
             aria-current={active ? 'page' : undefined}
             className={`flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 font-mono text-xs font-bold transition ${
               active
-                ? 'border-[#462c17] bg-[#ff6a00] text-white shadow-sm'
-                : 'border-[#462c17]/20 bg-white text-[#462c17] hover:bg-[#fffaeb]'
+                ? 'border-[#231f20] bg-[#c2410c] text-white shadow-sm'
+                : 'border-[#231f20]/20 bg-white text-[#231f20] hover:bg-[#fff4ee]'
             }`}
           >
             {page}
@@ -53,7 +53,7 @@ export function NumberPagination({
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage >= totalPages}
         aria-label="Next page"
-        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#462c17]/25 bg-white text-[#462c17] transition hover:bg-[#fffaeb] disabled:opacity-40"
+        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#231f20]/25 bg-white text-[#231f20] transition hover:bg-[#fff4ee] disabled:opacity-40"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

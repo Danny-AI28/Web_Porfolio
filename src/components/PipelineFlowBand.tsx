@@ -37,13 +37,13 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
   return (
     <section
       id="luong"
-      className="bg-[#ff7a1a] px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#35122f]"
+      className="border-y border-[#e7e1da] bg-[#faf8f5] px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#231f20]"
     >
       <div className="mx-auto max-w-[1240px]">
-        <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-[#35122f]">
+        <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-[#231f20]">
           {locale === 'vi' ? 'Một buổi sáng của dữ liệu' : 'One morning inside the pipeline'}
         </h2>
-        <p className="mt-3 max-w-[66ch] text-[17px] text-[#35122f]">
+        <p className="mt-3 max-w-[66ch] text-[17px] text-[#5e5863]">
           {locale === 'vi'
             ? 'Bấm vào từng bước để xem dữ liệu vào, được xử lý và đi ra như thế nào.'
             : 'Select any step along the timeline to inspect what enters, what changes, and what goes out.'}
@@ -58,7 +58,7 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
           {/* Connecting line (desktop horizontal / mobile vertical) */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-[78px] top-5 bottom-9 w-1 bg-[#35122f] md:left-[8.33%] md:right-[8.33%] md:top-[47px] md:bottom-auto md:h-1 md:w-auto"
+            className="pointer-events-none absolute left-[78px] top-5 bottom-9 w-0.5 bg-[#e7e1da] md:left-[8.33%] md:right-[8.33%] md:top-[47px] md:bottom-auto md:h-0.5 md:w-auto"
           />
 
           {PIPELINE_FLOW_STEPS.map((step, index) => {
@@ -77,28 +77,38 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelectedIndex(index)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
-                className="relative grid cursor-pointer grid-cols-[58px_28px_minmax(0,1fr)] items-center gap-x-2 py-2 text-left md:block md:px-2 md:pb-6 md:pt-0 md:text-center focus-visible:rounded-xl focus-visible:outline-[#35122f]"
+                className="relative grid cursor-pointer grid-cols-[58px_28px_minmax(0,1fr)] items-center gap-x-2 py-2 text-left md:block md:px-2 md:pb-6 md:pt-0 md:text-center focus-visible:rounded-xl"
               >
-                <time className="row-span-2 block h-[30px] text-[15px] font-extrabold leading-[30px] md:row-auto md:text-[17px]">
+                <time
+                  className={`row-span-2 block h-[30px] text-[15px] font-extrabold leading-[30px] md:row-auto md:text-[17px] ${
+                    isSelected ? 'text-[#c2410c]' : 'text-[#5e5863]'
+                  }`}
+                >
                   {step.time[locale]}
                 </time>
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 row-span-2 mx-auto block h-[22px] w-[22px] rounded-full border-4 border-[#35122f] transition-colors md:row-auto md:mb-3.5 md:mt-2 ${
-                    isSelected ? 'bg-[#d9156f] shadow-[0_0_0_6px_#ffffff]' : 'bg-white'
+                  className={`relative z-10 row-span-2 mx-auto block h-[22px] w-[22px] rounded-full border-4 transition-colors md:row-auto md:mb-3.5 md:mt-2 ${
+                    isSelected
+                      ? 'border-[#c2410c] bg-[#e05219] shadow-[0_0_0_5px_#fff4ee]'
+                      : 'border-[#5e5863] bg-white'
                   }`}
                 />
-                <strong className="block text-[17px] font-extrabold leading-[1.3] md:text-[18px]">
+                <strong
+                  className={`block text-[17px] font-extrabold leading-[1.3] md:text-[18px] ${
+                    isSelected ? 'text-[#231f20]' : 'text-[#231f20]/85'
+                  }`}
+                >
                   {step.label[locale]}
                 </strong>
-                <small className="col-start-3 block text-sm font-normal text-[#35122f]/90 md:col-auto">
+                <small className="col-start-3 block text-sm font-normal text-[#5e5863] md:col-auto">
                   {step.place[locale]}
                 </small>
 
                 {isSelected && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-[13px] border-b-[13px] border-x-transparent border-b-white md:block"
+                    className="pointer-events-none absolute -bottom-[1px] left-1/2 z-10 hidden -translate-x-1/2 border-x-[12px] border-b-[12px] border-x-transparent border-b-white md:block"
                   />
                 )}
               </button>
@@ -112,31 +122,31 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
           role="tabpanel"
           aria-labelledby={`step-tab-${activeStep.id}`}
           aria-live="polite"
-          className="mt-4 grid min-h-[380px] grid-cols-1 items-center gap-6 rounded-2xl bg-white p-[clamp(20px,3vw,36px)] md:mt-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[clamp(24px,4vw,52px)]"
+          className="mt-4 grid min-h-[380px] grid-cols-1 items-center gap-6 rounded-2xl border border-[#e7e1da] bg-white p-[clamp(20px,3vw,36px)] shadow-xs md:mt-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[clamp(24px,4vw,52px)]"
         >
           <div>
-            <h3 className="text-xl font-extrabold leading-snug text-[#35122f]">
+            <h3 className="text-xl font-extrabold leading-snug text-[#231f20]">
               {activeStep.heading[locale]}
             </h3>
 
             <dl className="mt-5 grid grid-cols-[68px_minmax(0,1fr)] gap-x-3 gap-y-3 text-[15px]">
-              <dt className="font-extrabold text-[#d9156f]">
+              <dt className="font-extrabold text-[#c2410c]">
                 {locale === 'vi' ? 'Vào' : 'Input'}
               </dt>
-              <dd className="m-0 text-[#35122f]">{activeStep.input[locale]}</dd>
+              <dd className="m-0 text-[#231f20]">{activeStep.input[locale]}</dd>
 
-              <dt className="font-extrabold text-[#d9156f]">
+              <dt className="font-extrabold text-[#c2410c]">
                 {locale === 'vi' ? 'Xử lý' : 'Process'}
               </dt>
-              <dd className="m-0 text-[#35122f]">{activeStep.process[locale]}</dd>
+              <dd className="m-0 text-[#231f20]">{activeStep.process[locale]}</dd>
 
-              <dt className="font-extrabold text-[#d9156f]">
+              <dt className="font-extrabold text-[#c2410c]">
                 {locale === 'vi' ? 'Ra' : 'Output'}
               </dt>
-              <dd className="m-0 text-[#35122f]">{activeStep.output[locale]}</dd>
+              <dd className="m-0 text-[#231f20]">{activeStep.output[locale]}</dd>
             </dl>
 
-            <p className="mt-5 text-[15px] text-[#6d5068]">
+            <p className="mt-5 text-[15px] text-[#5e5863]">
               {locale === 'vi' ? 'Công cụ: ' : 'Tools: '}
               {activeStep.tools[locale]}
             </p>
@@ -148,10 +158,10 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
                 {activeStep.visual.items.map((item) => (
                   <li
                     key={item.title}
-                    className="grid grid-cols-1 gap-1 border-b border-[#eedfd6] py-3 last:border-b-0 sm:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] sm:gap-4"
+                    className="grid grid-cols-1 gap-1 border-b border-[#e7e1da] py-3 last:border-b-0 sm:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] sm:gap-4"
                   >
-                    <b className="break-words font-extrabold text-[#35122f]">{item.title}</b>
-                    <span className="text-[#6d5068]">{item.desc[locale]}</span>
+                    <b className="break-words font-extrabold text-[#231f20]">{item.title}</b>
+                    <span className="text-[#5e5863]">{item.desc[locale]}</span>
                   </li>
                 ))}
               </ul>
@@ -162,9 +172,9 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
                 <EvidenceImage
                   src={activeStep.visual.src}
                   alt={activeStep.visual.alt[locale]}
-                  className="w-full rounded-xl border border-[#eedfd6] object-cover"
+                  className="w-full rounded-xl border border-[#e7e1da] object-cover"
                 />
-                <figcaption className="mt-2.5 text-sm text-[#6d5068]">
+                <figcaption className="mt-2.5 text-sm text-[#5e5863]">
                   {activeStep.visual.caption[locale]}
                 </figcaption>
               </figure>
@@ -172,19 +182,19 @@ export function PipelineFlowBand({ locale }: PipelineFlowBandProps) {
 
             {activeStep.visual.kind === 'code' && (
               <div className="grid gap-3">
-                <p className="text-sm font-semibold text-[#35122f]">
+                <p className="text-sm font-semibold text-[#231f20]">
                   {activeStep.visual.beforeTitle[locale]}
                 </p>
-                <pre className="m-0 overflow-x-auto rounded-xl bg-[#fff1e4] p-4 font-mono text-xs leading-relaxed text-[#35122f] sm:text-sm">
+                <pre className="m-0 overflow-x-auto rounded-xl border border-[#e7e1da] bg-[#faf8f5] p-4 font-mono text-xs leading-relaxed text-[#231f20] sm:text-sm">
                   {activeStep.visual.beforeCode}
                 </pre>
-                <p className="text-sm font-semibold text-[#35122f]">
+                <p className="text-sm font-semibold text-[#231f20]">
                   {activeStep.visual.afterTitle[locale]}
                 </p>
-                <pre className="m-0 overflow-x-auto rounded-xl bg-[#fff1e4] p-4 font-mono text-xs leading-relaxed text-[#35122f] sm:text-sm">
+                <pre className="m-0 overflow-x-auto rounded-xl border border-[#e7e1da] bg-[#faf8f5] p-4 font-mono text-xs leading-relaxed text-[#231f20] sm:text-sm">
                   {activeStep.visual.afterCode}
                 </pre>
-                <p className="text-xs text-[#6d5068]">{activeStep.visual.caption[locale]}</p>
+                <p className="text-xs text-[#5e5863]">{activeStep.visual.caption[locale]}</p>
               </div>
             )}
           </div>

@@ -17,16 +17,16 @@ const NAV_ITEMS: { href: string; label: Record<Locale, string> }[] = [
 
 export function Navbar({ locale, onToggleLocale }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#eedfd6] bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-[#e7e1da] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex min-h-16 max-w-[1240px] items-center justify-between gap-4 px-[max(5vw,16px)]">
         <a
           href="#tong-the"
-          className="inline-flex items-center gap-2.5 font-extrabold text-[#35122f] no-underline"
+          className="inline-flex items-center gap-2.5 font-extrabold text-[#231f20] no-underline"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ff7a1a] text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c2410c] text-white">
             <Layers3 className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="text-sm sm:text-base tracking-tight">King Studio Data Platform</span>
+          <span className="text-sm tracking-tight sm:text-base">King Studio Data Platform</span>
         </a>
 
         <nav
@@ -37,7 +37,7 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className="py-3 text-[15px] font-semibold text-[#35122f] transition-colors hover:text-[#d9156f]"
+              className="py-3 text-[15px] font-semibold text-[#231f20] transition-colors hover:text-[#c2410c]"
             >
               {item.label[locale]}
             </a>
@@ -48,7 +48,7 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
           <button
             type="button"
             onClick={onToggleLocale}
-            className="king-btn inline-flex min-h-10 items-center rounded-xl bg-[#fff1e4] px-3 text-xs font-extrabold tracking-wide text-[#35122f]"
+            className="king-btn inline-flex min-h-10 items-center rounded-xl bg-[#faf8f5] px-3 text-xs font-extrabold tracking-wide text-[#231f20] hover:bg-[#f5f1ec]"
             aria-label={locale === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
           >
             VI / EN
@@ -58,7 +58,7 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
             href={PORTFOLIO_LINKS.githubRepo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#35122f] px-3.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#231f20] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#3a343b]"
           >
             <span>GitHub</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -69,13 +69,13 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
       {/* Mobile anchor bar so all sections remain one tap away on small screens */}
       <nav
         aria-label={locale === 'vi' ? 'Điều hướng nhanh trên di động' : 'Mobile quick navigation'}
-        className="flex gap-4 overflow-x-auto border-t border-[#eedfd6]/70 px-[max(5vw,16px)] py-2 lg:hidden"
+        className="flex gap-4 overflow-x-auto border-t border-[#e7e1da]/80 px-[max(5vw,16px)] py-2 lg:hidden"
       >
         {NAV_ITEMS.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="shrink-0 text-xs font-semibold text-[#35122f] hover:text-[#d9156f]"
+            className="shrink-0 text-xs font-semibold text-[#231f20] hover:text-[#c2410c]"
           >
             {item.label[locale]}
           </a>

@@ -21,12 +21,12 @@ export function DashboardHub({
   return (
     <section className="mx-auto max-w-6xl space-y-5 px-4 pt-6 sm:px-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-[#462c17] sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold text-[#231f20] sm:text-3xl">
           {locale === 'vi'
             ? 'Dashboard + Airflow + API + Grafana'
             : 'Dashboards + Airflow + API + Grafana'}
         </h1>
-        <p className="mt-1 text-sm text-[#595554]">
+        <p className="mt-1 text-sm text-[#5e5863]">
           {locale === 'vi'
             ? 'Chọn công cụ bên trái để chuyển giữa bản Xem trước (Offline), Chạy trực tiếp (Iframe) và Ảnh minh chứng.'
             : 'Choose a tool on the left to switch between Interactive Preview, Live Iframe, and Evidence Snapshot.'}
@@ -48,8 +48,8 @@ export function DashboardHub({
                 aria-current={active ? 'true' : undefined}
                 className={`flex min-w-[200px] shrink-0 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition lg:min-w-0 lg:w-full ${
                   active
-                    ? 'bg-[#fff7ed] text-[#462c17] ring-1 ring-[#ff6a00]/45'
-                    : 'text-[#595554] hover:bg-[#f7f4ef] hover:text-[#462c17]'
+                    ? 'bg-[#fff7ed] text-[#231f20] ring-1 ring-[#c2410c]/45'
+                    : 'text-[#5e5863] hover:bg-[#faf8f5] hover:text-[#231f20]'
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
@@ -59,7 +59,7 @@ export function DashboardHub({
                   />
                   <div className="min-w-0">
                     <div className="truncate text-xs font-bold">{surface.title[locale]}</div>
-                    <div className="truncate font-mono text-[10px] text-[#595554]">
+                    <div className="truncate font-mono text-[10px] text-[#5e5863]">
                       {surface.badge}
                     </div>
                   </div>

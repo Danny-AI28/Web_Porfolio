@@ -99,8 +99,8 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => handleSelectEndpoint(ep.id)}
             className={`rounded-full border px-3 py-1 font-mono text-xs font-bold transition ${selectedEndpoint.id === ep.id
-              ? 'border-[#462c17] bg-[#ff6a00] text-white'
-              : 'border-[#462c17]/25 bg-white text-[#462c17] hover:bg-[#fffaeb]'
+              ? 'border-[#231f20] bg-[#c2410c] text-white'
+              : 'border-[#231f20]/25 bg-white text-[#231f20] hover:bg-[#fff4ee]'
               }`}
           >
             {ep.path}
@@ -108,13 +108,13 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <div className="rounded-xl border border-[#462c17]/15 bg-[#faf8f5] p-4">
+      <div className="rounded-xl border border-[#231f20]/15 bg-[#faf8f5] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="rounded-md bg-[#00b67d] px-2 py-0.5 font-mono text-xs font-extrabold text-white">
+            <span className="rounded-md bg-[#15803d] px-2 py-0.5 font-mono text-xs font-extrabold text-white">
               {selectedEndpoint.method}
             </span>
-            <span className="ml-2 font-mono text-sm font-bold text-[#462c17]">
+            <span className="ml-2 font-mono text-sm font-bold text-[#231f20]">
               {selectedEndpoint.path}
             </span>
           </div>
@@ -122,11 +122,11 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
             {selectedEndpoint.goldTable} (sort: {selectedEndpoint.dateColumn})
           </span>
         </div>
-        <p className="mt-2 text-xs text-[#595554]">{selectedEndpoint.description[locale]}</p>
+        <p className="mt-2 text-xs text-[#5e5863]">{selectedEndpoint.description[locale]}</p>
 
         <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-          <label className="flex items-center gap-2 rounded-xl border border-[#462c17]/20 bg-white px-3 py-1.5 text-xs">
-            <KeyRound className="h-3.5 w-3.5 text-[#ff6a00]" />
+          <label className="flex items-center gap-2 rounded-xl border border-[#231f20]/20 bg-white px-3 py-1.5 text-xs">
+            <KeyRound className="h-3.5 w-3.5 text-[#c2410c]" />
             <input
               type="password"
               value={apiKeyInput}
@@ -136,7 +136,7 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
                   ? 'X-API-Key (tùy chọn khi VM1 bật)'
                   : 'Optional X-API-Key (when VM1 online)'
               }
-              className="w-full bg-transparent text-xs text-[#462c17] outline-none"
+              className="w-full bg-transparent text-xs text-[#231f20] outline-none"
             />
           </label>
           <input
@@ -144,13 +144,13 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
             value={gameFilter}
             onChange={(e) => setGameFilter(e.target.value)}
             placeholder="game_name (e.g. Candy Crush Saga)"
-            className="rounded-xl border border-[#462c17]/20 bg-white px-3 py-1.5 text-xs text-[#462c17] outline-none"
+            className="rounded-xl border border-[#231f20]/20 bg-white px-3 py-1.5 text-xs text-[#231f20] outline-none"
           />
           <button
             type="button"
             onClick={handleTestLiveApi}
             disabled={liveStatus === 'loading'}
-            className="king-btn flex items-center justify-center gap-1.5 rounded-xl border-transparent bg-[#ff6a00] px-4 py-1.5 text-xs font-bold text-white disabled:opacity-60"
+            className="king-btn flex items-center justify-center gap-1.5 rounded-xl border-transparent bg-[#c2410c] px-4 py-1.5 text-xs font-bold text-white disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
             {liveStatus === 'loading' ? 'Calling...' : 'Test Live API'}
@@ -158,7 +158,7 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#462c17]/15 bg-[#2a1a0d] text-[#fffaeb]">
+      <div className="overflow-hidden rounded-xl border border-[#231f20]/15 bg-[#231f20] text-[#fff4ee]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-4 py-2 font-mono text-[11px]">
           <span className="flex items-center gap-1.5 text-[#f5d346]">
             <Terminal className="h-3.5 w-3.5" />
@@ -170,7 +170,7 @@ export function ApiExplorerPreview({ locale }: { locale: Locale }) {
               <button
                 type="button"
                 onClick={handleSaveSnapshot}
-                className="flex items-center gap-1 rounded-full bg-[#00b67d] px-2.5 py-0.5 text-[10px] font-bold text-white hover:opacity-90"
+                className="flex items-center gap-1 rounded-full bg-[#15803d] px-2.5 py-0.5 text-[10px] font-bold text-white hover:opacity-90"
               >
                 {savedNotice ? <Check className="h-3 w-3" /> : <Save className="h-3 w-3" />}
                 {savedNotice

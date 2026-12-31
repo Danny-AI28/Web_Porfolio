@@ -17,7 +17,7 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
       {/* 27-day operational reliability matrix */}
       <section
         id="van-hanh"
-        className="bg-[#fff1e4] px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#35122f]"
+        className="border-y border-[#e7e1da] bg-[#faf8f5] px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#231f20]"
       >
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
@@ -25,10 +25,10 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
               ? '27 ngày chạy tự động, 2 ngày lỗi đã xử lý'
               : '27 days automated, 2 incidents resolved'}
           </h2>
-          <p className="mt-3 max-w-[66ch] text-[17px] text-[#6d5068]">
+          <p className="mt-3 max-w-[66ch] text-[17px] text-[#5e5863]">
             {locale === 'vi'
-              ? 'Mỗi ô là một ngày, từ 03/12 đến 29/12. Ô xanh là ngày chạy thành công, ô hồng là ngày bị lỗi.'
-              : 'Each cell is one daily schedule from Dec 03 to Dec 29. Green means succeeded; pink highlights a failed day.'}
+              ? 'Mỗi ô là một ngày, từ 03/12 đến 29/12. Ô xanh là ngày chạy thành công, ô đỏ là ngày bị lỗi.'
+              : 'Each cell is one daily schedule from Dec 03 to Dec 29. Green means succeeded; red highlights a failed day.'}
           </p>
 
           <div className="mt-8 grid gap-3.5">
@@ -64,7 +64,7 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
                                 : 'Succeeded'
                           }`}
                           className={`block h-6 rounded-[4px] md:h-[34px] ${
-                            failed ? 'bg-[#d9156f]' : 'bg-[#1f9d63]'
+                            failed ? 'bg-[#c81e3a]' : 'bg-[#15803d]'
                           }`}
                         />
                       );
@@ -82,7 +82,7 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
               <span />
               <div
                 aria-hidden="true"
-                className="grid grid-cols-[repeat(27,minmax(0,1fr))] gap-1 text-center text-xs text-[#6d5068]"
+                className="grid grid-cols-[repeat(27,minmax(0,1fr))] gap-1 text-center text-xs text-[#5e5863]"
               >
                 {days.map((day) => (
                   <span key={day} className="whitespace-nowrap">
@@ -95,12 +95,12 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
           </div>
 
           <div className="mt-7 grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <p className="max-w-[72ch] text-[15px] leading-relaxed text-[#35122f]">
-              <b className="font-extrabold text-[#d9156f]">{incident.prefix[locale]} </b>
+            <p className="max-w-[72ch] text-[15px] leading-relaxed text-[#231f20]">
+              <b className="font-extrabold text-[#c81e3a]">{incident.prefix[locale]} </b>
               {incident.detail[locale]}
             </p>
 
-            <figure className="m-0">
+            <figure className="m-0 rounded-2xl border border-[#e7e1da] bg-white p-2.5">
               <EvidenceImage
                 src="/evidence/discord-alerts.png"
                 alt={
@@ -108,9 +108,9 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
                     ? 'Thông báo Discord SLA Gold Mart Ready và cảnh báo hạ tầng Grafana'
                     : 'Discord SLA notifications for Gold Mart Ready and Grafana infrastructure alerts'
                 }
-                className="w-full rounded-xl border border-[#eedfd6] object-cover"
+                className="w-full rounded-xl border border-[#e7e1da] object-cover"
               />
-              <figcaption className="mt-2 text-xs text-[#6d5068]">
+              <figcaption className="mt-2 px-1 text-xs text-[#5e5863]">
                 {locale === 'vi'
                   ? 'Báo cáo Gold Mart Ready và cảnh báo Grafana tự động gửi qua Discord Webhook.'
                   : 'Automated Gold Mart Ready SLA reports & Grafana alerts pushed to Discord.'}
@@ -123,7 +123,7 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
       {/* Three key engineering challenges & multi-cloud diagram */}
       <section
         id="kho-khan"
-        className="bg-white px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#35122f]"
+        className="bg-white px-[max(5vw,16px)] py-[clamp(40px,5vw,72px)] text-[#231f20]"
       >
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-[clamp(26px,2.7vw,36px)] font-extrabold leading-[1.2] tracking-[-0.015em]">
@@ -134,18 +134,21 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
 
           <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-[clamp(24px,4vw,52px)]">
             {KEY_CHALLENGES_3.map((item) => (
-              <div key={item.title.en}>
-                <h3 className="text-xl font-extrabold leading-snug text-[#35122f]">
+              <div
+                key={item.title.en}
+                className="rounded-2xl border border-[#e7e1da] bg-[#faf8f5] p-5"
+              >
+                <h3 className="text-lg font-extrabold leading-snug text-[#231f20]">
                   {item.title[locale]}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#6d5068]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5e5863]">
                   {item.body[locale]}
                 </p>
               </div>
             ))}
           </div>
 
-          <figure className="mt-10 overflow-hidden rounded-2xl border border-[#eedfd6] bg-[#fffaf5] p-3">
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-[#e7e1da] bg-[#faf8f5] p-3">
             <img
               src="/images/Gemini_Generated_Image_1rcsmt1rcsmt1rcs.png"
               alt={
@@ -153,9 +156,9 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
                   ? 'Kiến trúc tổng thể Multi-Cloud Medallion từ BigQuery và Ads APIs qua Airflow, S3, Redshift đến FastAPI và Superset'
                   : 'Multi-Cloud Medallion Architecture connecting BigQuery and Ads APIs through Airflow, S3, Redshift, FastAPI, and Superset'
               }
-              className="w-full rounded-xl border border-[#eedfd6]"
+              className="w-full rounded-xl border border-[#e7e1da]"
             />
-            <figcaption className="mt-2.5 px-1 text-xs text-[#6d5068]">
+            <figcaption className="mt-2.5 px-1 text-xs text-[#5e5863]">
               {locale === 'vi'
                 ? 'Kiến trúc Multi-Cloud Medallion: GCP BigQuery + Azure VM1 (Airflow/FastAPI) + AWS S3 & Redshift + Azure VM2 (Superset/Grafana).'
                 : 'Multi-Cloud Medallion Blueprint: GCP BigQuery + Azure VM1 (Airflow/FastAPI) + AWS S3 & Redshift + Azure VM2 (Superset/Grafana).'}
