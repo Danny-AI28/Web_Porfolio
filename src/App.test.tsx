@@ -29,6 +29,7 @@ describe('King Studio Portfolio App', () => {
     expect(screen.getByText(/Một buổi sáng của dữ liệu/i)).toBeInTheDocument();
     expect(screen.getByText(/Hai dashboard trả lời hai câu hỏi/i)).toBeInTheDocument();
     expect(screen.getByText(/27 ngày chạy tự động, 2 ngày lỗi đã xử lý/i)).toBeInTheDocument();
+    expect(screen.getByText(/Theo dõi máy chủ theo thời gian thực \(Grafana \+ Prometheus\)/i)).toBeInTheDocument();
     expect(screen.getByText(/Ba việc khó nhất và cách xử lý/i)).toBeInTheDocument();
     expect(screen.getByText('25/27')).toBeInTheDocument();
     expect(screen.getByText(/Xem trực tiếp/i)).toBeInTheDocument();

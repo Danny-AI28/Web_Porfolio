@@ -94,13 +94,37 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
             </div>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <p className="max-w-[72ch] text-[15px] leading-relaxed text-[#231f20]">
-              <b className="font-extrabold text-[#c81e3a]">{incident.prefix[locale]} </b>
-              {incident.detail[locale]}
-            </p>
+          <p className="mt-7 max-w-[72ch] text-[15px] leading-relaxed text-[#231f20]">
+            <b className="font-extrabold text-[#c81e3a]">{incident.prefix[locale]} </b>
+            {incident.detail[locale]}
+          </p>
 
-            <figure className="m-0 rounded-2xl border border-[#e7e1da] bg-white p-2.5">
+          <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <figure className="m-0 flex flex-col justify-between rounded-2xl border border-[#e7e1da] bg-white p-3">
+              <EvidenceImage
+                src="/evidence/grafana-monitor.png"
+                alt={
+                  locale === 'vi'
+                    ? 'Grafana Node Exporter giám sát VM jde-project: CPU Busy 38.5%, RAM 37.5% trên 8 GiB, Root FS 27.1%'
+                    : 'Grafana Node Exporter monitoring jde-project VM: 38.5% CPU, 37.5% of 8 GiB RAM, 27.1% Root FS'
+                }
+                className="w-full rounded-xl border border-[#e7e1da] object-cover"
+              />
+              <figcaption className="mt-3 px-1">
+                <strong className="block text-sm font-extrabold text-[#231f20]">
+                  {locale === 'vi'
+                    ? 'Theo dõi máy chủ theo thời gian thực (Grafana + Prometheus)'
+                    : 'Real-time host monitoring (Grafana + Prometheus)'}
+                </strong>
+                <p className="mt-1 text-xs leading-relaxed text-[#5e5863]">
+                  {locale === 'vi'
+                    ? 'Node Exporter đo CPU (38,5%), Load (50,5%), RAM (37,5% / 8 GiB) và ổ đĩa (27,1% / 28 GiB) trên VM jde-project. Các khoảng trống giữa biểu đồ chứng minh máy ảo tự bật/tắt theo lịch FinOps.'
+                    : 'Node Exporter tracks CPU (38.5%), Load (50.5%), RAM (37.5% / 8 GiB), and disk (27.1% / 28 GiB) on jde-project VM. Daily chart gaps reflect scheduled FinOps VM auto-stop.'}
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="m-0 flex flex-col justify-between rounded-2xl border border-[#e7e1da] bg-white p-3">
               <EvidenceImage
                 src="/evidence/discord-alerts.png"
                 alt={
@@ -110,10 +134,17 @@ export function OperationsProofBand({ locale }: OperationsProofBandProps) {
                 }
                 className="w-full rounded-xl border border-[#e7e1da] object-cover"
               />
-              <figcaption className="mt-2 px-1 text-xs text-[#5e5863]">
-                {locale === 'vi'
-                  ? 'Báo cáo Gold Mart Ready và cảnh báo Grafana tự động gửi qua Discord Webhook.'
-                  : 'Automated Gold Mart Ready SLA reports & Grafana alerts pushed to Discord.'}
+              <figcaption className="mt-3 px-1">
+                <strong className="block text-sm font-extrabold text-[#231f20]">
+                  {locale === 'vi'
+                    ? 'Cảnh báo SLA & tài nguyên về Discord'
+                    : 'Automated SLA & infra alerts on Discord'}
+                </strong>
+                <p className="mt-1 text-xs leading-relaxed text-[#5e5863]">
+                  {locale === 'vi'
+                    ? 'Báo cáo Gold Mart Ready và cảnh báo ngưỡng tài nguyên Grafana (RAM > 85%, lỗi datasource/task) tự động gửi qua Discord Webhook.'
+                    : 'Daily Gold Mart Ready reports and Grafana threshold alerts (RAM > 85%, datasource/task issues) pushed via Discord Webhook.'}
+                </p>
               </figcaption>
             </figure>
           </div>
