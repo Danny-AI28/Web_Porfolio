@@ -20,34 +20,50 @@ describe('King Studio Portfolio App', () => {
     installFakeStorage();
   });
 
-  it('defaults to Overview & Architecture with 3 top-level tabs and no Pipeline or CV sections', () => {
+  it('renders single-page editorial flow with 27-day runs, 3 challenges, and no Pipeline or CV bloat', () => {
     render(<App />);
 
     expect(
-      screen.getByText(/Xây dựng Data Warehouse và Dashboard phục vụ vận hành Marketing/i),
+      screen.getByText(/Số liệu quảng cáo và người chơi của 10 game, sẵn sàng trước 06:07 mỗi sáng/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Sản phẩm đầu ra \(Data Warehouse & Dashboards\)/i)).toBeInTheDocument();
-    expect(screen.getByText('Mục tiêu bài toán')).toBeInTheDocument();
-    expect(screen.getByText('Khó khăn khi thực hiện')).toBeInTheDocument();
+    expect(screen.getByText(/Một buổi sáng của dữ liệu/i)).toBeInTheDocument();
+    expect(screen.getByText(/Hai dashboard trả lời hai câu hỏi/i)).toBeInTheDocument();
+    expect(screen.getByText(/27 ngày chạy tự động, 2 ngày lỗi đã xử lý/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ba việc khó nhất và cách xử lý/i)).toBeInTheDocument();
+    expect(screen.getByText('25/27')).toBeInTheDocument();
+    expect(screen.getByText(/Xem trực tiếp/i)).toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /Tâm đắc Pipeline/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nguyễn Đoàn Hải Dương/i)).not.toBeInTheDocument();
     expect(screen.queryByText('Nguyen Doan Hai Duong')).not.toBeInTheDocument();
   });
 
-  it('switches between the 3 top-level sections and toggles VI/EN language', () => {
+  it('supports keyboard and click switching in the 6-step data flow tablist and VI/EN toggle', () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /VI \/ EN/i }));
+    // Default active step is "06:00 Lấy dữ liệu" (Airflow)
+    const extractTab = screen.getByRole('tab', { name: /Lấy dữ liệu/i });
+    expect(extractTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText(/Hai luồng chạy cùng lúc, đúng 06:00/i)).toBeInTheDocument();
+
+    // ArrowRight moves sequentially to S3 -> Silver SQL transform
+    fireEvent.keyDown(extractTab, { key: 'ArrowRight' });
+    expect(screen.getByText(/Giữ nguyên bản gốc để làm lại khi cần/i)).toBeInTheDocument();
+
+    const cleanTab = screen.getByRole('tab', { name: /Làm sạch/i });
+    fireEvent.click(cleanTab);
+    expect(screen.getByText(/Từ dữ liệu thô thành bảng dễ đọc/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trước: một sự kiện lồng nhiều lớp/i)).toBeInTheDocument();
+
+    // VI / EN toggle updates headings and anchor labels
+    fireEvent.click(screen.getByRole('button', { name: /Switch to English/i }));
     expect(
-      screen.getByText(/Building Data Warehouse & Analytics Dashboards for King Studio/i),
+      screen.getByText(/Ad spend and player telemetry across 10 games, ready before 06:07 AM daily/i),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /Dashboards \+ Airflow \+ API \+ Grafana/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Evidence$/i })).toBeInTheDocument();
+    expect(screen.getByText(/One morning inside the pipeline/i)).toBeInTheDocument();
   });
 
-  it('renders Dashboards + Airflow + API + Grafana tab with all 5 surfaces and saves FastAPI snapshot', async () => {
+  it('renders all 5 workbench surfaces, supports flagship shortcuts, and saves FastAPI snapshot', async () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValue(
@@ -57,9 +73,12 @@ describe('King Studio Portfolio App', () => {
       );
 
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /Dashboard \+ Airflow \+ API \+ Grafana/i }));
 
     expect(screen.getByRole('button', { name: /Superset: Marketing UA/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Superset: Player Behavior/i })).toBeInTheDocument();
+
+    // Clicking the Behavior flagship button switches the active surface cleanly
+    fireEvent.click(screen.getByRole('button', { name: /Mở dashboard Người chơi/i }));
     expect(screen.getByRole('button', { name: /Superset: Player Behavior/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Airflow 3: Orchestration/i }));
@@ -89,15 +108,13 @@ describe('King Studio Portfolio App', () => {
     fetchSpy.mockRestore();
   });
 
-  it('displays evidence gallery without collected/missing tags, persists notes, and zooms images on click', () => {
+  it('keeps the full evidence vault intact with zoom modal and persistent notes', () => {
     const { unmount } = render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
 
     expect(screen.getByText(/14 ảnh minh chứng/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Đã có/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Còn thiếu/i })).not.toBeInTheDocument();
 
-    // Clicking an evidence image opens the enlarged lightbox modal
     const firstZoomTrigger = screen.getByRole('button', {
       name: /Zoom Redshift Query Editor v2 — Gold \(5 bảng\)/i,
     });
@@ -111,7 +128,6 @@ describe('King Studio Portfolio App', () => {
 
     unmount();
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
     const persisted = screen.getAllByPlaceholderText(/Ghi chú minh chứng/i) as HTMLInputElement[];
     expect(persisted[0].value).toBe('Verified Redshift gold tables');
   });
@@ -132,7 +148,6 @@ describe('King Studio Portfolio App', () => {
     });
 
     const { unmount } = render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
     fireEvent.click(screen.getByRole('button', { name: /Thêm minh chứng mới/i }));
 
     fireEvent.change(screen.getByPlaceholderText(/Tiêu đề minh chứng/i), {
@@ -149,7 +164,6 @@ describe('King Studio Portfolio App', () => {
 
     unmount();
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /^Minh chứng$/i }));
     expect(screen.getByText('Discord SLA Alert Proof')).toBeInTheDocument();
 
     Object.defineProperty(globalThis, 'FileReader', {

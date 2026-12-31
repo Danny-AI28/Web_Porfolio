@@ -5,7 +5,7 @@ interface EvidenceImageProps {
   src: string;
   alt: string;
   className: string;
-  fallback: ReactNode;
+  fallback?: ReactNode;
 }
 
 /**
@@ -28,7 +28,15 @@ export function EvidenceImage({ src, alt, className, fallback }: EvidenceImagePr
   }, [zoomed]);
 
   if (failedSrc === src) {
-    return <>{fallback}</>;
+    return (
+      <>
+        {fallback ?? (
+          <div className="rounded-xl border border-dashed border-[#eedfd6] bg-[#fffaf5] p-6 text-center text-sm text-[#6d5068]">
+            {alt}
+          </div>
+        )}
+      </>
+    );
   }
 
   return (

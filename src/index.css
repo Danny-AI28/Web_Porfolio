@@ -1,36 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-king-cream: #f7f4ef;
-  --color-king-cream-soft: #fffcf9;
-  --color-king-vanilla: #fffaeb;
-  --color-king-sand: #f0eadf;
-  --color-king-orange: #ff6a00;
-  --color-king-emerald: #00b67d;
-  --color-king-espresso: #462c17;
-  --color-king-cocoa: #595554;
+  --color-king-cream: #fff1e4;
+  --color-king-cream-soft: #fffaf5;
+  --color-king-vanilla: #fff1e4;
+  --color-king-sand: #eedfd6;
+  --color-king-orange: #ff7a1a;
+  --color-king-emerald: #1f9d63;
+  --color-king-espresso: #35122f;
+  --color-king-cocoa: #6d5068;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .king-card {
   background-color: #ffffff;
-  border: 1px solid rgba(70, 44, 23, 0.12);
+  border: 1px solid #eedfd6;
   border-radius: 1rem;
-  box-shadow: 0 1px 3px rgba(70, 44, 23, 0.05);
+  box-shadow: 0 1px 3px rgba(53, 18, 47, 0.05);
 }
 
 .king-btn {
-  border: 1px solid rgba(70, 44, 23, 0.16);
+  border: 1px solid #eedfd6;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .king-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(70, 44, 23, 0.28);
+  border-color: #35122f;
 }
 
 .king-btn:active {
@@ -41,7 +52,8 @@
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #ff6a00;
-  outline-offset: 2px;
+  outline: 3px solid #d9156f;
+  outline-offset: 3px;
 }

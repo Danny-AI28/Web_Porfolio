@@ -59,11 +59,10 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             <button
               type="button"
               onClick={() => setEmbedMode('interactive')}
-              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
-                embedMode === 'interactive'
-                  ? 'bg-white text-[#462c17] shadow-sm'
-                  : 'text-[#595554] hover:text-[#462c17]'
-              }`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${embedMode === 'interactive'
+                ? 'bg-white text-[#462c17] shadow-sm'
+                : 'text-[#595554] hover:text-[#462c17]'
+                }`}
             >
               <Eye className="h-3.5 w-3.5 text-[#ff6a00]" />
               {locale === 'vi' ? 'Xem trước (Offline)' : 'Interactive Preview'}
@@ -71,11 +70,10 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             <button
               type="button"
               onClick={() => setEmbedMode('iframe')}
-              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
-                embedMode === 'iframe'
-                  ? 'bg-white text-[#462c17] shadow-sm'
-                  : 'text-[#595554] hover:text-[#462c17]'
-              }`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${embedMode === 'iframe'
+                ? 'bg-white text-[#462c17] shadow-sm'
+                : 'text-[#595554] hover:text-[#462c17]'
+                }`}
             >
               <Layers className="h-3.5 w-3.5 text-[#00b67d]" />
               {locale === 'vi' ? 'Chạy trực tiếp (Iframe)' : 'Live Iframe'}
@@ -83,11 +81,10 @@ export function SmartEmbedStage({ surface, locale }: SmartEmbedStageProps) {
             <button
               type="button"
               onClick={() => setEmbedMode('evidence')}
-              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
-                embedMode === 'evidence'
-                  ? 'bg-white text-[#462c17] shadow-sm'
-                  : 'text-[#595554] hover:text-[#462c17]'
-              }`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${embedMode === 'evidence'
+                ? 'bg-white text-[#462c17] shadow-sm'
+                : 'text-[#595554] hover:text-[#462c17]'
+                }`}
             >
               <Camera className="h-3.5 w-3.5 text-[#462c17]" />
               {locale === 'vi' ? 'Ảnh minh chứng' : 'Evidence Snapshot'}
